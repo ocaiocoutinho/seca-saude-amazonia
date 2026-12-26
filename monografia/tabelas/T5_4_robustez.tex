@@ -1,0 +1,58 @@
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{8pt}\setlength{\LTpost}{8pt}\setlength{\LTcapwidth}{15.5cm}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}m{8.66cm}>{\centering\arraybackslash}m{1.98cm}>{\centering\arraybackslash}m{1.59cm}>{\centering\arraybackslash}m{2.43cm}@{}}
+\caption{\label{tab:robustez}Robustez do efeito da cauda seca sobre as internações por infecções intestinais.}\\[0.15cm]
+\hline
+Especificação & Coef. & EP & Observações \\
+\hline
+\endfirsthead
+\caption[]{Robustez do efeito da cauda seca sobre as internações por infecções intestinais (conclusão).}\\[0.15cm]
+\hline
+Especificação & Coef. & EP & Observações \\
+\hline
+\endhead
+\multicolumn{4}{r}{\footnotesize (continua)}\\
+\endfoot
+\multicolumn{4}{@{}p{15.5cm}@{}}{\footnotesize Fonte: Elaboração própria com dados do SIH/SUS, do IBGE, da ANA e do TerraClimate. Nota: cada linha reporta o coeficiente da \textit{dummy} de cauda seca (SPEI $\leq -1{,}5$) na especificação indicada; salvo indicação, efeitos fixos de município e de UF $\times$ mês e erros agrupados por município. A linha de base usa a população interpolada entre os Censos de 2010 e 2022; as três linhas do painel de população usam a série anual do IBGE ou uma população fixa. As bacias de nível 2 e 3 agregam os dois e os três primeiros dígitos do ottocódigo; o agrupamento por bacia usa 572 ottobacias. $^{a}$ Semi-elasticidade. $^{b}$ Probabilidade linear, média de 0,430. $^{c}$ A diferença entre 2009-2016 e 2017-2025, estimada pela interação da cauda seca com o período 2017-2025, tem $p = 0{,}279$. $^{d}$ Núcleo uniforme no espaço, a partir dos centroides municipais ponderados pela população, e de Bartlett no tempo, com até 12 meses de defasagem. $^{e}$ Estimador de \citeonline{Chaisemartin2020}, que compara, dentro da mesma UF e do mesmo mês, os municípios que entram ou saem da cauda seca com os que permanecem na mesma condição; erro-padrão por \textit{bootstrap} com 200 reamostragens por município; a coluna de observações informa o número de mudanças utilizadas. $^{*}$ $p<0{,}10$; $^{**}$ $p<0{,}05$; $^{***}$ $p<0{,}01$.}\\
+\endlastfoot
+\multicolumn{4}{l}{\textit{Medida de exposição}} \\*
+Linha de base (SPEI-6, ponderado pela população) & 1,528$^{***}$ & (0,512) & 155.040 \\
+SPEI-12 & 1,085 & (0,768) & 155.040 \\
+SPEI-24 & 0,340 & (0,856) & 155.040 \\
+SPEI-6 ponderado pela área & 1,439$^{***}$ & (0,514) & 155.040 \\
+\multicolumn{4}{l}{\textit{Efeitos fixos}} \\*
+Município e mês & 2,411$^{***}$ & (0,524) & 155.040 \\
+Sazonalidade própria (município $\times$ mês do calendário) & 1,479$^{***}$ & (0,532) & 155.040 \\
+Mesorregião $\times$ mês & 1,237$^{**}$ & (0,500) & 155.040 \\
+Bacia de nível 2 $\times$ mês & 1,713$^{***}$ & (0,487) & 155.040 \\
+Bacia de nível 3 $\times$ mês & 0,881 & (0,677) & 150.144 \\
+Tendência linear por município & 0,786$^{**}$ & (0,365) & 155.040 \\
+\multicolumn{4}{l}{\textit{Amostra}} \\*
+Sem capitais & 1,548$^{***}$ & (0,517) & 153.204 \\
+Sem 2020-2021 & 2,045$^{***}$ & (0,590) & 136.800 \\
+Sem 2015-2021 & 2,518$^{***}$ & (0,811) & 91.200 \\
+Sem o Maranhão & 0,955$^{**}$ & (0,436) & 120.564 \\
+\multicolumn{4}{l}{\textit{Episódios de El Niño e subperíodos}} \\*
+Sem 2015-2016 e 2023-2024 & 1,187$^{*}$ & (0,701) & 118.560 \\
+Apenas 2009-2016 & 1,833$^{**}$ & (0,821) & 72.960 \\
+Apenas 2017-2025$^{c}$ & 0,620 & (0,464) & 82.080 \\
+\multicolumn{4}{l}{\textit{Série de população}} \\*
+Série anual do IBGE (sem interpolação) & 1,535$^{***}$ & (0,509) & 155.040 \\
+População fixa em 2010 & 1,577$^{***}$ & (0,522) & 155.040 \\
+Série do IBGE e população de 2010 $\times$ tendência & 1,531$^{***}$ & (0,508) & 155.040 \\
+\multicolumn{4}{l}{\textit{Estimador e inferência}} \\*
+Ponderado pela população & 1,155$^{**}$ & (0,576) & 155.040 \\
+PPML, contagem com população como exposição$^{a}$ & 0,040 & (0,045) & 154.922 \\
+Margem extensiva: Pr(ao menos uma internação)$^{b}$ & 0,015$^{***}$ & (0,006) & 155.040 \\
+Margem intensiva: taxa se positiva & 2,162$^{**}$ & (0,975) & 66.709 \\
+Erros agrupados por bacia & 1,528$^{***}$ & (0,478) & 155.040 \\
+Erros de Conley, corte de 100 km$^{d}$ & 1,528$^{***}$ & (0,484) & 155.040 \\
+Erros de Conley, corte de 250 km$^{d}$ & 1,528$^{***}$ & (0,479) & 155.040 \\
+Erros de Conley, corte de 500 km$^{d}$ & 1,528$^{***}$ & (0,485) & 155.040 \\
+\multicolumn{4}{l}{\textit{Variação de um mês para o outro}} \\*
+Primeira diferença, UF $\times$ mês & 0,156 & (0,308) & 154.280 \\
+DIDM, sem efeitos dinâmicos$^{e}$ & 0,702 & (0,791) & 11.049 \\
+Placebo do DIDM (mês anterior à mudança)$^{e}$ & -0,315 & (0,541) & 8.099 \\
+\hline
+\end{longtable}}

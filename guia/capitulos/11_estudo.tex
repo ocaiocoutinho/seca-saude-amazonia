@@ -1,0 +1,111 @@
+\aula{Estudo dirigido}\label{estudo}
+\section{Estudo dirigido 01 – Modelo teórico}
+Resolva com papel e lápis. Em cada demonstração, indique as variáveis mantidas fixas e o pressuposto usado para determinar o sinal. Ao terminar, explique o resultado sem recorrer à fórmula. As resoluções estão na seção \ref{resolucoes}.
+
+\quest{01}{Sejam $L=90$ e $V(s)=15-3s$, com $0\leq s<5$.}
+\begin{enumerate}
+\item Obtenha $c_s$ e $c_{ss}$ pelo quociente ou pela regra da potência.
+\item Calcule $c(1)$, $c(2)$ e $c(3)$. Relacione as duas diferenças à segunda derivada.
+\item O que ocorreria se a carga fosse $L(s)=6V(s)$?
+\end{enumerate}
+
+\quest{02}{Suponha $\pi(c)=c/(1+c)$, com $c>0$.}
+\begin{enumerate}
+\item Determine $\pi'$, $\pi''$ e $h'$ para $h(c)=c\pi'(c)$.
+\item Para que doses a hipótese \eqref{dose} vale?
+\item Calcule $2\pi'+c\pi''$. A condição sobre $h$ é necessária para a convexidade em $s$ quando $V$ é linear?
+\end{enumerate}
+
+\quest{03}{Parta de $R=\mu\pi((1-\tau)c)+(1-\mu)\pi(c)$.}
+\begin{enumerate}
+\item Derive $R_s$ e $R_{s\mu}$ explicitamente. Em que passo entra a função $h$?
+\item Substitua $\tau=0$. Depois, substitua $\mu=\tau=1$ na primeira derivada.
+\item Com cobertura fixa, derive $R_\tau$. Qual a diferença econômica entre ampliar a rede e tratar melhor a água?
+\end{enumerate}
+
+\quest{04}{Considere $A=\sigma R H$, com $H=1-G(\bar\theta)$, $\sigma=0{,}8$, $R=0{,}04$, $H=0{,}1$, $R_s=0{,}005$ e $g(\bar\theta)=0{,}2$.}
+\begin{enumerate}
+\item Calcule $A_s$ quando $\bar\theta_s=-0{,}10$.
+\item Que valor de $\bar\theta_s$ anularia a resposta das internações apesar do crescimento da doença?
+\end{enumerate}
+
+\quest{05}{Uma família minimiza $J=a+9s/(1+a)$, com $a\geq0$ e $s\geq0$. Resolva a escolha, encontre o limiar para defesa positiva, calcule o custo ótimo para $s=4$ e demonstre o teorema do envelope nesse ponto. Qual seria a resposta marginal da doença monetizada?}
+
+\quest{06}{Um planejador tem $C(\mu)=500\mu^2$, $N=100$, $b_N=2$ e $b_D=12$. Calcule $\mu^*$ se $p=0{,}3$ e se $p=0{,}9$. Qual a menor probabilidade de seca que justifica cobertura integral? Explique onde deixa de valer a fórmula de solução interior.}
+
+
+\section{Estudo dirigido 02 – Estratégia empírica}
+\quest{07}{Dois municípios da mesma UF apresentam as seguintes taxas e condições de seca.}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& $Y_1$ & $Y_2$ & $S_1$ & $S_2$\\\midrule
+A & 7 & 14 & 0 & 1\\
+B & 9 & 12 & 0 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+Calcule o efeito por diferença em diferenças. Retire os efeitos de município e data de $S$ e $Y$ e aplique a equação \eqref{fwl}. O que muda se B também entrar na seca?
+
+\quest{08}{O SPEI-6 de um mês vale $-1{,}5$ exatamente. Em qual faixa o mês entra? Qual é a referência para o respectivo coeficiente da Tabela 7 e para o coeficiente da Tabela 8? Por que 1,528 não corresponde ao aumento de 1,528\%?}
+
+\quest{09}{Use a estimativa anual de 4,572. Calcule $t$ e o intervalo de 95\% usando primeiro o EP municipal de 2,198 e depois o de Conley de 1,609. O que permaneceu constante? Qual a unidade econômica da estimativa?}
+
+\quest{10}{Um conjunto fictício de observações fora da seca soma 12 internações e 80 mil pessoas-mês. Na seca são nove internações e 40 mil pessoas-mês. Em uma regressão de Poisson com constante, indicador de seca e exposição, obtenha as taxas, $\widehat\beta$ e a mudança percentual. Compare com a variação das contagens brutas.}
+
+\quest{11}{O PPML de outro desfecho produz $\widehat\beta=-0{,}223$ e EP de 0,098. Obtenha a transformação exata, o intervalo percentual de 95\% e a aproximação linear. Em seguida, explique por que uma linha com zero contribui para a estimação.}
+
+\quest{12}{Aplique os dois estágios de BKY a $p=(0{,}004,0{,}023,0{,}041,0{,}800)$ com $Q=0{,}05$. Registre os quatro limites de cada rodada. Compare a decisão com BH simples a 5\%.}
+
+\quest{13}{Em um modelo com interação, $\widehat\phi=1{,}4$, $\widehat\theta=0{,}6$, $\EP(\widehat\phi)=0{,}5$, $\EP(\widehat\theta)=0{,}3$ e $\widehat{\Cov}(\widehat\phi,\widehat\theta)=-0{,}06$. Calcule os efeitos e erros-padrão em $z=-1$ e $z=1$. Teste diretamente a diferença entre os dois efeitos.}
+
+\quest{14}{Uma sequência de seca é $(0,0,1,1,0,1)$. Quantas entradas, saídas e permanências existem? Por que o primeiro mês fora da seca pode ser um controle ruim se a doença tiver efeitos defasados?}
+
+\quest{15}{Na Tabela 11, SPEI-24 tem coeficiente de 0,340 e erro-padrão de 0,856. Calcule o valor-$p$ bilateral aproximado. Por que o erro-padrão e o valor-$p$ não podem ser confundidos?}
+
+\quest{16}{Uma cidade de 50 mil habitantes enfrenta três meses de cauda seca. Use os coeficientes municipais de 1,528 internação e R\$ 810,36 por 100 mil para calcular contagem e gasto adicionais previstos. Por que não se deve tratar essa previsão como custo social total?}
+
+
+\section{Gabarito comentado do modelo teórico}\label{resolucoes}
+\sol{01}{Escreva $c=90(15-3s)^{-1}$. A cada derivada surge um fator $-3$ pela regra da cadeia. Logo,
+\[
+ c_s=270(15-3s)^{-2},\qquad c_{ss}=1.620(15-3s)^{-3}>0.
+\]
+As concentrações são $7{,}5$, $10$ e $15$. Os acréscimos de 2,5 e 5 refletem a convexidade. Com $L=6V$, a concentração seria sempre 6 e ambas as derivadas seriam zero. A hipótese sobre a carga faz diferença.}
+
+\sol{02}{Reescreva $\pi=1-(1+c)^{-1}$. Assim,
+\[
+ \pi'=\frac{1}{(1+c)^2},\quad
+ \pi''=\frac{-2}{(1+c)^3},\quad
+ h'=\frac{1+c-2c}{(1+c)^3}=\frac{1-c}{(1+c)^3}.
+\]
+A hipótese estrita vale para $0<c<1$. Por outro lado, $2\pi'+c\pi''=2/(1+c)^3>0$ para todo $c>0$. A hipótese sobre $h$ é suficiente para a convexidade do termo ambiental e também serve para assinar as derivadas cruzadas. Neste exemplo, a convexidade sobrevive além da região em que a hipótese vale.}
+
+\sol{03}{Com $b=1-\tau$ fixo, $R_s=[\mu b\pi'(bc)+(1-\mu)\pi'(c)]c_s$. Diferenciando em $\mu$, obtemos $R_{s\mu}=[b\pi'(bc)-\pi'(c)]c_s$. Multiplique e divida por $c$ para escrever $[h(bc)-h(c)]c_s/c$. Para $\tau=0$, $b=1$ e a interação é zero. Se $\mu=\tau=1$, temos $R_s=0$. Por fim, $R_\tau=-\mu c\pi'(bc)$, negativo para cobertura positiva e $c>0$. Melhorar o tratamento reduz a dose entre os já atendidos. Expandir a cobertura muda a composição dos dois grupos.}
+
+\sol{04}{Use $A_s=\sigma(HR_s-Rg\bar\theta_s)$. A parcela de incidência é $0{,}8(0{,}1)(0{,}005)=0{,}0004$. A do limiar é $-0{,}8(0{,}04)(0{,}2)(-0{,}10)=0{,}00064$. O total é 0,00104. Para zerá-lo, $\bar\theta_s=HR_s/(Rg)=0{,}0005/0{,}008=0{,}0625$. Um custo de acesso maior pode ocultar parte da morbidade.}
+
+\sol{05}{Da condição $1-9s/(1+a)^2=0$, segue $a^*=\max\{0,3\sqrt{s}-1\}$. A defesa é positiva para $s>1/9$. Em $s=4$, $a^*=5$ e o custo é $5+36/6=11$. No interior, $TC=6\sqrt{s}-1$ e $TC'=3/\sqrt{s}$. Em $s=4$, obtemos 1,5, exatamente $J_s=9/(1+5)$. A doença monetizada é $3\sqrt{s}$, cuja derivada nesse ponto é 0,75. Os outros 0,75 vêm do gasto defensivo.}
+
+\sol{06}{O benefício marginal é $100(2+10p)$ e o custo marginal é $1.000\mu$. A solução irrestrita é $0{,}2+p$. Em $p=0{,}3$, a cobertura ótima é 50\%. Em $p=0{,}9$, a solução irrestrita daria 110\%, logo a restrição impõe 100\%. A cobertura integral começa em $p=0{,}8$. A partir daí, maior frequência não aumenta a fração conectada.}
+
+
+\section{Gabarito comentado da estratégia empírica}
+\sol{07}{A diferença é $(14-7)-(12-9)=4$. Na ordem A1, A2, B1, B2, os resíduos de $S$ são $(-0{,}25,0{,}25,0{,}25,-0{,}25)$ e os de $Y$ são $(-1,1,1,-1)$. A soma dos produtos vale 1 e a soma dos quadrados de $\widetilde S$ vale 0,25. O quociente é 4. Se B também entrar, a seca será idêntica ao indicador da segunda data e o denominador será zero.}
+
+\sol{08}{$-1{,}5$ está em $(-2\,;\,-1{,}5]$, a seca severa, e também na cauda seca. Na Tabela 7 a referência é neutra. Na 8, reúne todos os meses com SPEI superior a $-1{,}5$. A unidade de 1,528 é internação por 100 mil habitantes no mês. Em relação à média, $100(1{,}528/14{,}3)=10{,}69\%$.}
+
+\sol{09}{Com agrupamento municipal, $t=4{,}572/2{,}198=2{,}08$ e o intervalo é $[0{,}264\,;\,8{,}880]$. Com Conley, $t=2{,}84$ e o intervalo é $[1{,}418\,;\,7{,}726]$. A estimativa permanece 4,572 por 100 mil na soma anual para cada mês seco adicional.}
+
+\sol{10}{As taxas são 15 e 22,5 por 100 mil. A razão é 1,5 e $\widehat\beta=\ln(1{,}5)=0{,}4055$. A taxa cresceu 50\%, embora a contagem tenha caído 25\%. A exposição diminuiu pela metade.}
+
+\sol{11}{A variação exata é $100(e^{-0{,}223}-1)\simeq-20{,}0\%$. O intervalo do coeficiente é $[-0{,}41508\,;\,-0{,}03092]$. Transforme as pontas para obter aproximadamente $[-34{,}0\%\,;\,-3{,}0\%]$. A aproximação de $-22{,}3\%$ exagera a queda. Quando $c_i=0$, a linha contribui com $-\lambda_i$ ao critério e $-x_i\lambda_i$ ao escore.}
+
+\sol{12}{Use $u_1=0{,}047619$. Os limites iniciais são 0,01190, 0,02381, 0,03571 e 0,04762. Os dois primeiros passam. Dividindo agora por 2, os limites são 0,02381, 0,04762, 0,07143 e 0,09524. Rejeitam-se três hipóteses. O BH simples teria limites 0,0125, 0,025, 0,0375 e 0,05, rejeitando apenas as duas primeiras.}
+
+\sol{13}{Para $z=-1$, o efeito é 0,8 com EP $\sqrt{0{,}25+0{,}09+0{,}12}=0{,}678$. Para $z=1$, é 2 com EP $\sqrt{0{,}25+0{,}09-0{,}12}=0{,}469$. A diferença é $2\widehat\theta=1{,}2$ com EP de 0,6. Assim, $t=2$ e $p\simeq0{,}046$ pela normal. A covariância desaparece do contraste porque o intercepto comum se cancela.}
+
+\sol{14}{As variações são $(0,1,0,-1,1)$. Há duas entradas, uma saída e duas permanências. No primeiro mês após a saída, o desfecho pode ainda refletir a exposição anterior. Um mês atualmente fora da cauda não é necessariamente um mês sem influência da seca.}
+
+\sol{15}{$t=0{,}340/0{,}856\simeq0{,}397$. Logo, $2[1-\Phi(0{,}397)]\simeq0{,}691$. O valor de 0,856 é o erro-padrão, medido na unidade do coeficiente, enquanto o valor-$p$ de 0,691 é uma probabilidade. Não se rejeita a hipótese nula a 5\%.}
+
+\sol{16}{A exposição equivale a $3(50.000/100.000)=1{,}5$ unidades. As previsões são $1{,}5(1{,}528)=2{,}292$ internações e $1{,}5(810{,}36)=\mathrm{R}\$\,1.215{,}54$. São expectativas. O gasto não inclui defesa privada nem todos os custos da doença.}

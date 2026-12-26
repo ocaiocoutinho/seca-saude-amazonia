@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'self'; base-uri 'none'; form-action 'none'">
+<title>{{TITULO}} | Seca e internações na Amazônia Legal</title>
+<meta name="description" content="Monografia, guia de estudo e literatura sobre seca, abastecimento de água e internações por doenças infecciosas intestinais na Amazônia Legal.">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<script src="assets/tema.js"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v={{V}}">
+</head>
+<body data-slug="{{SLUG}}" data-base="{{BASE}}" data-tipo="{{TIPO}}">
+<a class="pular" href="#texto">Ir para o texto</a>
+<header class="topo">
+<button type="button" class="ic" id="b-menu" aria-label="Abrir o sumário" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="marca" href="index.html"><strong>Seca e internações</strong><span>Amazônia Legal, 2009-2025</span></a>
+<div class="busca"><input id="busca" type="search" placeholder="Buscar no site" aria-label="Buscar no site" autocomplete="off"><div id="achados" role="listbox" hidden></div></div>
+<button type="button" class="ic" id="b-tema" aria-label="Alternar entre modo claro e escuro"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+</header>
+<div class="corpo">
+<nav class="lateral" id="lateral" aria-label="Sumário">{{LATERAL}}</nav>
+<div class="veu" id="veu"></div>
+<main>
+<div class="barra" id="barra" role="toolbar" aria-label="Leitura e edição"></div>
+<div id="aviso" class="aviso" hidden></div>
+<p class="migalha">{{MIG}}</p>
+<h1>{{H1}}</h1>
+<article id="texto">{{CONTEUDO}}</article>
+{{INDICE}}
+<nav class="pn" aria-label="Páginas vizinhas">{{NAV}}</nav>
+<footer>Caio G. V. Coutinho. Monografia em Ciências Econômicas, UFPE. <a href="https://github.com/ocaiocoutinho/seca-saude-amazonia">Repositório</a></footer>
+</main>
+</div>
+<div id="flutua" class="flutua" role="toolbar" aria-label="Marcar o trecho selecionado" hidden></div>
+<div id="dica" class="dica" hidden></div>
+<dialog id="dlg"></dialog>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/purify.min.js"></script>
+<script src="assets/graficos.js?v={{V}}"></script>
+<script src="assets/app.js?v={{V}}"></script>
+</body>
+</html>

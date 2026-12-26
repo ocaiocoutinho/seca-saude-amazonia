@@ -1,0 +1,1010 @@
+{
+ "f24": {
+  "rot": "Jiménez-Muñoz et al. (2016)",
+  "tit": "Record-Breaking Warming and Extreme Drought in the Amazon Rainforest during the Course of El Niño 2015–2016",
+  "q": [
+   [
+    "PDF, p. 1",
+    "unprecedented warming and a larger extent of extreme drought in Amazonia compared to the earlier strong EN events"
+   ],
+   [
+    "PDF, p. 1",
+    "Typical EN-like drought conditions were observed only in eastern Amazonia, whilst in western Amazonia there was an unusual wetting."
+   ]
+  ],
+  "url": "",
+  "num": "01",
+  "met": "Climatologia",
+  "perg": "Por que a seca de 2015-2016 foi excepcional?",
+  "res": [
+   "Os autores comparam o El Niño de 2015-2016 a dois episódios fortes anteriores, os de 1982-1983 e 1997-1998. Analisam temperatura, distribuição da seca e posição das anomalias de temperatura da superfície do Pacífico. A pergunta é se um El Niño de intensidade semelhante produz necessariamente a mesma configuração de seca.",
+   "A tendência regional de aquecimento coincidiu com o evento prolongado. A área em seca extrema foi maior do que nos dois episódios anteriores. A média regional esconde um contraste decisivo. Enquanto o leste apresentou o padrão seco esperado, o oeste teve umidade excepcional. Os autores associam essa divisão à localização do aquecimento oceânico."
+  ]
+ },
+ "f16": {
+  "rot": "Espinoza et al. (2024)",
+  "tit": "The New Record of Drought and Warmth in the Amazon in 2023 Related to Regional and Global Climatic Features",
+  "q": [
+   [
+    "PDF p. 1",
+    "On October 26th 2023 the water levels at the port of Manaus reached its lowest record since 1902 (12.70 m)."
+   ]
+  ],
+  "url": "https://www.nature.com/articles/s41598-024-58782-5",
+  "num": "02",
+  "met": "Climatologia",
+  "perg": "Como se formou o recorde de 2023?",
+  "res": [
+   "Espinoza e coautores reconstituem a seca e o calor de 2023 com séries de nível fluvial, chuva, temperatura, circulação atmosférica e condições oceânicas. Em vez de resumir o ano por um indicador único, distinguem dois períodos e duas partes da bacia.",
+   "Entre novembro de 2022 e fevereiro de 2023, anomalias no transporte de umidade acompanharam o déficit de chuva no sudoeste. Entre junho e agosto de 2023, o movimento descendente do ar favoreceu calor e escassez de chuva no norte. A passagem de La Niña para El Niño, combinada ao aquecimento dos oceanos, ajuda a explicar a sequência. Em 26 de outubro, o porto de Manaus registrou 12,70 m, então o mínimo desde 1902."
+  ]
+ },
+ "f34": {
+  "rot": "UNICEF (2024)",
+  "tit": "UNICEF e parceiros atuam para reduzir impacto da seca no Amazonas",
+  "q": [
+   [
+    "PDF, p. 3",
+    "Foram cerca de 150 mil famílias - ou 600 mil pessoas - atingidas pela seca, segundo a Defesa Civil do estado do Amazonas."
+   ]
+  ],
+  "url": "",
+  "num": "03",
+  "met": "Comunicado institucional",
+  "perg": "Quem foi atingido pela seca no Amazonas?",
+  "res": [
+   "Em 20 de junho de 2024, o UNICEF descreveu a preparação para nova estiagem no Amazonas a partir da experiência de 2023. O comunicado combina informações da Defesa Civil estadual e relatos de necessidades levantadas junto a municípios, comunidades indígenas e ribeirinhas.",
+   "Em 2023, os 62 municípios amazonenses declararam emergência. A estimativa estadual era de aproximadamente 150 mil famílias atingidas, equivalentes a 600 mil pessoas. A resposta descrita inclui acesso à água e ao saneamento, saúde, nutrição e preparação das equipes locais para novas emergências."
+  ]
+ },
+ "f25": {
+  "rot": "Kala, Balboni e Zou (2026)",
+  "tit": "Climate Adaptation",
+  "q": [
+   [
+    "PDF, p. 18",
+    "transport infrastructure can facilitate individual adaptation by short-term migration."
+   ]
+  ],
+  "url": "",
+  "num": "05",
+  "met": "Revisão de literatura",
+  "perg": "Quais decisões reduzem os danos climáticos?",
+  "res": [
+   "A revisão reúne evidências sobre como choques climáticos atingem famílias, firmas e economias de países em desenvolvimento. Os autores organizam as respostas em torno de crédito e seguros, tecnologias, inovação, deslocamento das pessoas e políticas públicas. Examinam tanto os danos evitados quanto os custos de adaptação.",
+   "Parte do dano se transmite por cadeias produtivas, mercados de crédito e migração. Mesmo quando os agentes conseguem reagir, frequentemente resta uma perda. Uma estrada, por exemplo, pode viabilizar deslocamentos temporários para lugares menos expostos. A infraestrutura muda o conjunto de ações disponíveis às famílias."
+  ]
+ },
+ "f13": {
+  "rot": "del Valle (2024)",
+  "tit": "Saving Lives with Indexed Disaster Funds: Evidence from Mexico",
+  "q": [
+   [
+    "PDF, p. 1",
+    "accelerated reconstruction of public infrastructure can fully reduce postdisaster excess mortality in the short-run"
+   ],
+   [
+    "PDF, p. 1",
+    "Fonden’s impact is concentrated in areas with medical infrastructure and among conditions responsive to basic and freely available medical care."
+   ],
+   [
+    "Resumo publicado",
+    "Fonden's impact is concentrated in areas with medical infrastructure"
+   ]
+  ],
+  "url": "https://www.aeaweb.org/articles?id=10.1257/pol.20220066",
+  "num": "06",
+  "met": "Quase-experimento",
+  "perg": "Por que a reconstrução pode salvar vidas?",
+  "res": [
+   "O estudo avalia o Fonden, fundo mexicano com regras prévias de acesso a recursos para enfrentar desastres. A estratégia explora uma descontinuidade na elegibilidade, comparando localidades próximas do limiar para investigar se a disponibilização de recursos e a reconstrução acelerada alteram a mortalidade posterior.",
+   "O acesso ao mecanismo reduz a mortalidade excedente após o desastre. Os benefícios concentram-se onde já existia infraestrutura médica e em causas sensíveis ao atendimento básico disponível. O padrão é compatível com a recuperação mais rápida do acesso a serviços essenciais. A versão de trabalho enviada tem título diferente do artigo publicado."
+  ]
+ },
+ "f14": {
+  "rot": "Deschênes e Greenstone (2011)",
+  "tit": "Climate Change, Mortality, and Adaptation: Evidence from Annual Fluctuations in Weather in the US",
+  "q": [
+   [
+    "PDF, p. 1",
+    "Using random year-to-year variation in temperature, we document the relationship between daily temperatures and annual mortality rates"
+   ]
+  ],
+  "url": "",
+  "num": "07",
+  "met": "Painel climático",
+  "perg": "O que o consumo de energia revela sobre adaptação?",
+  "res": [
+   "O artigo usa oscilações meteorológicas entre anos nos Estados Unidos para relacionar a frequência de dias em diferentes faixas de temperatura à mortalidade anual e ao consumo residencial de energia. Os dois desfechos permitem observar simultaneamente o dano à saúde e um recurso usado para evitá-lo.",
+   "Tanto a mortalidade como o uso de energia aumentam nos extremos da distribuição de temperatura. Aplicando as relações estimadas ao cenário climático considerado, os autores projetam aumentos de cerca de 3\\% na mortalidade ajustada por idade e 11\\% no consumo residencial ao fim do século. Eles ressalvam que novas formas de adaptação podem reduzir os custos de longo prazo."
+  ]
+ },
+ "f8": {
+  "rot": "Carleton et al. (2022)",
+  "tit": "Valuing the Global Mortality Consequences of Climate Change Accounting for Adaptation Costs and Benefits",
+  "q": [
+   [
+    "PDF, p. 2",
+    "Critically, this relationship is flattened by higher incomes and adaptation to local climate."
+   ]
+  ],
+  "url": "",
+  "num": "08",
+  "met": "Estimação e projeção",
+  "perg": "Quanto custa adaptar-se a temperaturas extremas?",
+  "res": [
+   "Com dados subnacionais de 40 países, o trabalho estima a relação entre temperatura e mortalidade por idade. Investiga como a renda e o clima habitual alteram essa relação. Depois projeta riscos para outras regiões e cenários futuros, incorporando os recursos gastos para se adaptar.",
+   "A mortalidade apresenta uma curva em U, com aumento no frio e no calor extremos, sobretudo entre pessoas idosas. O perfil é menos acentuado em locais de maior renda e mais adaptados às condições habituais. O estudo usa as escolhas observadas de proteção para inferir custos que não aparecem diretamente nos registros de óbitos."
+  ]
+ },
+ "f20": {
+  "rot": "Grossman (1972)",
+  "tit": "On the Concept of Health Capital and the Demand for Health",
+  "q": [
+   [
+    "PDF, p. 1",
+    "health can be viewed as a durable capital stock that produces an output of healthy time."
+   ],
+   [
+    "PDF, p. 3",
+    "Gross investments in health capital are produced by household production functions whose direct inputs include the own time of the consumer and market goods such as medical care, diet, exercise, recreation, and housing."
+   ]
+  ],
+  "url": "",
+  "num": "09",
+  "met": "Modelo econômico",
+  "perg": "Por que as pessoas demandam cuidados de saúde?",
+  "res": [
+   "Grossman modela a saúde como um estoque que produz tempo em boas condições físicas. O estoque inicial se deprecia e pode ser recomposto por investimentos. A família combina tempo próprio, assistência médica e outros bens, sob restrições de renda e de horas disponíveis, para escolher quanto investir.",
+   "A assistência médica é um insumo da produção de saúde. A demanda por ela depende de quanto vale o tempo saudável, do ritmo de depreciação e da eficiência com que a família transforma recursos em saúde. O modelo permite que alguém com saúde pior demande mais cuidados, embora disponha de um estoque menor."
+  ]
+ },
+ "f4": {
+  "rot": "Barreca et al. (2016)",
+  "tit": "Adapting to Climate Change: The Remarkable Decline in the US Temperature-Mortality Relationship over the Twentieth Century",
+  "q": [
+   [
+    "PDF, p. 1",
+    "declined by 75 percent."
+   ],
+   [
+    "PDF, p. 2",
+    "the diffusion of residential air conditioning explains essentially the entire decline in hot day–related fatalities."
+   ]
+  ],
+  "url": "",
+  "num": "10",
+  "met": "Adaptação tecnológica",
+  "perg": "Como o ar-condicionado alterou a mortalidade por calor?",
+  "res": [
+   "O artigo acompanha a relação entre temperaturas diárias e mortalidade nos Estados Unidos ao longo do século XX. Os autores comparam períodos e investigam se a difusão de tecnologias e a expansão de serviços explicam por que um dia quente passou a produzir menos mortes.",
+   "O efeito sobre a mortalidade de dias com temperatura média acima de 80 \\textdegree{}F, cerca de 26,7 \\textdegree{}C, diminuiu 75\\%. Quase toda a queda ocorreu depois de 1960. Os autores atribuem a maior parte da redução à disseminação do ar-condicionado residencial. A tecnologia altera a exposição efetiva mesmo quando a temperatura externa é a mesma."
+  ]
+ },
+ "f22": {
+  "rot": "Harrington e Portney (1987)",
+  "tit": "Valuing the Benefits of Health and Safety Regulation",
+  "q": [
+   [
+    "PDF, p. 1",
+    "defensive or averting expenditures that individuals can and do make to protect their well-being"
+   ],
+   [
+    "PDF, p. 3",
+    "If P is a drinking water contaminant, D might represent the purchase of bottled water or a filtration system for the tap."
+   ],
+   [
+    "PDF, p. 12",
+    "the cost-of-illness approach can be used as a lower bound for true benefits in most interesting cases."
+   ]
+  ],
+  "url": "",
+  "num": "11",
+  "met": "Economia do bem-estar",
+  "perg": "O gasto com doença mede o benefício de preveni-la?",
+  "res": [
+   "Harrington e Portney estudam como valorar uma regulação que reduz riscos à saúde. No modelo, as pessoas podem mudar o próprio comportamento para diminuir a exposição. Os autores relacionam o custo da doença, os gastos para evitá-la e a disposição a pagar por uma melhora ambiental.",
+   "A compra de um filtro ou de água engarrafada consome recursos e reduz o risco que se observa depois da escolha. Uma melhora na água pode poupar esses recursos e evitar doenças. Sob as hipóteses examinadas, o custo da doença pode oferecer um limite inferior aos benefícios, mas a relação depende das possibilidades de defesa e dos componentes de bem-estar considerados."
+  ]
+ },
+ "f15": {
+  "rot": "Deschênes, Greenstone e Shapiro (2017)",
+  "tit": "Defensive Investments and the Demand for Air Quality: Evidence from the NOx Budget Program",
+  "q": [
+   [
+    "PDF, p. 3",
+    "accounts for both defensive expenditures and the direct health impacts."
+   ],
+   [
+    "Artigo publicado, p. 2958",
+    "The demand for air quality depends on health impacts and defensive investments"
+   ]
+  ],
+  "url": "https://epic.uchicago.edu/wp-content/uploads/sites/5/2019/07/Publication-3-1.pdf",
+  "num": "12",
+  "met": "Avaliação de política",
+  "perg": "O que o gasto com medicamentos acrescenta à avaliação ambiental?",
+  "res": [
+   "Os autores exploram a implantação de um programa dos Estados Unidos que limitou emissões de óxidos de nitrogênio. Comparam regiões e períodos sujeitos a regras distintas e acompanham emissões, ozônio, compra de medicamentos e mortalidade. O desenho permite investigar se o ar mais limpo também reduz gastos privados de proteção.",
+   "O programa diminuiu a poluição e foi acompanhado por menos compras de medicamentos e menor mortalidade. A economia de medicamentos representou uma parcela relevante do benefício estimado. Avaliar a política apenas pelas mortes evitadas deixaria de fora recursos liberados para outros usos."
+  ]
+ },
+ "f1": {
+  "rot": "Alsan e Goldin (2019)",
+  "tit": "Watersheds in Child Mortality: The Role of Effective Water and Sewerage Infrastructure, 1880–1920",
+  "q": [
+   [
+    "Arquivo 77, p. 1",
+    "the independent and combined effects of clean water and effective sewerage systems on under-five mortality."
+   ],
+   [
+    "Arquivo 77, p. 1",
+    "We find the two interventions were complementary"
+   ],
+   [
+    "Arquivo 93, p. 2",
+    "together account for approximately one-third of the decline in log child mortality during the 41 years."
+   ]
+  ],
+  "url": "",
+  "num": "13",
+  "met": "História econômica",
+  "perg": "Água limpa e esgoto funcionam melhor juntos?",
+  "res": [
+   "O trabalho acompanha a implantação de sistemas de água limpa e esgotamento na área de Boston, em Massachusetts, de 1880 a 1920. A diferença nas datas de acesso permite comparar a mortalidade de crianças menores de cinco anos quando apenas um serviço está presente e quando ambos estão disponíveis.",
+   "Os efeitos conjuntos são maiores do que uma leitura isolada de cada serviço faria supor. A combinação responde por cerca de um terço da queda observada no logaritmo da mortalidade de menores de cinco anos durante o período. O resultado reforça a importância de impedir que o descarte de resíduos volte a comprometer a água consumida."
+  ]
+ },
+ "f17": {
+  "rot": "Galiani, Gertler e Schargrodsky (2005)",
+  "tit": "Water for Life: The Impact of the Privatization of Water Services on Child Mortality",
+  "q": [
+   [
+    "PDF, p. 2",
+    "child mortality fell 8 percent in the areas that privatized their water services"
+   ],
+   [
+    "PDF, p. 2",
+    "the effect was largest (26 percent) in the poorest areas."
+   ]
+  ],
+  "url": "",
+  "num": "14",
+  "met": "Avaliação de política",
+  "perg": "O que mudou com a privatização da água na Argentina?",
+  "res": [
+   "Durante a década de 1990, municípios argentinos transferiram os serviços de água para operadores privados em momentos diferentes. Os autores comparam a evolução da mortalidade de crianças nos municípios com e sem privatização. Também separam causas de morte para verificar se as mudanças se concentram em doenças sensíveis ao serviço de água.",
+   "A mortalidade de crianças caiu aproximadamente 8\\% nas áreas que privatizaram os serviços e 26\\% nas mais pobres. As reduções se concentraram em doenças infecciosas e parasitárias. A ausência de padrão semelhante em causas sem ligação esperada com a água reforça a interpretação proposta."
+  ]
+ },
+ "f18": {
+  "rot": "Gamper-Rabindran, Khan e Timmins (2010)",
+  "tit": "The Impact of Piped Water Provision on Infant Mortality in Brazil: A Quantile Panel Data Approach",
+  "q": [
+   [
+    "PDF, p. 1",
+    "the provision of piped water reduces infant mortality by significantly more at the higher conditional quantiles of the IMR distribution than at the lower conditional quantiles (except for cases of extreme underdevelopment)."
+   ]
+  ],
+  "url": "",
+  "num": "15",
+  "met": "Regressão quantílica em painel",
+  "perg": "Em que municípios a água encanada pode gerar maior ganho?",
+  "res": [
+   "O estudo investiga a expansão da água encanada no Brasil e a mortalidade infantil. Municípios com melhor provisão também diferem em renda, infraestrutura e condições sanitárias. Para lidar com heterogeneidade persistente e investigar efeitos distributivos, os autores aplicam um método de regressão quantílica para dados em painel.",
+   "A redução estimada é maior nos quantis condicionais mais altos da mortalidade infantil. Em condições de subdesenvolvimento extremo, a relação pode enfraquecer. O padrão sugere que a presença de outros insumos de saúde pública condiciona a capacidade de transformar água encanada em ganhos de saúde."
+  ]
+ },
+ "f28": {
+  "rot": "Rocha e Soares (2015)",
+  "tit": "Water Scarcity and Birth Outcomes in the Brazilian Semiarid",
+  "q": [
+   [
+    "PDF, p. 1",
+    "We find that negative rainfall shocks are robustly correlated with higher infant mortality, lower birth weight, and shorter gestation periods."
+   ],
+   [
+    "PDF, p. 1",
+    "Mortality effects are concentrated on intestinal infections and malnutrition"
+   ],
+   [
+    "PDF, p. 2",
+    "the estimated impact of rainfall fluctuation decreases monotonically with municipality coverage of piped water and sanitation"
+   ]
+  ],
+  "url": "",
+  "num": "16",
+  "met": "Painel brasileiro",
+  "perg": "A falta de chuva na gestação afeta a saúde ao nascer?",
+  "res": [
+   "Rocha e Soares relacionam flutuações de chuva durante a gravidez aos resultados dos nascimentos no semiárido brasileiro. Exploram diferenças entre momentos da gestação, estações do ano, causas de morte e infraestrutura sanitária municipal para distinguir mecanismos ligados à escassez de água.",
+   "Menos chuva durante a gestação se associa a maior mortalidade infantil, menor peso ao nascer e menor duração da gravidez. As mortes por infecções intestinais e desnutrição concentram parte importante do resultado. A resposta à chuva enfraquece com maior cobertura de água encanada e saneamento."
+  ]
+ },
+ "f9": {
+  "rot": "Costa et al. (2025)",
+  "tit": "Sharp Decline of Diarrhea Hospitalizations Despite Historical Drought in Brazil: The Potential Role of Local Water Supply and Public Health Measures",
+  "q": [
+   [
+    "PDF, p. 1",
+    "Those measures were associated with a reduction in the incidence of diarrhea hospitalizations"
+   ]
+  ],
+  "url": "",
+  "num": "17",
+  "met": "Estudo de caso",
+  "perg": "Como as internações caíram durante uma seca histórica?",
+  "res": [
+   "Costa e coautores acompanham o Ceará durante uma seca prolongada iniciada em 2012. Reúnem informações sobre reservatórios, deterioração da qualidade da água, internações por diarreia e respostas de abastecimento e saúde pública. O objetivo é entender a coexistência de escassez severa e melhora no indicador hospitalar.",
+   "Mesmo com forte redução das reservas hídricas, a incidência de hospitalizações por diarreia caiu, em média, cerca de 4,9\\% ao ano no período analisado. Os autores identificam medidas locais que podem ter contribuído para esse movimento. Como várias intervenções e tendências ocorreram juntas, a contribuição isolada de cada medida permanece incerta."
+  ]
+ },
+ "f31": {
+  "rot": "de Sousa et al. (2026)",
+  "tit": "Groundwater Access Reduces Water Insecurity and Diarrhea Hospitalizations in the Drought-Affected Tropical Drylands of Ceará, Brazil",
+  "q": [
+   [
+    "PDF, p. 1",
+    "GA was also associated with fewer hospitalizations"
+   ]
+  ],
+  "url": "",
+  "num": "18",
+  "met": "Análise municipal",
+  "perg": "O acesso à água subterrânea reduz a vulnerabilidade?",
+  "res": [
+   "O estudo acompanha dez municípios cearenses entre janeiro de 2012 e março de 2020. Cruza licenças de uso de água subterrânea, atendimento por carros-pipa e internações por diarreia. Mede a seca com um índice padronizado de precipitação e distingue magnitude, duração e acesso a fontes alternativas.",
+   "Maior acesso à água subterrânea se associa a menor dependência de carros-pipa e a menos hospitalizações. Os autores também identificam risco associado a secas prolongadas mesmo quando a intensidade é menor. Os resultados sugerem que a origem e a disponibilidade da água modificam a exposição efetiva das famílias."
+  ]
+ },
+ "f26": {
+  "rot": "Lee et al. (2023)",
+  "tit": "Understanding Diarrhoeal Diseases in Response to Climate Variability and Drought in Cape Town, South Africa: a mixed methods approach",
+  "q": [
+   [
+    "PDF, p. 1",
+    "with no increase during the severe drought period."
+   ]
+  ],
+  "url": "",
+  "num": "20",
+  "met": "Métodos mistos",
+  "perg": "O que ocorreu com a diarreia na seca da Cidade do Cabo?",
+  "res": [
+   "Lee e coautores analisam diarreia com desidratação em menores de cinco anos na Cidade do Cabo entre 2010 e 2019. Combinam regressões de contagem com entrevistas a profissionais ligados à saúde, ao ambiente e ao desenvolvimento. Estudam separadamente a tendência da década e a variação dentro da estação quente e seca.",
+   "A incidência recuou ao longo dos anos e não houve aumento durante a seca severa. Dentro da estação quente e seca, temperaturas maiores se associaram a mais casos. Os entrevistados apontaram ações continuadas de prevenção e assistência como possíveis explicações para a queda geral."
+  ]
+ },
+ "f32": {
+  "rot": "Stanke et al. (2013)",
+  "tit": "Health Effects of Drought: A Systematic Review of the Evidence",
+  "q": [
+   [
+    "PDF, p. 35",
+    "The studies included in the tables were all observational studies with widely varying study designs, of varying quality levels."
+   ],
+   [
+    "PDF, p. 15",
+    "Most are simple descriptions of population-level outcomes in the context of drought"
+   ],
+   [
+    "PDF, p. 19",
+    "people may switch their water source during drought, often to a lower quality supply."
+   ],
+   [
+    "PDF, p. 19",
+    "poorer water quality (e.g., higher concentration in chemical, nutrients and solid particles, lower dissolved oxygen)"
+   ]
+  ],
+  "url": "",
+  "num": "21",
+  "met": "Revisão sistemática",
+  "perg": "Por quais caminhos a seca afeta a saúde?",
+  "res": [
+   "Stanke e coautores pesquisam bases de saúde e reúnem em tabelas 87 estudos que ligam explicitamente a seca a desfechos humanos. Outros 59 trabalhos complementam a discussão. A revisão considera diferentes países e desenhos, sem avaliação formal da qualidade de cada estudo selecionado.",
+   "A seca pode afetar nutrição, disponibilidade e qualidade da água, doenças respiratórias ou transmitidas por vetores, saúde mental e deslocamentos. Os efeitos se acumulam e dependem da vulnerabilidade inicial e dos serviços disponíveis. A troca para uma fonte menos segura é um dos caminhos que ligam escassez e doença."
+  ]
+ },
+ "f36": {
+  "rot": "Wang et al. (2022)",
+  "tit": "Associations Between Long-Term Drought and Diarrhea Among Children Under Five in Low- and Middle-Income Countries",
+  "q": [
+   [
+    "PDF, p. 1",
+    "Exposure to 6-month mild or severe drought was associated with an increased diarrhea risk of 5\\% (95\\% confidence interval 3–7\\%) or 8\\% (5–11\\%), respectively."
+   ],
+   [
+    "PDF, p. 1",
+    "The association was stronger among children living in a household that needed longer time to collect water"
+   ]
+  ],
+  "url": "",
+  "num": "22",
+  "met": "Inquéritos domiciliares",
+  "perg": "A dificuldade de obter água modifica o risco de diarreia?",
+  "res": [
+   "Os autores combinam pesquisas demográficas e de saúde de 51 países de renda baixa e média com o SPEI. Modelos de risco com efeitos mistos relacionam a exposição a secas em diferentes escalas à ocorrência de diarreia em crianças menores de cinco anos. As análises consideram condições de higiene e coleta de água.",
+   "Na janela de seis meses, as secas leves e severas se associaram a aumentos relativos de aproximadamente 5\\% e 8\\% no risco, respectivamente. O vínculo foi mais forte quando buscar água levava mais tempo ou faltavam condições para lavar as mãos. A relação também variou por zona climática e duração do déficit."
+  ]
+ },
+ "f38": {
+  "rot": "Yu et al. (2025)",
+  "tit": "Compound Drought and Heatwave Events and Childhood Diarrhea: Current Impacts and Future Risk in Low- and Middle-Income Countries",
+  "q": [
+   [
+    "PDF, p. 1",
+    "CDHW was defined as drought and heatwave occurred simultaneously."
+   ],
+   [
+    "PDF, p. 3",
+    "with effect modification by WASH conditions assessed by comparing effects between low and high levels of WASH scores."
+   ],
+   [
+    "PDF, p. 4",
+    "the effect of severe CDHWs disappeared from subgroups with low to high WASH scores"
+   ]
+  ],
+  "url": "",
+  "num": "23",
+  "met": "Exposição composta",
+  "perg": "O que acontece quando seca e calor coincidem?",
+  "res": [
+   "O estudo reúne 64.429 crianças menores de cinco anos de países de renda baixa e média. Define eventos simultâneos de seca e ondas de calor e mede frequência, intensidade e calor acumulado. Uma regressão de Poisson modificada estima riscos relativos. A análise compara grupos com condições distintas de água, saneamento e higiene.",
+   "Em uma das definições severas, o risco relativo de diarreia foi 1,392 para a exposição conjunta e 1,150 para a onda de calor isolada, frente à referência de cada comparação. A associação variou segundo as condições sanitárias. Os autores também exploram o risco futuro sob cenários climáticos."
+  ]
+ },
+ "f29": {
+  "rot": "Sá et al. (2026)",
+  "tit": "Climate Extremes, WASH Deficits, and Infectious Diseases in the Brazilian Amazon: Insights from Explainable Machine Learning (2010–2022)",
+  "q": [
+   [
+    "PDF, p. 1",
+    "Climate was the dominant predictive domain for faecal–oral, contact-related, and arboviral diseases"
+   ]
+  ],
+  "url": "",
+  "num": "24",
+  "met": "Aprendizado de máquina",
+  "perg": "Quais informações ajudam a prever doenças na Amazônia?",
+  "res": [
+   "O estudo combina indicadores epidemiológicos, climáticos, sanitários e socioeconômicos de sete estados amazônicos entre 2010 e 2022. Compara modelos estatísticos e algoritmos de previsão. Examina quanto cada variável contribui para as previsões, distinguindo grupos de doenças conforme a forma de transmissão.",
+   "Clima e variáveis defasadas de chuva e umidade tiveram importância preditiva expressiva para doenças fecal-orais, de contato e arboviroses. Para algumas infecções por protozoários transmitidas por vetores, a estrutura espacial teve papel maior. Os padrões sugerem que o clima atua sobre vulnerabilidades territoriais preexistentes."
+  ]
+ },
+ "f3": {
+  "rot": "Arisco et al. (2025)",
+  "tit": "The Impact of Weather and Extreme Events on Malaria Transmission in the Brazilian Amazon: A Case-Crossover and Population-Based Study",
+  "q": [
+   [
+    "PDF, p. 1",
+    "A case-crossover approach was used to analyze the effects of lagged weather variables and ENSO events on malaria transmission at the Amazon-wide and state levels."
+   ]
+  ],
+  "url": "",
+  "num": "25",
+  "met": "Estudo de casos com períodos de comparação",
+  "perg": "Quando e onde o clima altera a transmissão de malária?",
+  "res": [
+   "Arisco e coautores analisam mais de 5,3 milhões de notificações de malária na Amazônia brasileira de 2003 a 2022. No desenho case-crossover, comparam exposições meteorológicas em momentos de risco e de referência. Usam também modelos aditivos para relacionar o ENOS à evolução dos casos.",
+   "As associações com temperatura e chuva dependem de quanto tempo separa a exposição da infecção. Certas temperaturas na semana anterior se associaram a risco maior, enquanto algumas associações em semanas mais distantes tiveram sinal oposto. As estimativas para El Niño e La Niña variaram muito no espaço e no tempo."
+  ]
+ },
+ "f27": {
+  "rot": "Malpartida e Guembes (2025)",
+  "tit": "Impact of Natural Disasters on Household Health and Education Expenditure: Evidence from El Niño Phenomenon in Peru",
+  "q": [
+   [
+    "PDF, p. 1",
+    "the 2017 El Niño phenomenon had a negative effect on per capita expenditures on health and education for the affected rural households"
+   ]
+  ],
+  "url": "",
+  "num": "26",
+  "met": "Diferenças em diferenças",
+  "perg": "O que acontece com o orçamento familiar após o El Niño?",
+  "res": [
+   "O estudo avalia o episódio de 2017 na costa norte do Peru. Combina um painel de domicílios rurais de 2015 a 2019 com informações de precipitação por distrito. Compara a mudança nas despesas por pessoa com saúde e educação entre famílias atingidas e famílias usadas como referência.",
+   "As famílias afetadas reduziram ambas as despesas. Uma possível explicação é que a perda de renda agrícola restringiu sua capacidade de consumir esses serviços. Uma queda na despesa pode, portanto, coexistir com necessidades de saúde e educação sem atendimento. Os dados de gasto não medem diretamente a evolução das doenças."
+  ]
+ },
+ "f23": {
+  "rot": "Hsiang (2016)",
+  "tit": "Climate econometrics",
+  "q": [
+   [
+    "PDF, p. 7",
+    "over time are exogenous to changes in social and economic changes because they are driven by stochastic geophysical processes."
+   ]
+  ],
+  "url": "",
+  "num": "27",
+  "met": "Revisão metodológica",
+  "perg": "Quando a variação do tempo informa sobre o clima?",
+  "res": [
+   "Hsiang distingue as condições meteorológicas que se realizam em cada período da distribuição de condições que caracteriza o clima de um lugar. Compara estratégias baseadas em diferenças geográficas e em flutuações temporais. Discute como definir exposição relevante para pessoas e atividades econômicas.",
+   "Comparar o mesmo lugar ao longo do tempo elimina diferenças permanentes, mas a resposta a uma surpresa meteorológica pode diferir da reação a uma mudança duradoura. O autor examina as condições para relacionar essas duas respostas e as complicações introduzidas por adaptação, não linearidade e deslocamentos no tempo e no espaço."
+  ]
+ },
+ "f0": {
+  "rot": "Abatzoglou et al. (2018)",
+  "tit": "TerraClimate, a high-resolution global dataset of monthly climate and climatic water balance from 1958–2015",
+  "q": [
+   [
+    "PDF, p. 1",
+    "a dataset of high-spatial resolution (1/24\\textdegree{}, \\textasciitilde{}4-km) monthly climate and climatic water balance for global terrestrial surfaces from 1958–2015."
+   ]
+  ],
+  "url": "",
+  "num": "28",
+  "met": "Descrição e validação de dados",
+  "perg": "Como a grade do TerraClimate é construída?",
+  "res": [
+   "O TerraClimate combina médias climáticas espaciais de alta resolução com variações mensais de bases mais agregadas. O produto original cobre superfícies terrestres de 1958 a 2015, em células de aproximadamente quatro quilômetros. Um modelo de balanço hídrico integra precipitação, demanda atmosférica e informação sobre armazenamento de água no solo.",
+   "Os autores comparam estimativas de temperatura, precipitação e evapotranspiração com estações e confrontam o escoamento com observações hidrológicas. A combinação melhora o detalhamento espacial de várias medidas. A resolução da grade não significa que exista uma estação medindo cada célula em todos os meses."
+  ]
+ },
+ "f35": {
+  "rot": "Vicente-Serrano, Beguería e López-Moreno (2010)",
+  "tit": "A Multiscalar Drought Index Sensitive to Global Warming: The Standardized Precipitation Evapotranspiration Index",
+  "q": [
+   [
+    "PDF, p. 1",
+    "the accumulation of deficit/surplus at different time scales, and adjustment to a log-logistic probability distribution."
+   ],
+   [
+    "PDF, p. 10",
+    "With F(x) the SPEI can easily be obtained as the standardized values of F(x)."
+   ]
+  ],
+  "url": "",
+  "num": "29",
+  "met": "Construção de índice",
+  "perg": "Por que o SPEI combina chuva e evapotranspiração?",
+  "res": [
+   "O trabalho propõe medir a seca pelo saldo entre precipitação e evapotranspiração potencial. Acumulam-se os saldos em janelas de duração variável, ajusta-se uma distribuição de probabilidade e traduz-se a posição do saldo nessa distribuição para uma escala normal padronizada. Os autores comparam o índice com alternativas em estações de climas distintos.",
+   "O SPEI preserva a flexibilidade de escolher a escala temporal e incorpora mudanças na demanda de água associadas ao aquecimento. Nos exercícios de aquecimento analisados, o SPEI e o índice de Palmer autocalibrado detectam agravamento ligado à evapotranspiração que o indicador baseado apenas na precipitação deixa escapar."
+  ]
+ },
+ "f12": {
+  "rot": "Dell, Jones e Olken (2014)",
+  "tit": "What Do We Learn from the Weather? The New Climate–Economy Literature",
+  "q": [
+   [
+    "PDF, p. 1",
+    "agricultural output, industrial output, labor productivity, energy demand, health, conflict"
+   ],
+   [
+    "PDF, p. 5",
+    "emphasizes variation over time within a given spatial entity."
+   ],
+   [
+    "PDF, p. 6",
+    "considers the frequencies at which the weather realizations fall into different bins."
+   ],
+   [
+    "PDF, p. 12",
+    "the average weather experienced by a person in the administrative area, not the average weather experienced by a place."
+   ],
+   [
+    "PDF, p. 3",
+    "allowing correlation to decay smoothly with distance (Conley 1999)."
+   ],
+   [
+    "PDF, p. 23",
+    "By focusing on total deaths over a period of several months or a year, many of the papers discussed here seek to address the impact of “harvesting,"
+   ],
+   [
+    "PDF, p. 39",
+    "Another econometric approach to estimating adaptation or intensification effects is to estimate the same basic panel specification, but over a longer period."
+   ],
+   [
+    "PDF, p. 2",
+    "which may be either larger (e.g., due to intensification effects) or smaller (e.g., due to adaptation) than the short-run impacts."
+   ]
+  ],
+  "url": "",
+  "num": "30",
+  "met": "Revisão de literatura",
+  "perg": "Como transformar variações meteorológicas em evidência econômica?",
+  "res": [
+   "Dell, Jones e Olken organizam estudos que usam mudanças meteorológicas dentro de unidades geográficas para analisar agricultura, produção, produtividade, saúde e outros resultados. A revisão discute a escolha das unidades de exposição, a agregação espacial, os efeitos fixos, a forma funcional e a dependência entre observações.",
+   "O efeito pode depender da intensidade do choque e do ponto da distribuição em que ele ocorre. A exposição média das pessoas pode divergir da média territorial. No tempo, ajustes podem atenuar danos e episódios sucessivos podem ampliá-los. Os autores discutem formas de investigar essas possibilidades, inclusive agregações e diferenças longas."
+  ]
+ },
+ "f6": {
+  "rot": "Bertrand, Duflo e Mullainathan (2004)",
+  "tit": "How much should we trust differences-in-differences estimates?",
+  "q": [
+   [
+    "PDF, p. 1",
+    "These conventional DD standard errors severely understate the standard deviation of the estimators"
+   ],
+   [
+    "PDF, p. 3",
+    "the estimation of equation (1) is in practice subject to a possibly severe serial correlation problem."
+   ]
+  ],
+  "url": "",
+  "num": "31",
+  "met": "Simulações e inferência",
+  "perg": "Por que uma política fictícia pode parecer eficaz?",
+  "res": [
+   "Os autores atribuem intervenções fictícias a estados americanos e estimam seus supostos efeitos sobre salários femininos. Como as intervenções são simuladas, conhecem a resposta correta. Repetem o exercício com alternativas para estimar a incerteza em diferenças em diferenças quando os resultados e o tratamento persistem no tempo.",
+   "Em algumas configurações, testes convencionais com nível nominal de 5\\% rejeitam a hipótese nula em até 45\\% das intervenções fictícias. Considerar a correlação dentro dos estados ou reduzir a dimensão temporal pode melhorar o desempenho, dependendo do número de grupos e do desenho. O percentual é um resultado dos exercícios do artigo."
+  ]
+ },
+ "f7": {
+  "rot": "Cameron e Miller (2015)",
+  "tit": "A practitioner's guide to cluster-robust inference",
+  "q": [
+   [
+    "PDF, p. 1",
+    "regression model errors independent across clusters but correlated within clusters."
+   ],
+   [
+    "PDF, p. 1",
+    "if the number of clusters is large, statistical inference after OLS should be based on cluster-robust standard errors."
+   ]
+  ],
+  "url": "",
+  "num": "32",
+  "met": "Guia de inferência",
+  "perg": "Em qual unidade agrupar os erros-padrão?",
+  "res": [
+   "Cameron e Miller explicam a inferência quando observações de um mesmo grupo podem compartilhar choques. Desenvolvem a variância robusta por grupos, discutem a escolha da unidade de agrupamento, poucos grupos, efeitos fixos, múltiplas dimensões de dependência e aplicações além da regressão linear.",
+   "A soma das contribuições dentro do grupo preserva os produtos entre observações que um cálculo linha a linha descarta. O desempenho da aproximação depende da quantidade de grupos informativos e de sua influência relativa. Incluir interceptos por grupo pode retirar um componente comum sem resolver toda a dependência residual."
+  ]
+ },
+ "f40": {
+  "rot": "Conley (1999)",
+  "tit": "GMM estimation with cross sectional dependence",
+  "q": [
+   [
+    "PDF, p. 1",
+    "covariance matrix estimators that allow for general forms of dependence characterized by economic distance."
+   ],
+   [
+    "PDF, p. 11",
+    "The class of covariance matrix estimators we consider is that formed by taking weighted averages of spatial autocovariance terms"
+   ],
+   [
+    "PDF, p. 12",
+    "Consider for example the two-dimensional weight function that is a Bartlett window"
+   ]
+  ],
+  "url": "",
+  "num": "33",
+  "met": "Econometria espacial",
+  "perg": "Como levar em conta a dependência entre lugares?",
+  "res": [
+   "Conley propõe organizar a dependência entre unidades por uma medida de distância econômica. A distância pode refletir proximidade física ou outra relação relevante para o problema. O artigo estuda estimadores pelo método dos momentos generalizados quando unidades próximas compartilham perturbações.",
+   "Sob condições de regularidade e enfraquecimento da dependência com a distância, o autor estabelece propriedades assintóticas e desenvolve estimadores da covariância baseados em produtos ponderados. Também discute situações em que a distância é medida com imprecisão. O modo de atribuir pesos importa para as propriedades da matriz estimada."
+  ]
+ },
+ "f42": {
+  "rot": "Deschênes e Moretti (2009)",
+  "tit": "Extreme weather events, mortality, and migration",
+  "q": [
+   [
+    "PDF, p. 1",
+    "The increase in mortality following extreme heat appears mostly driven by near-term displacement"
+   ],
+   [
+    "PDF, p. 1",
+    "Using high-frequency data, we find that both extreme heat and cold result in immediate increases in mortality."
+   ]
+  ],
+  "url": "",
+  "num": "34",
+  "met": "Dinâmica da mortalidade",
+  "perg": "O calor antecipa mortes ou aumenta o total acumulado?",
+  "res": [
+   "Deschênes e Moretti usam dados de alta frequência nos Estados Unidos para observar a mortalidade imediatamente após temperaturas extremas e nos períodos seguintes. Comparam calor e frio e examinam as implicações de mudanças de residência para regiões com condições térmicas diferentes.",
+   "Os dois extremos se associam a aumentos imediatos. Para o calor, parte relevante do excesso inicial parece corresponder a mortes antecipadas em pouco tempo. Para o frio, o aumento persiste por mais tempo. A conclusão sobre perda de longevidade depende de acompanhar o saldo após o episódio, além de observar o pico."
+  ]
+ },
+ "f30": {
+  "rot": "Santos Silva e Tenreyro (2006)",
+  "tit": "The log of gravity",
+  "q": [
+   [
+    "PDF, p. 5",
+    "all that is needed for this estimator to be consistent is the correct specification of the conditional mean"
+   ],
+   [
+    "PDF, p. 5",
+    "the data do not have to be Poisson at all"
+   ]
+  ],
+  "url": "",
+  "num": "35",
+  "met": "Teoria e aplicação econométrica",
+  "perg": "Por que estimar uma média exponencial diretamente?",
+  "res": [
+   "Os autores partem da equação de gravidade do comércio. Mostram por que tomar o logaritmo do desfecho e estimar por mínimos quadrados pode mudar o parâmetro de interesse. Quando a dispersão depende dos regressores, a média do logaritmo pode variar de modo diferente do logaritmo da média.",
+   "A pseudo-máxima verossimilhança de Poisson estima diretamente os parâmetros de uma média exponencial e admite observações iguais a zero. Com identificação e as condições usuais, a consistência depende da especificação da média condicional. A distribuição completa pode diferir da Poisson. Na aplicação ao comércio, a escolha do estimador altera os resultados."
+  ]
+ },
+ "f11": {
+  "rot": "Correia, Guimarães e Zylkin (2020)",
+  "tit": "Fast Poisson estimation with high-dimensional fixed effects",
+  "q": [
+   [
+    "PDF, p. 1",
+    "Estimation is implemented using a modified version of the iteratively reweighted least-squares algorithm"
+   ],
+   [
+    "PDF, p. 8",
+    "separated observations—do not convey relevant information for the estimation process"
+   ]
+  ],
+  "url": "",
+  "num": "36",
+  "met": "Algoritmo e implementação",
+  "perg": "Como estimar Poisson com milhares de interceptos?",
+  "res": [
+   "Correia, Guimarães e Zylkin apresentam o comando ppmlhdfe. O algoritmo modifica o método de mínimos quadrados iterativamente reponderados para absorver grandes conjuntos de efeitos fixos sem carregar explicitamente todos os indicadores em cada regressão auxiliar. Também trata de problemas de existência da estimativa.",
+   "A cada etapa, os valores previstos atualizam os pesos e a variável de trabalho. O algoritmo precisa distinguir convergência de situações em que certos coeficientes podem divergir enquanto médias previstas se aproximam de zero. O diagnóstico de separação permite identificar observações que não informam parâmetros finitos de interesse."
+  ]
+ },
+ "f43": {
+  "rot": "Benjamini e Hochberg (1995)",
+  "tit": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+  "q": [
+   [
+    "Introdução, p. 290",
+    "the expected proportion of errors among the rejected hypotheses, which we term the false discovery rate"
+   ]
+  ],
+  "url": "https://www.stat.cmu.edu/~ryantibs/journalclub/benjamini_1995.pdf#page=2",
+  "num": "37"
+ },
+ "f5": {
+  "rot": "Benjamini, Krieger e Yekutieli (2006)",
+  "tit": "Adaptive linear step-up procedures that control the false discovery rate",
+  "q": [
+   [
+    "PDF, p. 8",
+    "The idea underlying the two-stage procedure is that the value of m0 can be estimated from the results of the one-stage procedure."
+   ],
+   [
+    "PDF, p. 8",
+    "this two-stage procedure has an FDR that does not exceed q for independent test statistics."
+   ]
+  ],
+  "url": "",
+  "num": "38",
+  "met": "Teoria de testes múltiplos",
+  "perg": "Por que o procedimento de FDR tem dois estágios?",
+  "res": [
+   "Benjamini, Krieger e Yekutieli partem do fato de que o procedimento linear clássico pode ser conservador quando parte das hipóteses é realmente falsa. Propõem usar as rejeições de uma rodada inicial para estimar o número de hipóteses nulas verdadeiras e recalibrar os limites de uma segunda rodada.",
+   "Na versão da definição 6, começa-se com uma meta reduzida. Se a primeira rodada rejeita apenas parte da família, subtrai-se o número rejeitado do total de testes e usa-se o resultado para ajustar a segunda passagem. Os autores demonstram controle sob condições específicas de independência e estudam o poder dos métodos adaptativos."
+  ]
+ },
+ "f2": {
+  "rot": "Anderson (2008)",
+  "tit": "Multiple Inference and Gender Differences in the Effects of Early Intervention: A Reevaluation of the Abecedarian, Perry Preschool, and Early Training Projects",
+  "q": [
+   [
+    "PDF, p. 8",
+    "By incorporating the number of hypotheses rejected in the first stage into the second stage, this procedure provides better power than the standard BH procedure while controlling FDR at level q for independent p values."
+   ],
+   [
+    "PDF, p. 8",
+    "the smallest level q at which the hypothesis would be rejected."
+   ]
+  ],
+  "url": "",
+  "num": "39",
+  "met": "Reanálise de experimentos",
+  "perg": "Como reavaliar vários resultados de um mesmo experimento?",
+  "res": [
+   "Anderson revisita três programas de intervenção na primeira infância e pergunta se os benefícios diferem entre meninas e meninos. A reanálise agrupa resultados em índices e emprega correções para múltiplos testes, distinguindo controle da probabilidade de algum erro e controle da proporção esperada de falsas descobertas.",
+   "Os benefícios de curto e longo prazo aparecem com maior clareza entre meninas. Para meninos, a reanálise não detecta benefícios de longo prazo estatisticamente significativos. Uma contribuição prática é mostrar como percorrer níveis candidatos de FDR e registrar o menor nível que permite rejeitar cada hipótese."
+  ]
+ },
+ "f10": {
+  "rot": "de Chaisemartin e D’Haultf{\\oe}uille (2020)",
+  "tit": "Two-way fixed effects estimators with heterogeneous treatment effects",
+  "q": [
+   [
+    "PDF, p. 1",
+    "Due to the negative weights, the linear regression coefficient may for instance be negative while all the ATEs are positive."
+   ],
+   [
+    "PDF, p. 16",
+    "uses groups whose treatment is stable to infer the trends that would have affected switchers if their treatment had not changed."
+   ]
+  ],
+  "url": "",
+  "num": "40",
+  "met": "Teoria de identificação",
+  "perg": "Quando os efeitos fixos produzem pesos negativos?",
+  "res": [
+   "Os autores decompõem o coeficiente de uma regressão com efeitos fixos de grupo e período quando o tratamento muda ao longo do tempo. Mostram como a estrutura das mudanças determina os pesos atribuídos aos efeitos médios em diferentes combinações de grupo e data.",
+   "Alguns pesos podem ser negativos. Com heterogeneidade suficiente, o coeficiente pode ter sinal oposto ao de todos os efeitos que o compõem. Os autores propõem comparar grupos cujo tratamento muda com grupos cujo tratamento permanece no mesmo estado inicial, sob condições de tendências paralelas. Nas aplicações revisitadas, a escolha do estimador altera as conclusões."
+  ]
+ },
+ "f39": {
+  "rot": "de Chaisemartin e D’Haultf{\\oe}uille (2023)",
+  "tit": "Two-way fixed effects and differences-in-differences with heterogeneous treatment effects: a survey",
+  "q": [
+   [
+    "PDF, p. 21",
+    "by defining the event as the period where a group’s treatment changes for the first time."
+   ]
+  ],
+  "url": "",
+  "num": "41",
+  "met": "Revisão econométrica",
+  "perg": "Como escolher o evento quando o tratamento pode mudar de novo?",
+  "res": [
+   "A revisão organiza resultados sobre regressões de efeitos fixos e estimadores de diferenças em diferenças diante de efeitos heterogêneos. Os autores distinguem desenhos com adoção permanente de situações com reversões, intensidades distintas e efeitos que persistem. Discutem quais grupos de controle permanecem comparáveis em cada horizonte.",
+   "Na abordagem dinâmica apresentada na seção 3.3, o evento pode ser a primeira mudança em relação ao estado inicial. Depois dela, trajetórias diferentes podem ocorrer. O contraste em determinado horizonte pode incorporar a sequência de exposições até aquela data. A revisão também ilustra a importância da escolha do estimador ao revisitar uma aplicação empírica."
+  ]
+ },
+ "f19": {
+  "rot": "Goodman-Bacon (2021)",
+  "tit": "Difference-in-differences with variation in treatment timing",
+  "q": [
+   [
+    "PDF, p. 1",
+    "a weighted average of all possible two-group/two-period DD estimators in the data."
+   ]
+  ],
+  "url": "",
+  "num": "42"
+ },
+ "f41": {
+  "rot": "Hsiang (2010)",
+  "tit": "Temperatures and cyclones strongly associated with economic production in the Caribbean and Central America",
+  "q": [
+   [
+    "Methods, Regressions",
+    "comparing only year-to-year variations in local conditions that do not follow the secular time trend of the country"
+   ]
+  ],
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2932627/",
+  "num": "43"
+ },
+ "f44": {
+  "rot": "Relatório Progestão do Amazonas (2024)",
+  "tit": "Relatório Progestão 2024 – Amazonas",
+  "q": [
+   [
+    "Seção 2.2, estiagem e seca",
+    "o rio Negro atingiu 12,11 metros no mês de outubro, o menor nível já registrado em 122 anos de medições"
+   ]
+  ],
+  "url": "https://progestao.ana.gov.br/progestao-1/certificacao/certificacoes-2013-a-2018/certificacao-2024/certificacao-das-metas-federativas-2024/relatorios-progestao-2024/am_relatorio_progestao_2024.pdf#page=87",
+  "num": "46"
+ },
+ "f47": {
+  "rot": "Chuaykaew, Aimyong e Phosri (2026)",
+  "tit": "Effects of ambient temperature on hospitalizations for intestinal infectious diseases in Northeastern Thailand: Evidence from Health Region 10",
+  "q": [
+   [
+    "PDF, p. 3",
+    "primary diagnosis of intestinal infectious diseases (ICD-10: A00 – A09)"
+   ]
+  ],
+  "url": "",
+  "num": "48"
+ },
+ "f49": {
+  "rot": "Renast Online, Fiocruz",
+  "tit": "Classificação de doenças – Grupo da CID-10",
+  "q": [
+   [
+    "Título da categoria",
+    "Doenças infecciosas intestinais (A00-A09)"
+   ]
+  ],
+  "url": "https://renastonline.ensp.fiocruz.br/cid/doencas-infecciosas-intestinais-a00-a09",
+  "num": "49"
+ },
+ "f48": {
+  "rot": "Ministério da Saúde (2014)",
+  "tit": "Portaria nº 1.324, de 27 de novembro de 2014",
+  "q": [
+   [
+    "Art. 2º",
+    "condição estabelecida após estudo de forma a esclarecer qual o mais importante ou principal motivo responsável pela admissão do paciente no hospital."
+   ]
+  ],
+  "url": "https://bvsms.saude.gov.br/bvs/saudelegis/sas/2014/prt1324_27_11_2014.html",
+  "num": "50"
+ },
+ "f50": {
+  "rot": "Marengo et al. (2024)",
+  "tit": "The Drought of Amazonia in 2023-2024",
+  "q": [
+   [
+    "PDF, p. 12",
+    "Navigation was disrupted, isolating hundreds of riverine communities."
+   ],
+   [
+    "PDF, p. 12",
+    "In October 2023, the level at Manaus fell to 12.70 m, the lowest since measurements began in 1902"
+   ]
+  ],
+  "url": "",
+  "num": "51"
+ },
+ "f53": {
+  "rot": "de Chaisemartin e D’Haultf{\\oe}uille (NBER 30564)",
+  "tit": "Two-way Fixed Effects and Differences-in-Differences Estimators with Several Treatments",
+  "q": [
+   [
+    "PDF, p. 2",
+    "Thus, those estimators are not robust to heterogeneous effects and may be contaminated by other treatments’ effects."
+   ]
+  ],
+  "url": "",
+  "num": "54"
+ },
+ "f54": {
+  "rot": "Chen e Roth (2024)",
+  "tit": "Logs with zeros? Some problems and solutions",
+  "q": [
+   [
+    "PDF, p. 1",
+    "We argue that ATEs for log-like transformations should not be interpreted as approximating percentage effects, since unlike a percentage, they depend on the units of the outcome."
+   ]
+  ],
+  "url": "",
+  "num": "55"
+ },
+ "f55": {
+  "rot": "Romano e Wolf (2005)",
+  "tit": "Stepwise Multiple Testing as Formalized Data Snooping",
+  "q": [
+   [
+    "PDF, p. 1",
+    "This paper suggests a stepwise multiple testing procedure that asymptotically controls the familywise error rate."
+   ]
+  ],
+  "url": "",
+  "num": "56"
+ },
+ "f56": {
+  "rot": "Rufino et al. (2016)",
+  "tit": "Surtos de diarreia na região Nordeste do Brasil em 2013, segundo a mídia e sistemas de informação de saúde – Vigilância de situações climáticas de risco e emergências em saúde",
+  "q": [
+   [
+    "PDF, p. 1",
+    "O uso de fontes alternativas de água, como cacimbas, poços, caminhões-pipa e reservatórios domésticos foram apontados como as causas mais imediatas destes surtos."
+   ]
+  ],
+  "url": "",
+  "num": "57"
+ },
+ "f57": {
+  "rot": "Kolstad e Moore (2019)",
+  "tit": "Estimating the Economic Impacts of Climate Change Using Weather Observations",
+  "q": [
+   [
+    "PDF, p. 2",
+    "For each method we describe the kind of impacts (short-run vs long-run) estimated, the type of weather or climate variation used, and the pros and cons of the approach."
+   ]
+  ],
+  "url": "",
+  "num": "58"
+ },
+ "f58": {
+  "rot": "OMM / WMO (dezembro de 2026)",
+  "tit": "Record-breaking El Niño set to continue until at least March 2027",
+  "q": [
+   [
+    "PDF, p. 1",
+    "It is nearing its peak but even after it weakens, it will continue to affect temperatures, rainfall, and marine ecosystems."
+   ],
+   [
+    "PDF, p. 1",
+    "Near-100\\% likelihood of El Niño conditions through March 2027"
+   ]
+  ],
+  "url": "https://wmo.int/media/press-release/record-breaking-el-nino-set-continue-until-least-march-2027",
+  "num": "59"
+ }
+}

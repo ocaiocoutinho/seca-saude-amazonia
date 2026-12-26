@@ -1,0 +1,30 @@
+\aula{Revisão de cálculo para o modelo econômico}
+\section{Derivadas parciais, totais e cruzadas}
+Antes de derivar uma expressão, convém identificar a variável em relação à qual se deriva e o que permanece fixo. Na monografia, a grandeza $s$ cresce com a intensidade do déficit hídrico. O SPEI fica mais negativo quando a seca se agrava. Confundir as duas orientações inverte o sinal previsto.
+
+Seja $f(s,a)$ o risco de adoecer, dependente da seca e do gasto defensivo $a$. A derivada parcial $f_s$ responde ao que acontece quando a seca piora mantendo o gasto constante. Se a família escolhe $a=a^*(s)$, a derivada total acompanha também a reação da família,
+\[
+ \underbrace{\frac{d f(s,a^*(s))}{ds}}_{\text{mudança observável}}
+ =\underbrace{f_s}_{\text{efeito direto}}+
+ \underbrace{f_a\,\frac{da^*}{ds}}_{\text{resposta da família}}.
+\]
+A derivada cruzada $f_{sa}=\partial f_s/\partial a$ faz uma terceira pergunta. Se compararmos duas famílias que gastam valores diferentes, em qual delas a inclinação em relação a $s$ será maior?
+
+\begin{exemplo}{Uma conta para distinguir as três perguntas.}
+Use $f(s,a)=0{,}01s^2/(1+a)$ apenas na faixa em que o resultado é uma probabilidade. Diferenciando uma variável por vez,
+\[
+ f_s=\frac{0{,}02s}{1+a},\qquad f_a=-\frac{0{,}01s^2}{(1+a)^2},
+ \qquad f_{sa}=-\frac{0{,}02s}{(1+a)^2}.
+\]
+Em $s=2$ e $a=1$, o efeito direto é $0{,}02$. Se a reação local for $da^*/ds=0{,}5$, a mudança total será $0{,}02-0{,}01(0{,}5)=0{,}015$. Já $f_{sa}=-0{,}01$ indica que elevar o gasto reduz a sensibilidade do risco à seca. O exemplo supõe a reação da família. O capítulo 2 mostra como derivá-la de uma escolha ótima.
+\end{exemplo}
+
+\section{Três regras que aparecem nas demonstrações}
+Escreva $c=c(s)$ e $V=V(s)$. Leia $c_s$ como a derivada de $c$ em relação a $s$. As linhas abaixo aplicam, em ordem, a regra da potência, a da cadeia e a do produto,
+\begin{align*}
+ \frac{d}{ds}V^{-1}&=-V^{-2}V',\\
+ \frac{d}{ds}\pi(c(s))&=\pi'(c)c_s,\\
+ \frac{d}{ds}\big[\pi'(c)c_s\big]&=\pi''(c)c_s^2+\pi'(c)c_{ss}.
+\end{align*}
+Na última linha, derivar o primeiro fator exige aplicar a regra da cadeia mais uma vez. Isso explica o quadrado em $c_s^2$. O segundo termo aparece porque a própria velocidade com que a concentração muda também varia com a seca.
+\begin{caixa}\textbf{Antes de avançar.} Derive $1/(10-s)$ duas vezes. Para $s<10$, os resultados são $(10-s)^{-2}$ e $2(10-s)^{-3}$. O sinal positivo vem do produto de dois sinais negativos.\end{caixa}

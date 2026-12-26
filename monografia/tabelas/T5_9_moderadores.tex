@@ -1,0 +1,45 @@
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{8pt}\setlength{\LTpost}{8pt}\setlength{\LTcapwidth}{15.5cm}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}m{7.27cm}>{\centering\arraybackslash}m{1.81cm}>{\centering\arraybackslash}m{1.14cm}>{\centering\arraybackslash}m{0.86cm}>{\centering\arraybackslash}m{1.26cm}>{\centering\arraybackslash}m{1.75cm}@{}}
+\caption{\label{tab:moderadores}Heterogeneidade: interação da cauda seca com características da água e da fonte.}\\[0.15cm]
+\hline
+Moderador & Interação & EP & $p$ & $q$ & Municípios \\
+\hline
+\endfirsthead
+\caption[]{Heterogeneidade: interação da cauda seca com características da água e da fonte (conclusão).}\\[0.15cm]
+\hline
+Moderador & Interação & EP & $p$ & $q$ & Municípios \\
+\hline
+\endhead
+\multicolumn{6}{r}{\footnotesize (continua)}\\
+\endfoot
+\multicolumn{6}{@{}p{15.5cm}@{}}{\footnotesize Fonte: Elaboração própria com dados do IBGE (Censos 2010 e 2022), da ANS, do Cadastro Único, do SNIS, da ANA, do SIH/SUS e do TerraClimate. Nota: cada linha é uma regressão das internações A00-A09 na cauda seca e na sua interação com o moderador, padronizado entre municípios (exceto as dummies); reporta-se o coeficiente da interação, i.e., o efeito diferencial por desvio-padrão. O $q$-valor é o $q$-valor aguçado de \citeonline{Anderson2008} para a família de doze moderadores exploratórios (inclui uma medida adicional de rede geral, não reportada na tabela); $^{a}$ hipóteses especificadas antes da estimação, não incluídas na correção. -- indica linha fora da família (alternativas de renda e de planos). No bloco Dependência do SUS, as duas primeiras linhas são as especificações principais (renda baixa: sinal previsto $+$; planos privados: sinal previsto -). Os moderadores de renda e de planos são padronizados entre municípios; a renda do Censo 2010 cobre 759 municípios. Efeitos fixos de município e de UF $\times$ mês; erros-padrão agrupados por município entre parênteses. $^{*}$ $p<0{,}10$; $^{**}$ $p<0{,}05$; $^{***}$ $p<0{,}01$.}\\
+\endlastfoot
+\multicolumn{6}{l}{\textit{Conexão à rede}} \\*
+Rede geral, Censo 2010$^{a}$ & -0,238 & (0,511) & 0,642 & pré-esp. & 759 \\
+Rede geral, CadÚnico pré-2015 & -0,347 & (0,500) & 0,487 & 0,216 & 760 \\
+Rede geral, SNIS 2006-2008 (605 municípios) & -1,184$^{**}$ & (0,503) & 0,019 & 0,057 & 605 \\
+Rede geral, Censo 2010, na amostra do SNIS & -0,485 & (0,624) & 0,437 & -- & 605 \\
+Rede com canalização interna, Censo 2010 & -0,361 & (0,487) & 0,459 & -- & 759 \\
+\multicolumn{6}{l}{\textit{Carga sobre a fonte}} \\*
+Esgoto inadequado, CadÚnico$^{a}$ & 0,322 & (0,315) & 0,307 & pré-esp. & 760 \\
+Carga de esgoto bruto, CadÚnico & 1,369$^{**}$ & (0,638) & 0,032 & 0,063 & 760 \\
+Lixo lançado em rio, CadÚnico & 0,408$^{**}$ & (0,184) & 0,027 & 0,063 & 760 \\
+\multicolumn{6}{l}{\textit{Dependência da fonte}} \\*
+Água superficial, Censo 2022 & 1,140 & (0,695) & 0,102 & 0,083 & 760 \\
+Poço raso, Censo 2022 & -0,467 & (0,414) & 0,259 & -- & 760 \\
+Município ribeirinho (0/1) & 1,889$^{**}$ & (0,808) & 0,020 & 0,057 & 760 \\
+Distância a rio navegável & -0,809$^{*}$ & (0,421) & 0,055 & 0,067 & 759 \\
+Terra indígena, \% da área & 0,454 & (0,401) & 0,258 & 0,168 & 760 \\
+Possui terra indígena (0/1) & 0,588 & (0,816) & 0,472 & 0,216 & 760 \\
+\multicolumn{6}{l}{\textit{Dependência do SUS}} \\*
+Renda: \% de domicílios com renda per capita até 1/2 SM, Censo 2010 & 1,207$^{***}$ & (0,424) & 0,004 & 0,057 & 759 \\
+Cobertura de planos privados (ln), ANS 2010 & -0,916$^{**}$ & (0,357) & 0,010 & 0,057 & 760 \\
+Renda média (ln), Censo 2010 & -1,264$^{***}$ & (0,396) & 0,001 & -- & 759 \\
+Renda: \% até 1/2 SM, Censo 2022 & 1,304$^{***}$ & (0,417) & 0,002 & -- & 760 \\
+Planos privados, \% com teto no percentil 99, ANS 2010 & -0,696$^{**}$ & (0,315) & 0,027 & -- & 760 \\
+Planos privados (ln), ANS 2008 & -0,599$^{*}$ & (0,355) & 0,092 & -- & 760 \\
+Planos privados (ln), sem os 4 municípios com mais de 40\% & -1,071$^{***}$ & (0,371) & 0,004 & -- & 756 \\
+\hline
+\end{longtable}}

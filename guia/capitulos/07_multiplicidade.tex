@@ -1,0 +1,177 @@
+
+\aula{Testes múltiplos e valor-\texorpdfstring{$q$}{q}}\label{fdr}
+\section{O que muda quando se lê uma coluna inteira?}
+Imagine que a seca não afete nenhum de onze desfechos e que cada teste tenha probabilidade de 5\% de rejeitar uma nula verdadeira. Se os testes fossem independentes, a probabilidade de não rejeitar nenhuma seria $0{,}95^{11}$. Pelo complementar,
+\[
+ \Pr(\text{ao menos uma rejeição falsa})=1-0{,}95^{11}\simeq43{,}12\%.
+\]
+Os desfechos da monografia podem ser correlacionados. O cálculo ilustra o problema sob independência, sem pretender medir a probabilidade real do estudo. O número esperado de rejeições falsas, se todas as nulas forem verdadeiras e os testes tiverem tamanho exato de 5\%, é $11(0{,}05)=0{,}55$, mesmo sem independência, pela linearidade da esperança.
+
+Sejam $M$ o número de testes, $M_0$ o número de nulas verdadeiras, $R$ o número de rejeições e $V$ o de rejeições falsas. Aqui $R$ e $V$ são contagens de testes, distintas da incidência e do volume do capítulo 2.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Realidade & Rejeita & Não rejeita & Total\\\midrule
+$H_0$ verdadeira & $V$ & $M_0-V$ & $M_0$\\
+$H_0$ falsa & $R-V$ & $(M-M_0)-(R-V)$ & $M-M_0$\\\midrule
+Total & $R$ & $M-R$ & $M$\\\bottomrule
+\end{tabular}
+\end{center}
+Dois objetivos possíveis são controlar a chance de ao menos uma rejeição falsa, a \emph{family-wise error rate} (FWER), ou a fração esperada de falsas descobertas, a \emph{false discovery rate} (FDR),
+\begin{equation}
+ \mathrm{FWER}=\Pr(V\geq1),\qquad
+ \mathrm{FDP}=\frac{V}{\max(R,1)},\qquad
+ \FDR=\E[\mathrm{FDP}].
+\end{equation}
+O máximo no denominador define a fração como zero se não houver rejeição. Se todas as nulas forem verdadeiras, cada rejeição será falsa e a FDR coincidirá com a FWER. Se houver efeitos reais, os critérios podem diferir muito.
+\begin{exemplo}{Por que a esperança fica fora da razão?}
+Suponha dois cenários igualmente prováveis. Em um, rejeitamos uma hipótese e ela é falsa descoberta. No outro, rejeitamos nove e todas são descobertas verdadeiras. A FDR é $(1/1+0/9)/2=50\%$. Já $\E(V)/\E(R)=0{,}5/5=10\%$. São medidas diferentes.
+\end{exemplo}
+\noindent\textbf{O que se observa?} Conhecemos o número $R$ de rejeições após aplicar a regra. Não sabemos quais hipóteses nulas são de fato verdadeiras e, portanto, não observamos $V$. Controlar a FDR significa adotar um procedimento com uma propriedade em repetições, sob suas hipóteses.
+\origem{Seção 4.3. A monografia usa famílias distintas para os desfechos e os moderadores exploratórios.}
+\ler{\fonte{43}{Benjamini e Hochberg} definem a FDR. \fonte{55}{Romano e Wolf} tratam do controle da FWER. A escolha altera o erro que se procura limitar.}
+
+\section{De Benjamini-Hochberg ao ajuste em dois estágios}
+Use $Q$ para a meta de FDR, escolhida pelo pesquisador, e $q_i$ para o valor reportado para uma hipótese. Comece pelo procedimento de Benjamini e Hochberg (BH). Ordene os valores-$p$ do menor para o maior, $p_{(1)}\leq\cdots\leq p_{(M)}$. Para um nível $u$, encontre
+\[
+ k(u)=\max\left(\{0\}\cup\left\{i:p_{(i)}\leq\frac{i}{M}u\right\}\right).
+\]
+Rejeite do primeiro até o $k$-ésimo. É preciso procurar o \emph{maior} posto que satisfaz a condição, mesmo que um posto anterior tenha falhado. Se nenhum passar, $k=0$.
+
+\subsection*{O ajuste empregado na monografia}
+O procedimento de Benjamini, Krieger e Yekutieli (BKY), na aplicação de Anderson, usa uma primeira rodada para estimar quantas nulas verdadeiras ainda há na família.
+\begin{enumerate}
+\item Aplique BH com $u_1=Q/(1+Q)$. Denote por $R_1=k(u_1)$ o número de rejeições.
+\item Se $R_1=0$, pare sem rejeições. Se $R_1=M$, rejeite todas. Nos demais casos use $\widehat M_0=M-R_1$.
+\item Reaplique BH aos \textbf{mesmos} $M$ valores com $u_2=u_1M/\widehat M_0$. O limite do posto $i$ se torna $iu_1/\widehat M_0$.
+\end{enumerate}
+
+\begin{exemplo}{Faça as duas rodadas à mão.}
+Considere cinco testes fictícios e $Q=0{,}05$. Temos $u_1=0{,}047619$. Leia a terceira coluna antes de consultar a quarta.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Posto & $p_{(i)}$ & Limite inicial $iu_1/5$ & Limite final $iu_1/2$\\\midrule
+1 & 0,006 & 0,00952 & 0,02381\\
+2 & 0,021 & 0,01905 & 0,04762\\
+3 & 0,028 & 0,02857 & 0,07143\\
+4 & 0,080 & 0,03810 & 0,09524\\
+5 & 0,650 & 0,04762 & 0,11905\\\bottomrule
+\end{tabular}
+\end{center}
+Na primeira rodada, o posto 2 falha no seu limite individual, mas o 3 passa. Logo, $R_1=3$, incluindo o 2. Restam $\widehat M_0=2$. Na segunda rodada o posto 4 passa, o 5 falha e a decisão final inclui os quatro primeiros. A adaptação pode admitir até um $p$ bruto maior que $Q$.
+\end{exemplo}
+\noindent\textbf{De decisão a valor-$q$.} Repita a regra para vários níveis $Q$. O menor nível em que a hipótese entra no conjunto rejeitado é seu valor-$q$ aguçado, até a precisão da busca. É possível que ele seja inferior ao $p$ bruto. O ajuste BH simples, disponível em muitos programas, não reproduz automaticamente os dois estágios.
+\origem{Benjamini e Hochberg (1995), Benjamini, Krieger e Yekutieli (2006) e Anderson (2008). A garantia teórica depende de condições sobre a dependência entre os testes. Não se deve pressupor validade sob dependência arbitrária.}
+\ler{A definição 6 de \fonte{5}{Benjamini, Krieger e Yekutieli} apresenta o denominador da segunda rodada, enquanto \fonte{2}{Anderson} explica a busca em grade.}
+
+
+\section{Reconstrução do valor de 0,265 para leptospirose}
+A Tabela 8 separa a linha principal dos onze desfechos secundários. Os valores-$p$ ordenados destes últimos, arredondados na monografia, são
+\[
+ 0{,}019,\ 0{,}060,\ 0{,}093,\ 0{,}125,\ 0{,}387,\ 0{,}431,\
+ 0{,}477,\ 0{,}529,\ 0{,}668,\ 0{,}687,\ 0{,}967.
+\]
+O primeiro pertence à leptospirose. Para $Q=0{,}05$, o primeiro limite é $0{,}05/(1{,}05\times11)=0{,}00433$. O primeiro teste falha. Como no exemplo da seção anterior, é preciso verificar também os demais postos. Uma forma rápida é inverter a desigualdade,
+\[
+ p_{(i)}\leq\frac{i}{11}\frac Q{1+Q}
+ \quad\Longleftrightarrow\quad
+ \frac{11p_{(i)}}{i}\leq\frac Q{1+Q}.
+\]
+O mínimo do lado esquerdo ocorre no posto 1. Para os quatro primeiros postos, os valores são $0{,}209$, $0{,}330$, $0{,}341$ e $0{,}34375$. Do quinto em diante, todos são pelo menos 0,387, pois $11/i\geq1$. Assim, o primeiro nível que permite alguma rejeição satisfaz
+\[
+ 0{,}209=\frac{Q}{1+Q}
+ \ \Longrightarrow\ 0{,}209+0{,}209Q=Q
+ \ \Longrightarrow\ Q=\frac{0{,}209}{0{,}791}\simeq0{,}26422.
+\]
+Em uma grade de milésimos, 0,264 ainda falha e 0,265 passa. Como a primeira rejeição inclui a leptospirose, recuperamos o $q=0{,}265$ exibido. Esse atalho usa a posição da \emph{primeira} descoberta. Para os demais testes, é preciso levar o segundo estágio em conta.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Resultado & $p$ & $q$ na monografia & Decisão a 5\% após ajuste\\\midrule
+Internações A00-A09 & 0,003 & -- & Fora da família\\
+Leptospirose & 0,019 & 0,265 & Não rejeita\\
+Óbitos hospitalares & 0,060 & 0,434 & Não rejeita\\
+Internações eletivas & 0,093 & 0,449 & Não rejeita\\
+Casos semanais de DDA & 0,431 & 0,863 & Não rejeita\\\bottomrule
+\end{tabular}
+\end{center}
+\banca{Isso significa que há 26,5\% de chance de a leptospirose ser um falso positivo?}{Não. O número informa a partir de qual meta de FDR o procedimento inclui essa hipótese. Há um sinal negativo no teste individual, mas a evidência não resiste à correção da família a 5\% nem a 10\%.}
+\noindent\textbf{Por que o traço?} A linha principal foi tratada separadamente no desenho do trabalho. O traço informa ausência desse ajuste. Nem equivale a $q=0$ nem indica que o resultado é imune a escolhas de especificação.
+\origem{Tabela 8. A seção \ref{checagem} refaz os demais valores.}
+
+
+\section{A família dos moderadores e a prática em R}
+A Tabela 15 contém uma segunda família, com doze moderadores exploratórios. Cobertura da rede no Censo 2010 e inadequação do esgoto no CadÚnico foram consideradas hipóteses formuladas antes da estimação e ficaram fora dessa correção.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrll@{}}
+\toprule
+Interação com a seca & Estimativa & $p$ & $q$ & FDR 5\% & FDR 10\%\\\midrule
+Baixa renda & 1,207 & 0,004 & 0,057 & Não & Sim\\
+Planos privados (log) & $-0{,}916$ & 0,010 & 0,057 & Não & Sim\\
+Ribeirinho & 1,889 & 0,020 & 0,057 & Não & Sim\\
+Esgoto bruto & 1,369 & 0,032 & 0,063 & Não & Sim\\
+Distância a rio navegável & $-0{,}809$ & 0,055 & 0,067 & Não & Sim\\\bottomrule
+\end{tabular}
+\end{center}
+Leia a linha da renda. Testada isoladamente, ela é significativa a 1\%. Na família exploratória, $0{,}057>0{,}05$. Ela entra a 10\%, se esse for o critério adotado. Mostrar ambos os limiares torna a sensibilidade explícita. Escolher 10\% só depois de ver o resultado enfraquece uma alegação confirmatória.
+
+\subsection*{Como executar uma rodada}
+O trecho usa apenas R básico. A função recebe valores já ordenados e devolve o número de rejeições. O arquivo de prática no projeto acrescenta a busca em grade, recompõe a ordem de entrada e inclui exemplos.
+\begin{caixa}
+\begin{lstlisting}[language=R]
+rodada <- function(p, Q) {
+  M <- length(p)
+  i <- seq_along(p)
+  u <- Q / (1 + Q)
+  # Maior posto que passa, ou zero
+  k <- function(n) max(c(0L, i[p <= i * u / n]))
+  r1 <- k(M)
+  if (r1 == 0L || r1 == M) return(r1)
+  k(M - r1)
+}
+p <- c(.006, .021, .028, .080, .650)
+rodada(p, .05)  # quatro rejeicoes
+\end{lstlisting}
+\end{caixa}
+\noindent\textbf{Verificação.} Se apenas $M$ mudar, todos os limites do primeiro estágio mudam. Recalcular a família da Tabela 15 usando só estas cinco linhas equivale a responder outra pergunta. A tabela não fornece o vetor completo em precisão original. Os valores acima são os publicados. 
+
+\banca{O que significa controlar a FDR a 10\%?}{Sob as condições do procedimento, a fração de rejeições falsas, tomada em média sobre repetições, é limitada pela meta. Não se sabe quantas descobertas são falsas nesta amostra, tampouco a probabilidade de erro de uma linha específica.}
+\origem{Seção 4.3 e nota da Tabela 15. As estrelas nas tabelas referem-se aos valores-$p$ individuais.}
+
+\section{Os valores-$q$ da Tabela 8}\label{checagem}
+No segundo estágio, o limiar de cada teste é $q'\,k/(M-r_1)$, em que $k$ é o posto do teste, $M$ é o tamanho da família, $r_1$ é o número de rejeições do primeiro estágio e $q'=Q/(1+Q)$. O limiar depende, portanto, do posto, e uma regra que o mantivesse igual para todos os testes resultaria em valores-$q$ altos demais. A tabela reúne os valores obtidos com os valores-$p$ completos e com os valores-$p$ arredondados na monografia.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Desfecho secundário & $p$ & $q$ & $q$ com $p$ arredondado\\\midrule
+Leptospirose & 0,019 & 0,265 & 0,265\\
+Óbitos hospitalares & 0,060 & 0,434 & 0,429\\
+Internações eletivas & 0,093 & 0,449 & 0,450\\
+Óbitos SIM menos hospitalares & 0,125 & 0,457 & 0,455\\
+Gasto hospitalar total & 0,387 & 0,863 & 0,862\\
+DDA por semana informada & 0,431 & 0,863 & 0,862\\
+Óbitos por infecção intestinal & 0,477 & 0,863 & 0,862\\
+Desidratação e nutrição & 0,529 & 0,863 & 0,862\\
+Internações respiratórias & 0,668 & 0,927 & 0,927\\
+Óbitos totais & 0,687 & 0,927 & 0,927\\
+Óbitos infantis & 0,967 & 1,000 & 1,000\\\bottomrule
+\end{tabular}
+\end{center}
+As duas últimas colunas diferem na terceira casa em razão do arredondamento.
+\begin{exemplo}{Como sai o valor de óbitos hospitalares com o $p$ impresso?}
+Quando $Q$ está perto de 0,43, só o primeiro posto passa na primeira etapa. Portanto, a segunda etapa usa $\widehat M_0=10$. Para o posto 2, precisamos que
+\[
+ 0{,}060\leq\frac{2}{10}\frac{Q}{1+Q}
+ \quad\Longleftrightarrow\quad
+ Q\geq\frac{0{,}30}{0{,}70}\simeq0{,}42857.
+\]
+O primeiro milésimo suficiente é 0,429. Com o $p$ sem arredondamento, o resultado é 0,434.
+\end{exemplo}
+\medskip\noindent Nenhum desfecho secundário permanece significante a 5\% ou a 10\% após a correção.
+\origem{Tabela 8 e algoritmo de Anderson. O exemplo em R acompanha o projeto em \texttt{pratica/contas.R}.}
+
+

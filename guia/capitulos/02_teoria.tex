@@ -1,0 +1,286 @@
+\aula{O modelo de água, doença e internação}\label{teoria}
+\section{Do volume à concentração de patógenos}
+Suprima os índices de município e mês. Considere uma carga $L>0$ e um volume $V(s)>0$ para diluí-la. Um déficit maior reduz o volume, $V'<0$. O modelo supõe ainda $V''\leq0$. A concentração na fonte ambiental é
+\begin{equation}\label{conc}
+ c^a=\frac{L}{V(s)}.
+\end{equation}
+Nesta seção escreva $c=c^a$ para simplificar. Mantendo $L$ constante, derive $LV^{-1}$ e coloque a própria concentração em evidência,
+\[
+ c_s=-\frac{LV'}{V^2}
+ =\underbrace{\left(-\frac{V'}{V}\right)}_{\kappa>0}\frac{L}{V}=\kappa c.
+\]
+A grandeza $\kappa$ mede a redução proporcional local do volume por unidade adicional de déficit. Diferenciando novamente, pela regra do produto,
+\begin{align*}
+ c_{ss}
+ &=-L\left[V''V^{-2}-2(V')^2V^{-3}\right]\\
+ &=\frac{L}{V}\left[2\left(\frac{V'}{V}\right)^2-\frac{V''}{V}\right]
+ =c\left(2\kappa^2-\frac{V''}{V}\right)>0.
+\end{align*}
+O primeiro termo é positivo e o segundo é não negativo. Mesmo que o volume diminua linearmente, a concentração sobe a uma taxa crescente. A curvatura vem do inverso do volume.
+\begin{exemplo}{A mesma perda de água em dois pontos.}
+Faça $L=120$ e $V(s)=12-2s$, para $0\leq s<6$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Déficit $s$ & Volume & Concentração & Acréscimo desde a linha anterior & $c_s$\\\midrule
+0 &12&10&--&1,67\\
+1 &10&12&2&2,40\\
+2 &8&15&3&3,75\\
+3 &6&20&5&6,67\\\bottomrule
+\end{tabular}
+\end{center}
+O acréscimo discreto de 2 entre $s=0$ e $s=1$ difere da inclinação instantânea de 1,67 no início. A distinção reaparece quando comparamos faixas discretas do SPEI com as derivadas de uma curva contínua.
+\end{exemplo}
+\subsection*{Qual premissa sustenta o sinal?}
+Se a carga também depender da seca, a regra do quociente dá
+\[
+ \frac{1}{c}\frac{dc}{ds}=\frac{L'}{L}-\frac{V'}{V}.
+\]
+Se carga e volume caírem na mesma proporção, a concentração permanecerá constante. Por isso importa a hipótese econômica de que os lançamentos de resíduos não recuam na mesma proporção do volume. O caso $L$ constante explicita o mecanismo de diluição.
+\origem{Seção 2.3. Os números das equações deste capítulo coincidem com os da monografia.}
+
+\section{Da dose à doença e ao registro no SUS}
+Defina $\pi(c)$ como a probabilidade de doença dada a concentração $c$. Uma dose maior aumenta o risco, $\pi'(c)>0$. A monografia também supõe que $h(c)=c\pi'(c)$ seja crescente na faixa relevante. Pela regra do produto,
+\begin{equation}\label{dose}
+ h'(c)=\pi'(c)+c\pi''(c)>0.
+\end{equation}
+Por que multiplicar por $c$? Porque uma pequena variação \emph{proporcional} da concentração produz $d\pi=\pi'(c)dc=h(c)\,d\ln c$. A hipótese ordena as respostas a uma mesma mudança proporcional da dose.
+
+\begin{exemplo}{Uma probabilidade côncava pode satisfazer a hipótese?}
+Tome $\pi(c)=1-e^{-bc}$, com $b>0$. Temos $\pi'=be^{-bc}$ e $\pi''=-b^2e^{-bc}<0$. Logo, $h'=be^{-bc}(1-bc)$. Para $bc<1$, a condição vale. Acima desse limite, o risco se aproxima da saturação e a condição falha. Assim, a hipótese pode ser local e é mais fraca que exigir $\pi''\geq0$ em todo ponto.
+\end{exemplo}
+
+Seja $\mu$ a parcela de domicílios conectados e $\tau$ a fração da carga removida pelo tratamento. Escreva $q_T=1-\tau$ para a fração remanescente, sem relação com o valor-$q$ da inferência. Os conectados recebem $c^n=q_Tc$ e os demais recebem $c$. Pela lei da esperança iterada aplicada ao indicador de doença,
+\begin{equation}\label{risco}
+ R=\mu\pi(q_Tc)+(1-\mu)\pi(c).
+\end{equation}
+Em uma versão simplificada com $\mu=0{,}6$, risco de 2\% entre os conectados e 5\% entre os demais, o risco agregado é $0{,}6(0{,}02)+0{,}4(0{,}05)=0{,}032$. A cobertura de 60\% não é a eficácia do tratamento.
+
+Suponha agora que, entre os doentes, a gravidade $\theta$ tenha distribuição acumulada contínua $G$. A fração acima do limiar de internação $\bar\theta(s,r)$ é $H=1-G(\bar\theta)$. O nível do rio é $r$. Se a parcela das internações coberta pelo SUS é $\sigma$, segue da regra das probabilidades condicionais que
+\begin{equation}\label{adm}
+ A=\sigma R\,[1-G(\bar\theta(s,r))]=\sigma RH.
+\end{equation}
+A sequência é adoecer, ser internado condicionalmente à doença e ter a internação registrada pelo SUS. O modelo abstrai reinternações e diferenças entre a escala domiciliar do risco e a taxa por residente. A equação organiza os canais. Sua aplicação empírica usa registros agregados.
+\begin{caixa}\textbf{Uma verificação numérica.} Com $R=0{,}032$, $H=0{,}10$ e $\sigma=0{,}75$, temos $A=0{,}0024$. Em uma população hipotética de 100 mil unidades comparáveis, são 240 registros esperados. Se $H$ passar para 0,12, serão 288, mesmo com o risco de adoecer inalterado.\end{caixa}
+\origem{Seção 2.3. O sobrescrito $a$ em $c^a$ significa ambiental. O gasto defensivo $a$ só aparece adiante.}
+\ler{\fonte{20}{Grossman} motiva a produção de saúde. \fonte{32}{Stanke et al.} descrevem trocas de fonte. A forma da dose e a passagem para o SUS são hipóteses da monografia.}
+
+
+\section{Por que a resposta pode ser convexa?}
+Aplique a regra da cadeia à equação \eqref{risco} mantendo a cobertura e a eficácia constantes. Como $(q_Tc)_s=q_Tc_s$,
+\[
+ R_s=\mu\pi'(q_Tc)q_Tc_s+(1-\mu)\pi'(c)c_s
+ =\big[\mu q_T\pi'(q_Tc)+(1-\mu)\pi'(c)\big]\kappa c.
+\]
+O sinal é positivo quando existe exposição residual. Se todos estiverem conectados e o tratamento for perfeito, $\mu=\tau=1$, esse canal desaparece. Para os não conectados, derive uma segunda vez,
+\begin{align*}
+ \frac{d^2\pi(c)}{ds^2}
+ &=\pi''(c)c_s^2+\pi'(c)c_{ss}\\
+ &=\pi''(c)\kappa^2c^2+\pi'(c)c\left(2\kappa^2-\frac{V''}{V}\right).
+\end{align*}
+Com volume linear, $V''=0$. Colocando $c\kappa^2$ em evidência, chega-se à expressão da monografia,
+\begin{equation}\label{conv}
+ \frac{d^2\pi(c)}{ds^2}=c\kappa^2\big[2\pi'(c)+c\pi''(c)\big]>0.
+\end{equation}
+O colchete é $\pi'(c)+h'(c)$. Ambos os termos são positivos pela hipótese \eqref{dose} e pela monotonicidade do risco. Se $V''<0$, acrescenta-se $-c\pi'(c)V''/V>0$. Para os conectados com $q_T>0$, o mesmo raciocínio vale substituindo $c$ por $q_Tc$. Uma média com pesos fixos preserva a convexidade.
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=.128cm,>=stealth]
+\draw[->] (0,0)--(5.3,0) node[right] {$s$};
+\draw[->] (0,0)--(0,35) node[above] {$c$};
+\foreach \x in {1,2,3,4}{\draw (\x,.5)--(\x,-.5) node[below]{\small \x};}
+\foreach \y in {10,15,20,30}{\draw (-.05,\y)--(.05,\y) node[left=3pt]{\small \y};}
+\draw[thick,myexamplecolor,domain=0:4.18,samples=70] plot (\x,{120/(12-2*\x)});
+\foreach \x/\y in {0/10,1/12,2/15,3/20,4/30}{\fill[myexamplecolor] (\x,\y) circle (1.8pt);}
+\draw[dashed] (2,15)--(3,15)--(3,20);
+\draw[dashed] (3,20)--(4,20)--(4,30);
+\node[right] at (3,17) {\footnotesize $+5$};
+\node[right] at (4,25) {\footnotesize $+10$};
+\end{tikzpicture}
+\par{\footnotesize Exemplo 2.1 estendido até $s=4$. A carga é fixa e o volume cai duas unidades a cada passo.}
+\end{center}
+\banca{A Figura 11 comprova a convexidade da função de risco?}{A teoria dá uma razão para permitir uma resposta maior nas secas intensas. O gráfico mostra internações por faixas de um índice climático. Entre a dose e a internação ainda intervêm a gravidade e o acesso. O teste de linearidade tampouco impõe todas as desigualdades necessárias para demonstrar convexidade.}
+\origem{Seção 2.4, Figura 11 e seção 5.1.}
+
+\section{As derivadas cruzadas da cobertura e da carga}
+O nível de doença muda com a cobertura segundo $R_\mu=\pi(q_Tc)-\pi(c)$. O que se deseja testar como moderação, entretanto, é se a cobertura altera a \emph{resposta à seca}. Comece com $R_s$ da seção anterior e derive em relação a $\mu$, mantendo $c$, $c_s$ e $\tau$ constantes nessa operação,
+\begin{align*}
+ R_{s\mu}
+ &=c_s\big[q_T\pi'(q_Tc)-\pi'(c)\big]\\
+ &=\frac{c_s}{c}\big[q_Tc\pi'(q_Tc)-c\pi'(c)\big].
+\end{align*}
+O segundo passo multiplica e divide por $c>0$. Substituindo $h(x)=x\pi'(x)$,
+\begin{equation}\label{rede}
+ R_{s\mu}=\frac{c_s}{c}\big[h((1-\tau)c)-h(c)\big]\leq0.
+\end{equation}
+O fator externo é positivo. Como $(1-\tau)c\leq c$ e $h$ é crescente, a diferença é não positiva. Se $\tau=0$, ambos bebem água com a mesma concentração e a diferença se anula. Se $\tau>0$ e vale a hipótese estrita no intervalo, há atenuação.
+
+\begin{exemplo}{A proteção depende do tratamento.}
+Suponha $\pi(c)=0{,}001c$ em uma faixa local. Então $R=0{,}001c(1-\mu\tau)$ e $R_{s\mu}=-0{,}001\tau c_s$. Se $c_s=4$ e $\tau=0{,}75$, elevar a cobertura em 10 pontos percentuais muda a inclinação em $-0{,}001(0{,}75)(4)(0{,}10)=-0{,}0003$. Com $\tau=0$, o mesmo aumento de cobertura não altera a inclinação.
+\end{exemplo}
+
+\subsection*{Por que a carga sobre a fonte agrava o efeito?}
+Retome apenas o termo de quem usa a fonte ambiental. Observe que $\partial\pi/\partial s=\pi'(c)\kappa c=\kappa h(c)$. A função $\kappa=-V'/V$ depende de $s$, mas é constante em relação a $L$. Ademais, $c_L=1/V=c/L$. Logo,
+\begin{equation}\label{carga}
+ \frac{\partial^2\pi(c)}{\partial L\,\partial s}
+ =\kappa h'(c)c_L
+ =\frac{\kappa c}{L}\big[\pi'(c)+c\pi''(c)\big]>0.
+\end{equation}
+É a mesma condição sobre $h$ que sustenta as duas previsões. A primeira comparação altera a parcela protegida. A segunda aumenta a contaminação que um volume menor terá de diluir.
+
+\banca{Seria possível obter a eficácia do tratamento pela regressão?}{O sinal teórico depende de $\tau$, mas a interação observada usa a cobertura padronizada, uma seca binária e internações. Ela também pode refletir qualidade da fonte, seleção dos municípios e acesso. Sem medidas e hipóteses adicionais, não é possível recuperar $\tau$ a partir do coeficiente.}
+\origem{Seção 2.4 e Tabela 15. A hipótese para esgoto inadequado é distinta dos testes exploratórios de esgoto bruto e lixo lançado em rios.}
+\ler{\fonte{4}{Barreca et al.} motivam o capital adaptativo. A interação estimada não mede diretamente a eficácia do tratamento, como se discute na seção \ref{lig2}.}
+
+\section{O limiar de internação e a dependência do SUS}
+Volte a $A=\sigma RH$. Denote por $g=G'$ a densidade de gravidade e mantenha $\sigma$ e a distribuição $G$ fixas. Com o nível do rio constante, a derivada do termo de seleção é
+\[
+ H_s=\frac{\partial[1-G(\bar\theta)]}{\partial s}
+ =-g(\bar\theta)\bar\theta_s.
+\]
+Agora aplique a regra do produto. Há duas parcelas mesmo com a mesma fração de pessoas atendidas pelo SUS,
+\[
+ A_s=\sigma\left[
+ \underbrace{H R_s}_{\text{incidência}}-
+ \underbrace{R g(\bar\theta)\bar\theta_s}_{\text{mudança do limiar}}\right].
+\]
+Se a família tem menos condições de reidratar o paciente em casa e a equipe o interna com gravidade menor, $\bar\theta_s<0$. O segundo termo contribui positivamente. Se a navegação se torna difícil e apenas casos muito graves conseguem chegar, o limiar efetivo pode subir. Nesse caso, internações podem crescer pouco mesmo com mais doenças.
+
+Para $R>0$, a razão teórica é $A/R=\sigma H$. Assim, $\partial(A/R)/\partial s=-\sigma g(\bar\theta)\bar\theta_s$. A previsão de mais internações por caso surge mesmo sem aumento de $R$. A razão empírica entre dois sistemas de registro aproxima essa ideia com limitações de cobertura.
+
+\subsection*{Por que o nível responde a $\sigma$ e a proporção pode não responder?}
+Escreva $B=RH$. Supondo o mesmo $B(s)$ em dois locais com diferentes $\sigma$ fixos, temos
+\[
+ A_s=\sigma B_s,\qquad
+ \frac{\partial^2 A}{\partial \sigma\,\partial s}=B_s,\qquad
+ \frac{A_s}{A}=\frac{\sigma B_s}{\sigma B}=\frac{B_s}{B}\quad(\sigma B>0).
+\]
+\begin{exemplo}{A mesma mudança percentual em duas cidades.}
+Suponha que a taxa de internações de todos os pagadores passe de 20 para 24 por 100 mil. Onde $\sigma=0{,}50$, o SIH passa de 10 para 12. Onde $\sigma=0{,}90$, passa de 18 para 21,6. Os aumentos são 2 e 3,6 em nível e 20\% nos dois locais. A dependência do SUS, sozinha, consegue gerar heterogeneidade em nível.
+\end{exemplo}
+
+\subsection*{E se o rio também mudar?}
+Se $r=r(s)$, ao longo dessa trajetória $d\bar\theta/ds=\bar\theta_s+\bar\theta_r r'(s)$. Para admitir que o rio também afete a oferta de água limpa, pode-se estender o risco para $R(s,r)$. Nesse caso, $dR/ds=R_s+R_r r'(s)$. Dois mecanismos com sinais opostos podem coexistir. É por isso que a regressão que inclui cota e SPEI tem interpretação condicional.
+\origem{Equação \eqref{adm} e Tabelas 14 a 17. A extensão $R(s,r)$ explicita um canal discutido verbalmente na monografia.}
+\ler{Em \fonte{san}{dos Santos et al.}, isolamento dificulta acesso. Uma queda em $H$ pode ocultar uma alta em $R$. A interação por renda pode refletir também a parcela $\sigma$.}
+
+\section{Gasto defensivo e teorema do envelope}
+Agora $a$ designa o gasto defensivo em dinheiro. A concentração efetiva $c(s,a)$ aumenta com o déficit, $c_s>0$, e cai com a defesa, $c_a<0$. Seja $\varphi>0$ o custo de um episódio. A família escolhe
+\[
+ TC(s)=\min_{a\geq0} J(s,a),\qquad J(s,a)=a+\varphi\,\pi(c(s,a)).
+\]
+O primeiro termo é pago com certeza. O segundo é o custo esperado da doença. Em solução interior, a condição de primeira ordem é
+\[
+ J_a=1+\varphi\pi'(c)c_a=0
+ \quad\Longleftrightarrow\quad 1=-\varphi\pi'(c)c_a.
+\]
+O último real gasto evita, na margem, um real de custo esperado. Para um mínimo local estrito, uma condição suficiente é $J_{aa}=\varphi[\pi''(c)c_a^2+\pi'(c)c_{aa}]>0$ no ponto crítico. Sob convexidade, se $J_a(s,0)\geq0$, gastar zero já é ótimo.
+
+\subsection*{Demonstração do envelope}
+Escreva $TC(s)=a^*(s)+\varphi\pi(c(s,a^*(s)))$. Diferencie todos os termos antes de substituir a condição de primeira ordem,
+\begin{align*}
+ TC'(s)&=a^{*\prime}(s)+\varphi\pi'(c)[c_s+c_a a^{*\prime}(s)]\\
+ &=\varphi\pi'(c)c_s+
+   \underbrace{[1+\varphi\pi'(c)c_a]}_{=\,0\text{ no ótimo interior}}a^{*\prime}(s)\\
+ &=\varphi\pi'(c)c_s.
+\end{align*}
+O ajuste de $a$ desaparece da derivada do valor ótimo porque seu custo marginal e seu benefício marginal se compensam. Já na derivada da doença, $d\pi/ds=\pi'(c)[c_s+c_a a^{*\prime}]$, não há o termo de desembolso para produzir o cancelamento. Reorganizando a primeira linha,
+\begin{equation}\label{envelope}
+ \underbrace{\frac{dTC}{ds}}_{\text{custo marginal total}}
+ =\underbrace{\varphi\frac{d\pi}{ds}}_{\text{doença em dinheiro}}
+ +\underbrace{\frac{da^*}{ds}}_{\text{defesa adicional}}.
+\end{equation}
+\begin{caixa}\textbf{De onde vem o sinal do gasto?} Diferencie implicitamente $J_a(s,a^*(s))=0$. Segue que $J_{as}+J_{aa}a^{*\prime}=0$ e
+\[
+ a^{*\prime}=-\frac{J_{as}}{J_{aa}},\qquad
+ J_{as}=\varphi[\pi''(c)c_sc_a+\pi'(c)c_{as}].
+\]
+Com $J_{aa}>0$, a defesa aumenta se $J_{as}<0$. Os sinais de $c_s$ e $c_a$ isoladamente não bastam. Em um trecho com solução de canto estável $a^*=0$, o gasto não varia. Na mudança de regime, examine as derivadas laterais.\end{caixa}
+\origem{Seção 2.5. Multiplica-se a variação da probabilidade por $\varphi$ para somar parcelas na mesma unidade monetária.}
+\ler{\fonte{22}{Harrington e Portney} exemplificam filtro e água engarrafada. A adaptação do modelo à água envolve a escolha de $c(s,a)$ e a hipótese de solução interior.}
+
+
+\section{Um problema resolvido de escolha da família}
+Considere um exercício local em que o risco efetivo é $\pi(c(s,a))=0{,}01s/(1+a)$ e $\varphi=400$. Meça $a$ em unidades de gasto, restrinja $s$ à faixa de 0 a 4 e minimize
+\[
+ J(s,a)=a+\frac{4s}{1+a},\qquad a\geq0.
+\]
+A condição de primeira ordem, para uma solução interior, e a derivada segunda são
+\begin{align*}
+ 1-\frac{4s}{(1+a)^2}=0
+ &\ \Longrightarrow\ (1+a)^2=4s
+ \ \Longrightarrow\ a=2\sqrt{s}-1,\\
+ J_{aa}&=\frac{8s}{(1+a)^3}>0\quad(s>0).
+\end{align*}
+O gasto interior seria negativo para $s<1/4$. Com a restrição,
+\[
+ a^*(s)=\max\{0,2\sqrt{s}-1\},\qquad
+ TC(s)=\begin{cases}4s,&0\leq s\leq1/4,\\4\sqrt{s}-1,&s>1/4.\end{cases}
+\]
+Na segunda linha usamos $1+a^*=2\sqrt{s}$. Substituindo na doença monetizada, obtemos $4s/(2\sqrt{s})=2\sqrt{s}$. Somando a defesa, $2\sqrt{s}-1$, chega-se a $4\sqrt{s}-1$.
+
+\begin{exemplo}{Confira a equação \eqref{envelope} por duas vias.}
+Em $s=1$, a família gasta 1, sofre custo esperado de doença igual a 2 e tem custo total 3. Sem defesa, o custo esperado de doença seria 4.
+
+\medskip\noindent\textbf{Via direta.} Diferencie $4\sqrt{s}-1$. A derivada em $s=1$ é $2/\sqrt{1}=2$.
+
+\medskip\noindent\textbf{Via envelope.} Derive $J$ em relação a $s$ com $a$ fixo e depois avalie em $a^*=1$. A resposta é $4/(1+1)=2$.
+
+\medskip\noindent\textbf{Decomposição.} A derivada do gasto ótimo é $1/\sqrt{s}$ e a da doença monetizada também é $1/\sqrt{s}$. Em $s=1$, a soma é $1+1=2$. Medir somente a variação do custo de adoecer revelaria metade do custo marginal neste exercício.
+\end{exemplo}
+
+\subsection*{Uma pergunta que distingue nível de derivada}
+Se a seca passar de $s=1$ para $s=4$, o custo total passará de 3 para 7. O aumento de 4 se divide entre 2 de defesa adicional e 2 de doença adicional. Multiplicar a inclinação inicial de 2 pelos três pontos de variação daria 6, pois suporia uma reta. A derivada descreve uma mudança local.
+\banca{Essa proporção de metade vale para a Amazônia?}{É uma consequência dos parâmetros escolhidos para o exercício. Os registros hospitalares usados na monografia não informam o gasto defensivo das famílias. Logo, a decomposição fornece uma interpretação econômica, sem estimar essa parcela.}
+
+\section{A decisão do planejador}
+Sejam $N$ o número de domicílios e $C(\mu)$ o custo de levar a rede à fração $\mu$ deles. Denote por $\overline{TC}$ o custo de um domicílio atendido e por $TC(s)$ o de um não atendido. A rede é escolhida antes de se conhecer $s$. Para $0\leq\mu\leq1$,
+\begin{align*}
+ W(\mu)&=C(\mu)+N\,\E_s[\mu\overline{TC}+(1-\mu)TC(s)]\\
+ &=C(\mu)+N\,\E_s[TC(s)]-N\mu\,\E_s[TC(s)-\overline{TC}].
+\end{align*}
+A segunda linha separa o custo de não cobrir ninguém da economia esperada gerada pela cobertura. Supondo que os custos por domicílio não dependam de $\mu$ e que a distribuição de $s$ seja dada, derivamos em relação à cobertura,
+\[
+ W'(\mu)=C'(\mu)-N\E_s[TC(s)-\overline{TC}].
+\]
+Em um ótimo interior, $W'(\mu^*)=0$. Dessa forma,
+\begin{equation}\label{planejador}
+ C'(\mu^*)=N\,\E_s[TC(s)-\overline{TC}].
+\end{equation}
+Como $W''=C''>0$, o mínimo é único. Seja $B$ o lado direito. Se $B\leq C'(0)$, o ótimo é zero. Se $B\geq C'(1)$, é um. Entre esses limites, resolvemos a igualdade.
+
+\subsection*{Quando secas mais frequentes elevam a cobertura ótima?}
+Se a probabilidade de seca é $p$ e o benefício por domicílio é $b_D$ na seca e $b_N$ em situação normal, então $B=N[pb_D+(1-p)b_N]$. Derivando implicitamente a equação \eqref{planejador} em um ótimo interior,
+\[
+ C''(\mu^*)\frac{d\mu^*}{dp}=N(b_D-b_N)
+ \quad\Longrightarrow\quad \frac{d\mu^*}{dp}=\frac{N(b_D-b_N)}{C''(\mu^*)}.
+\]
+O sinal positivo requer $b_D>b_N$. Se a rede também sofre com a seca, substitua $\overline{TC}$ por $\overline{TC}(s)$ e compare a diferença de custos nos dois estados.
+\begin{exemplo}{Cobertura ótima.}
+Com $C(\mu)=1.000\mu^2$, $N=100$, $b_D=14$, $b_N=4$ e $p=0{,}2$, obtemos $2.000\mu^*=100[0{,}2(14)+0{,}8(4)]=600$. A cobertura ótima é 30\%. Para $p=0{,}4$, a conta dá 40\%. Se a rede falhasse na seca e $b_D=b_N=4$, a frequência deixaria de afetar esse ótimo.
+\end{exemplo}
+\noindent\textbf{Até onde vai o argumento fiscal?} Se o benefício hospitalar evitado for inferior ao benefício social evitado, usá-lo no lugar de $B$ leva a uma cobertura fracamente menor. Para isso, os custos omitidos devem ser maiores sem a rede. Apenas saber que ambos os grupos têm gastos privados não ordena a diferença. A regressão de gastos da monografia avalia a seca, sem estimar diretamente o retorno causal de construir uma rede.
+\origem{Seção 2.5 e Tabela 18. Os parâmetros numéricos desta seção são exclusivamente didáticos.}
+\ler{\fonte{25}{Kala, Balboni e Zou} discutem infraestrutura e mobilidade. No caso da rede de água, o argumento requer que o ganho líquido seja maior nos meses secos.}
+
+
+\section{O que os artigos permitem supor sobre a rede?}\label{lig2}
+\noindent Para \fonte{20}{Grossman}, tempo e bens de mercado são insumos da produção doméstica de saúde. Na monografia, considera-se, por exemplo, uma família que passa a filtrar água e deixa de trabalhar uma hora para buscá-la. Mesmo que o número de internações fique constante, ela empregou recursos. \fonte{22}{Harrington e Portney} dão os exemplos de filtro e garrafa. \fonte{15}{Deschênes, Greenstone e Shapiro} mostram por que ignorar a defesa deixa parte do benefício de fora.
+
+\begin{caixa}
+\textbf{O que é derivação própria?}\par\smallskip
+A produção de saúde motiva a pergunta. Modelar a dose por $L/V$, escrever $A=\sigma RH$ e propor a função objetivo da família são passos da monografia. O sinal de cada equação decorre das hipóteses do modelo. Nenhum dos três trabalhos precisa conter a equação \eqref{planejador} para que a demonstração seja válida.
+\end{caixa}
+\subsection*{Por que duas redes com a mesma cobertura podem divergir?}
+\fonte{4}{Barreca et al.} mostram que uma tecnologia pode mudar a resposta ao calor. \fonte{1}{Alsan e Goldin} encontram complementaridade entre abastecimento e esgotamento. Traduza a intuição em uma extensão didática. Seja $e$ a adequação do esgoto e suponha que, no intervalo estudado, $\tau=\tau(e)$, com $\tau'>0$. Mantendo $c$ e $c_s$ fixos ao variar $e$, derive \eqref{rede},
+\[
+ \frac{\partial R_{s\mu}}{\partial e}
+ =\frac{c_s}{c}\,h'((1-\tau)c)\,[-c\,\tau'(e)]
+ =-c_s h'((1-\tau)c)\tau'(e)<0.
+\]
+A cobertura atenua mais a resposta à seca quando o esgoto melhora a eficácia do tratamento. Esse é um mecanismo possível. Se o esgoto também mudar $L$, a derivada terá outros termos. O argumento histórico de complementaridade não determina qual desses mecanismos opera.
+
+\subsection*{Como confrontar essa extensão com a Tabela 15?}
+A tabela estima uma interação por regressão. Para investigar a hipótese acima, uma especificação possível acrescentaria $S\mu e$ a $S$, $S\mu$ e $Se$, preservando os efeitos fixos. Os níveis invariantes de $\mu$, $e$ e $\mu e$ seriam absorvidos. Com $e$ definido como \emph{inadequação}, inverte-se a orientação da previsão. Ainda seria preciso verificar suporte conjunto e o papel do acesso ao SUS.
+
+

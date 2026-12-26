@@ -1,0 +1,132 @@
+% =====================================================================
+% ESTRATÉGIA EMPÍRICA
+% Fonte do rascunho: writing/drafts/04_estrategia_v5.tex (inglês, a atualizar com os testes v3 e v4).
+% Lembretes ao colar: escreva \% para porcentagem, $-1{,}5$ para número negativo
+% e decimais em modo matemático como $0{,}165$. Figuras: \includegraphics{figuras/arquivo.png}.
+% A classe já põe a palavra no número: escreva "na \ref{fig:x}", não "na Figura \ref{fig:x}".
+% =====================================================================
+
+\chapter{Estratégia empírica}
+\label{chap:estrategia}
+
+\section{Identificação}
+\label{sec:identificacao}
+
+Nesta monografia, desenvolveu-se como estratégia de identificação a exploração das mudanças nas condições hidrológicas entre municípios e meses, na Amazônia Legal. Comparou-se, dessa forma, dentro do mesmo município, meses com condições hidrológicas distintas em relação ao que é habitual para o seu estado naquele período. Como um município pode entrar e sair da cauda seca repetidamente, o tratamento é recorrente e não absorvente, i.e., a estimativa não pôde se basear em coortes definidas por data de adoção. Para isso, estabeleceu-se como premissa de identificação que, condicional aos efeitos fixos de município e de estado-mês, o momento e a localização da seca não estão relacionados aos resultados potenciais de saúde no território. Esse princípio não apenas é plausível, sobretudo para um choque climático, como também serve de base para interpretar desvios nas condições meteorológicas como experimentos naturais \cite{Dell2014,Hsiang2016}.
+
+% Para tratamentos que entram e saem de vigor, \citeonline{Chaisemartin2020} propõem um estimador que compara, a cada mês, os municípios que mudam de condição com os que permanecem na mesma condição, ao passo que a extensão dinâmica desse estimador define o evento como a primeira mudança de tratamento de cada município \cite{Chaisemartin2023}. Ambos são apresentados como testes de robustez, pois usam apenas a variação de um mês para o outro e, no caso da extensão dinâmica, apenas o primeiro episódio de seca de cada município. A preocupação que motivou essa literatura é a de que um estimador de efeitos fixos bidirecionais (\textit{two-way fixed effects}) pode atribuir pesos negativos a certos efeitos de unidade-período quando o efeito é heterogêneo \cite{GoodmanBacon2021,Chaisemartin2020}. O uso de faixas elimina a restrição de uma resposta linear à intensidade do choque, mas não afasta, por si só, essa possibilidade quando o efeito varia entre municípios e períodos. Por isso, a estabilidade do coeficiente sob diferentes estruturas de efeitos fixos e recortes da amostra, apresentada na Seção \ref{sec:robustez}, integra a defesa do desenho
+
+% Estimadores mais recentes admitem tratamentos não absorventes e de intensidade variável \cite{Chaisemartin2022}, e sua aplicação a um tratamento que muda de estado com frequência, como a cauda seca, fica como extensão deste trabalho. A preocupação que motivou essa literatura é a de que um estimador de efeitos fixos bidirecionais (\textit{two-way fixed effects}) pode atribuir pesos negativos a certos efeitos de unidade-período quando o efeito é heterogêneo \cite{GoodmanBacon2021,Chaisemartin2020}. O uso de faixas elimina a restrição de uma resposta linear à intensidade do choque, mas não afasta, por si só, essa possibilidade quando o efeito varia entre municípios e períodos. Por isso, a estabilidade do coeficiente sob diferentes estruturas de efeitos fixos e recortes da amostra, apresentada na Seção \ref{sec:robustez}, integra a defesa do desenho. 
+
+% A comparação ocorre, assim, sobre um mesmo município em meses com condições hidrológicas distintas, em relação ao que é usual em seu estado naquele mês. Ademais, a premissa de identificação é que, condicional aos efeitos fixos de município e de estado-por-mês, o momento e a localização da seca não estão relacionados aos resultados potenciais de saúde no município. Esse princípio não apenas é plausível, sobretudo para um choque climático, como também serve de base para interpretar desvios nas condições meteorológicas como experimentos naturais \cite{Dell2014,Hsiang2016}. 
+
+A premissa não é válida caso os municípios prestes a se tornarem mais secos já sigam uma trajetória de saúde distinta, o que se verifica com as antecipações da cauda seca, descritas na Seção \ref{sec:especificacao}. Tampouco vale se a seca coincidir com outro fator que eleve as internações registradas, como uma mudança no comportamento dos hospitais ou uma expansão geral da demanda, aferido com desfechos que não deveriam responder à seca pelo mecanismo proposto. Por fim, ainda que a premissa se sustente, o efeito sobre as internações pode refletir mudanças no acesso ao atendimento ou na propensão a internar, e não apenas na carga de doença, uma vez que a internação só é observada onde há leito e onde o paciente consegue chegar até ele. Essa possibilidade não compromete a identificação do efeito da seca sobre as internações, mas altera a sua interpretação, e é averiguada por meio dos casos notificados nas unidades sentinela e de testes dos canais de acesso. Testa-se, ademais, se o El Niño agrava o efeito de uma mesma seca por meio da interação entre a cauda seca e a fase da oscilação, apresentada na Seção \ref{sec:robustez}.
+
+% O El Niño-Oscilação Sul (ENOS) entra no desenho de especificação como a fase de maior incidência das secas estudadas. Conforme demonstrado na Seção \ref{sec:enos}, a proporção de observações situadas na cauda seca quase dobra durante os meses de El Niño em relação aos demais meses. Esses meses correspondem a 27,5\% dos municípios-mês, mas concentram 42,6\% das observações da cauda seca. Devido à fase da oscilação ser comum a todos os municípios em um determinado mês, ela é absorvida pelo efeito fixo de estado-mês. Contudo, é possível testar se o El Niño agrava o efeito de uma determinada seca por meio da interação entre a cauda seca e a fase da oscilação, como na Seção \ref{sec:agravante}. 
+
+\section{Especificação}
+\label{sec:especificacao}
+
+Para a especificação, dividiu-se o SPEI de seis meses em oito faixas de meio desvio-padrão nas caudas e abertas nas extremidades. A faixa neutra, entre -0,5 e 0,5, é a banda omitida de maneira a evitar a multicolinearidade perfeita e, portanto, é a referência para as estimativas. Assim, a equação estimada é
+\begin{equation}
+Y_{mt} \;=\; \sum_{k \neq 0} \beta_k \, \mathbf{1}\!\left\{ \mathrm{SPEI}_{mt} \in b_k \right\} \;+\; \gamma_m \;+\; \delta_{s(m)t} \;+\; \varepsilon_{mt},\label{eq:principal}
+\end{equation}
+\noindent em que $Y_{mt}$ é a taxa de ocorrência por 100 mil habitantes no município $m$ no mês $t$, $\mathbf{1}\{\mathrm{SPEI}_{mt} \in b_k\}$ é uma variável binária que assume o valor um quando o índice de seca está na faixa $k$, e zero caso contrário; $\beta_k$ representa o efeito da faixa $k$ em relação às condições neutras; $\gamma_m$ é um efeito fixo municipal, $\delta_{s(m)t}$ é um efeito fixo para o estado $s(m)$ ao qual pertence o município $m$, interagido com o mês $t$, e $\varepsilon_{mt}$ é o termo de erro.
+
+A escolha por faixas decorre do estimador que o mecanismo apresentado no Capítulo \ref{chap:modelo} sugere. Caso a deterioração da qualidade da água no ambiente se acelere à medida que o volume para diluição reduz, a resposta da morbidade ao índice se torna convexa. Nesse contexto, uma especificação que impusesse uma inclinação constante estimaria uma média ponderada entre um efeito expressivo nas extremidades da distribuição e um efeito reduzido no centro. Assim, dado que 33,0\% dos municípios-mês estão na faixa neutra, enquanto 11,6\% estão na extremidade seca, haveria uma diluição do efeito.
+
+Com o objetivo de averiguar se as faixas agregam informação em relação a um termo linear, ambos foram incluídos, simultaneamente, em uma mesma regressão. Procedeu-se, assim, a um teste de significância conjunta das faixas, do qual uma rejeição indicaria que a resposta não é linear em relação ao índice. O resultado desse teste é apresentado na Seção \ref{sec:principal}. Por sua vez, a comparação entre a janela de seis meses e as janelas alternativas de acumulação do índice é apresentada na Seção \ref{sec:robustez}. 
+
+Ademais, o efeito fixo municipal $\gamma_m$ absorve todas as características da localidade que permanecem constantes ao longo do tempo, incluindo a infraestrutura hídrica, a capacidade hospitalar, a distância até a capital estadual e a posição na rede hidrográfica, os quais terão seu papel moderador testado. Os coeficientes são, dessa forma, identificados a partir da variação observada dentro de cada município ao longo do tempo. Por sua vez, o efeito fixo de estado-mês $\delta_{s(m)t}$ absorve qualquer choque comum a um estado em um determinado mês, como políticas de saúde federais e estaduais, ondas epidêmicas, alterações nas regras de faturamento, o ciclo econômico e a sazonalidade de doenças. Assim, cada $\beta_k$ é estimado a partir do desvio de um município em relação aos demais municípios de seu próprio estado no mesmo mês.
+
+Para a análise da heterogeneidade e dos canais, a especificação foi condensada em um único indicador da cauda seca,
+
+\begin{equation}
+S_{mt} \;=\; \mathbf{1}\!\left\{ \mathrm{SPEI}_{mt} \leq -1{,}5 \right\},
+\label{eq:caudaseca}
+\end{equation}
+
+\noindent o qual agrupa as faixas de seca severa e extrema. Esse agrupamento é justificável caso as duas faixas não sejam estatisticamente distinguíveis, uma hipótese que é testada no Capítulo \ref{chap:resultados}. O coeficiente associado a $S_{mt}$ representa o efeito médio de um mês situado na cauda seca em relação a todos os outros meses e é, portanto, menor do que os coeficientes obtidos para as faixas de seca severa e extrema, que são comparadas à faixa neutra.
+
+Devido ao efeito de um mês seco poder não apenas ser compensado nos meses subsequentes caso a seca apenas antecipe ocorrências que, de todo modo, ocorreriam, como também se estender para além do mês em que ocorreu o choque, \citeonline{Dell2014} recomendam agregar o período de análise para distinguir essas possibilidades. Dessa forma, a equação \eqref{eq:principal} também foi estimada utilizando um painel anual:
+
+\begin{equation}
+Y_{my} \;=\; \beta^{A}\, N^{S}_{my} \;+\; \rho\, N^{S}_{m,y-1} \;+\; \gamma_m \;+\; \delta_{s(m)y} \;+\; \varepsilon_{my},
+\label{eq:anual}
+\end{equation}
+
+\noindent em que $Y_{my}$ representa a soma das taxas mensais do município $m$ no ano $y$, $N^{S}_{my}$ é o número de meses do ano que se enquadram na cauda seca, $N^{S}_{m,y-1}$ refere-se à mesma contagem para o ano anterior e $\delta_{s(m)y}$ constitui um efeito fixo por estado-ano. Se o efeito de um mês seco se mantiver restrito apenas a ele, o coeficiente $\beta^{A}$ será igual ao mensal, enquanto um valor menor indicará uma compensação dentro do próprio ano, e um valor maior sugerirá um efeito que se prolonga pelos meses seguintes. Ainda, um valor negativo para $\rho$ indicaria uma compensação no ano subsequente, tal como ocorre no fenômeno de deslocamento temporal de óbitos documentado em estudos sobre ondas de calor \cite{Deschenes2009}.
+
+\citeonline{Dell2014} também ressaltam que o impacto de choques de curto prazo pode diferir do efeito de alterações climáticas persistentes, seja porque as famílias e os municípios desenvolvem adaptações, seja porque episódios sucessivos se acumulam. Dessa forma, estimou-se um modelo de longas diferenças, conforme \citeonline{Burke2016}, de modo a comparar as mudanças das médias plurianuais entre 2009-2013 e 2021-2025 com as estimativas do painel anual para avaliar a adaptação. Assim:
+
+\begin{equation}
+\Delta \bar{Y}_{m} \;=\; \beta^{L}\, \Delta \bar{N}^{S}_{m} \;+\; \delta_{s(m)} \;+\; \Delta \varepsilon_{m},
+\label{eq:longa}
+\end{equation}
+
+\noindent em que $\Delta \bar{Y}_{m}$ é a variação na taxa média anual e $\Delta \bar{N}^{S}_{m}$ é a variação no número médio de meses com o índice na cauda seca (SPEI-6 $\leq$ -1,5) por ano. Um valor de $\beta^{L}$ inferior ao coeficiente anual indicará adaptação, enquanto um valor maior indicará intensificação.
+
+Quanto às ameaças à identificação, a de que os municípios prestes a entrar em seca já seguiam uma trajetória distinta é testada com antecipações da cauda seca,
+
+\begin{equation}
+Y_{mt} \;=\; \phi \, S_{mt} \;+\; \sum_{k=6}^{12} \lambda_k \, S_{m,t+k}
+\;+\; \gamma_m \;+\; \delta_{s(m)t} \;+\; \varepsilon_{mt},
+\label{eq:antecipacao}
+\end{equation}
+
+\noindent em que uma seca futura não pode causar internações no presente, de modo que $\lambda_k$ diferente de zero indica uma diferença preexistente. Antecipações inferiores a seis meses, contudo, não são informativas, pois o índice de seis meses em $t+k$, com $k<6$, compartilha meses com o índice em $t$ e a antecipação capta a seca do presente. Mesmo após o sexto mês, há uma correlação de 0,22 entre o índice em $t$ e em $t+6$. Portanto, $\lambda_k$ não nulo poderia refletir apenas que os municípios prestes a ficar secos já são, hoje, mais secos do que a média. De forma a lidar com essa limitação, foram incluídos como controles o nível corrente do índice, seu quadrado, as faixas correntes e seis defasagens do índice. Além disso, a seca futura foi substituída por seu componente inesperado, definido como o resíduo de uma regressão do índice em $t+k$ sobre o índice de $t-6$ a $t$, mantendo os mesmos efeitos fixos. Esse componente é a parcela do choque futuro que o clima presente não antecipa, de forma análoga à inovação de um processo autorregressivo.
+
+% Como diagnóstico complementar, estimou-se um estudo de evento construído a partir de entradas limpas na seca, nas quais o município ingressa na cauda seca no mês $t$ após seis meses com o índice acima de -1 ou, em uma versão mais restrita, acima de -0,5,
+
+% \begin{equation}
+% Y_{mt} \;=\; \sum_{j=-12,\, j\neq -1}^{6} \mu_j \, E^{(j)}_{mt}
+% \;+\; \gamma_m \;+\; \delta_{s(m)t} \;+\; \varepsilon_{mt},
+% \label{eq:evento}
+% \end{equation}
+
+% \noindent em que $E^{(j)}_{mt}$ é igual a um caso o mês $t$ esteja a $j$ meses de uma entrada limpa, sendo o mês anterior à entrada a referência. A exigência de entrada limpa descarta as numerosas entradas que ocorrem em meio a uma estiagem mais longa, para as quais os meses anteriores são, eles próprios, meses de seca, e é o que permite representar um tratamento recorrente como eventos discretos \cite{Schmidheiny2023,Miller2023}. Os coeficientes $\mu_{-12}$ a $\mu_{-2}$ são testados conjuntamente quanto à existência de pré-tendência.
+
+Ademais, de forma a averiguar se a seca coincide com outro fator que tenha elevado as internações registradas, empregaram-se desfechos que não deveriam responder à seca segundo o mecanismo proposto, cada um estimado com as caudas seca e úmida na mesma regressão, sendo a cauda úmida definida de forma simétrica, $\mathbf{1}\{\mathrm{SPEI}_{mt} \geq 1{,}5\}$. As internações eletivas, programadas com antecedência, constituem o placebo, enquanto as internações por doenças respiratórias, desidratação, desnutrição e causas externas são desfechos de falsificação. A leptospirose, transmitida por água contaminada durante inundações, deve diminuir na cauda seca e aumentar na cauda úmida.
+
+Por fim, para verificar se a seca afeta o acesso ao atendimento e não a carga de doença, de modo que o efeito sobre as internações possa combinar variações na incidência, na propensão a internar e na capacidade do sistema, foram utilizados os casos de diarreia aguda notificados pelas unidades sentinela do SIVEP-DDA. Eles são registrados no ponto de atendimento e não dependem de internação, i.e., uma elevação das internações sem crescimento dos casos notificados apontaria para acesso ou gravidade e não para incidência. Dessa forma, para testar os canais, foram observadas as internações por caso notificado, o local de internação dos residentes, a resposta nos municípios sem estabelecimento de saúde próprio, a gravidade das internações e o número de estabelecimentos que notificam internações.
+
+\section{Inferência e testes múltiplos}
+\label{sec:inferencia}
+
+O índice de seis meses apresenta autocorrelação serial por construção, pois dois valores consecutivos compartilham cinco de seus seis meses, assim como os resíduos da equação principal também apresentam correlação dentro de cada município ao longo do tempo. Em consequência, os erros-padrão usuais subestimam a incerteza -- uma questão comum a painéis com tratamento persistente, como identificado por \citeonline{Bertrand2004}. Adotou-se, por isso, o agrupamento por município, o qual permite uma correlação arbitrária dos erros dentro de cada município ao longo dos 204 meses do painel \cite{Cameron2015}, além de que a aproximação assintótica para 760 municípios é adequada. Alternativamente, os erros foram agrupados por bacia hidrográfica, dado que é plausível que a seca se propague ao longo da rede de drenagem e não dentro de limites administrativos.
+
+Seguindo, ademais, \citeonline{Dell2014}, os erros-padrão de \citeonline{Conley1999} também foram considerados, devido à correlação espacial dos choques climáticos. Eles permitem a existência não apenas de correlação entre municípios situados a uma distância de até 100, 250 ou 500 quilômetros, medida por meio dos centroides ponderados pela população, mas também de correlação serial de até doze meses no painel mensal e de dois anos no painel anual, utilizando um núcleo uniforme no espaço e um núcleo de Bartlett no tempo. Como esses erros são menores do que aqueles agrupados por município, a inferência apresentada no texto baseia-se nesse por município por ser uma abordagem mais conservadora, enquanto os erros de Conley, com um limite de 250 quilômetros, são exibidos entre colchetes nas tabelas referentes ao painel anual.
+
+Os resultados foram organizados em um desfecho principal, onze desfechos secundários e doze moderadores exploratórios, entendidos como aqueles para os quais não havia hipótese registrada antes da estimação. Cada valor-$p$ desses dois últimos grupos é acompanhado do valor-$q$ ajustado conforme \citeonline{Anderson2008}, que aplica o procedimento de dois estágios de \citeonline{Benjamini2006} e controla a taxa de falsas descobertas, isto é, a proporção esperada de rejeições falsas entre as hipóteses rejeitadas. O resultado principal e os dois moderadores com hipótese formulada antes da estimação -- cobertura da rede e inadequação do sistema de esgoto -- foram excluídos dessa correção. As duas medidas de dependência do SUS -- renda domiciliar e planos de saúde privados -- integram o conjunto de moderadores exploratórios.
+
+\section{Heterogeneidade}
+\label{sec:heterogeneidade_met}
+
+De maneira a verificar a heterogeneidade do efeito, o indicador de cauda seca é interagido com moderadores predeterminados, tal que
+
+\begin{equation}
+Y_{mt} \;=\; \phi \, S_{mt} \;+\; \theta \, S_{mt} \times z_{m}
+\;+\; \gamma_m \;+\; \delta_{s(m)t} \;+\; \varepsilon_{mt},
+\label{eq:heterogeneidade}
+\end{equation}
+
+\noindent em que $z_{m}$ é o moderador padronizado entre os municípios, $\theta$ é o efeito diferencial da cauda seca por desvio-padrão desse moderador e o efeito principal do moderador é absorvido por $\gamma_m$ por ser invariante no tempo. Como o abastecimento de água, o saneamento, a renda e a cobertura florestal respondem à própria seca, cada moderador é fixado em um nível anterior ao período da amostra ou no início dela. Os moderadores são incluídos, primeiramente, um de cada vez e, no caso das seis características municipais do desenho original e das duas medidas de dependência do SUS, também de forma simultânea, porque um moderador que se mostre significante apenas isoladamente pode estar capturando o efeito de outra variável com a qual apresenta correlação.
+\vspace{0.75cm}
+
+\input{tabelas/Q4_1_moderadores}
+
+Conforme as hipóteses sumarizadas no \ref{quad:moderadores}, cada uma das características municipais invariantes no tempo entra no modelo por meio de uma interação com o choque, sendo essa interação identificada ao comparar, dentro de um mesmo estado e mês, municípios com diferentes valores da característica que foram expostos à mesma seca. Como características como cobertura florestal, grau de isolamento e dependência de rios são correlacionadas, cada interação descreve onde o efeito é maior, mas não por que ele ocorre, razão pela qual a estimação simultânea é a mais informativa.
+
+Interagir a seca com uma característica que não foi atribuída aleatoriamente permite uma comparação nos casos em que os municípios com diferentes níveis dessa característica são expostos a choques comparáveis. Por meio da incidência das faixas de seca extrema e severa por tercil de cada moderador, calculada antes da estimação de qualquer interação, permitiu identificar que os municípios mais bem atendidos da região são, sistematicamente, os mais expostos à seca. O mesmo ocorre com as duas medidas de dependência do SUS, renda e cobertura de planos privados, pois os municípios em melhor situação socioeconômica são os mais secos. Essas diferenças na incidência não comprometem a identificação, uma vez que todos os municípios, em todos os tercis, registram pelo menos um mês na extremidade seca. 
+% \vspace{0.75cm}
+
+% \input{tabelas/T4_1_suporte_comum}
+
+Por fim, a mesma especificação é empregada para distinguir os dois canais abordados no Capítulo \ref{chap:modelo}. A diluição atua por meio da concentração de patógenos na fonte e é mensurada pelo déficit climatológico, ao passo que o isolamento atua por meio da navegabilidade dos rios e é mensurado pelo nível do rio na Seção \ref{sec:cota}. Ambos são incluídos na mesma regressão e, como a correlação entre eles é de 0,47, cada coeficiente é determinado a partir dos meses em que as duas medidas divergem.
+
+\section{Robustez}
+\label{sec:robustez_met}
+
+Como robustez, submeteu-se a medida de exposição a janelas de acumulação de doze e de vinte e quatro meses, assim como a uma ponderação por área. Ademais, foi alterada a estrutura de efeitos fixos, substituindo o efeito de estado-mês não apenas por um efeito de mês, mas também por um de mesorregião-mês e bacia hidrográfica-mês, além de adicionar sazonalidade e tendências lineares específicas para cada município. A amostra é restringida pela exclusão das capitais estaduais, dos anos de pandemia e do período entre 2015 e 2021, de modo que a identificação decorra da comparação entre o episódio de 2023-2024 e o início do painel. A população utilizada como denominador das taxas foi modificada da série interpolada para a série anual original do IBGE, a população fixada no valor de 2010 e a série do IBGE combinada com uma tendência específica por município, de forma a absorver a quebra na série descrita no Capítulo \ref{chap:dados}. Além disso, o estimador varia por meio da utilização de ponderações populacionais ou de modelos de contagem, do estimador de \citeonline{Chaisemartin2020} e de uma regressão em primeira diferença, os dois últimos baseados apenas na variação de um mês para o outro.
+
+O modelo linear aplicado a taxas atribui o mesmo peso a cada observação município-mês, enquanto um modelo de contagem pondera cada observação pelo número esperado de casos e, portanto, pelo tamanho do município. O estimador de quase-máxima verossimilhança de Poisson \cite{SantosSilva2006}, utilizando a população como exposição e os mesmos efeitos fixos \cite{Correia2020}, modela a contagem esperada como $\exp(\beta S_{mt} + \gamma_m + \delta_{s(m)t})$ multiplicada pela população. Assim, $\beta$ representa uma semielasticidade, e $100[\exp(\beta)-1]$ indica a variação percentual. Esse estimador é consistente sob a condição de que a média condicional esteja especificada corretamente, independentemente da distribuição das contagens, além de acomodar valores iguais a zero, que correspondem a 57,0\% do \textit{outcome} principal. Municípios que não registraram nenhum caso durante todo o período não fornecem informações quando se utilizam efeitos fixos por município e, por isso, são excluídos da análise. O estimador é utilizado como uma verificação de robustez para o resultado principal. A diferença entre os dois estimadores é decomposta por meio da estimação, separadamente, da margem extensiva -- a probabilidade de que um município, em um determinado mês, registre alguma admissão -- e da margem intensiva -- a taxa condicionada à ocorrência de um número positivo.

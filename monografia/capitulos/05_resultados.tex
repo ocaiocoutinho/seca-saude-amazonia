@@ -1,0 +1,245 @@
+\chapter{Resultados}
+\label{chap:resultados}
+
+\section{O efeito da seca sobre a morbidade hospitalar}
+\label{sec:principal}
+
+A \ref{tab:escada} e a \ref{fig:escada_diarreia} apresentam as estimativas relativas às condições neutras da equação \eqref{eq:principal} para os sete \textit{outcomes}. Observou-se que as internações por doenças infecciosas intestinais cresceram em 2,651 por 100 mil habitantes sob seca extrema e em 1,948 sob seca severa, ambos estatisticamente significantes a 5\%. O coeficiente da seca moderada foi de 0,906 e o da seca leve, de 0,067, nenhum deles estatisticamente significante, o que é consistente com uma resposta convexa, na qual o efeito só se manifesta quando o déficit é acentuado. Na cauda úmida da distribuição, por sua vez, constatou-se uma queda de 0,875 nas internações na faixa entre meio e um desvio-padrão acima da norma, significante a 5\%, e de 1,040 na faixa entre um e um desvio-padrão e meio, significante a 10\%.
+\vspace{0.75cm}
+
+\input{tabelas/T5_1_escada}
+
+\begin{figure}[!htpb]
+    \centering
+    \captiontop{fig:escada_diarreia}{Efeito da seca sobre as internações por doenças infecciosas intestinais, por faixa do SPEI-6}
+    \includegraphics[width=1\linewidth]{figuras/F5_1_escada_diarreia.pdf}
+    \fonte{Elaboração própria com dados do SIH/SUS, do IBGE e do TerraClimate. Nota: coeficientes da equação \eqref{eq:principal} e intervalos de confiança de 95\%, em relação à faixa neutra}
+\end{figure}
+
+Testou-se, em seguida, se as faixas trariam alguma informação adicional a um modelo de inclinação constante ao incluir o índice linear juntamente com as faixas. Nesse contexto, a especificação linear foi rejeitada -- $F = 2{,}03$ e $p = 0{,}049$ -- e constatou-se que as duas faixas de seca não são estatisticamente distinguíveis entre si -- $F = 0{,}620$; $p = 0{,}433$. Agrupá-las em um único indicador para a cauda seca da distribuição, portanto, acarretaria pouca perda de informação. Essa especificação resultou em um coeficiente de 1,528, com erro-padrão de 0,512 e $p = 0{,}003$. Por meio dos erros-padrão de Conley, encontrou-se um erro-padrão de 0,479, com um limite de 250 quilômetros, e de 0,484 e 0,485 com os limites de 100 e 500 quilômetros, respectivamente. Dessa forma, a correlação espacial entre municípios vizinhos não altera a inferência.
+
+Em termos absolutos, o coeficiente implica que um município com a média da população daqueles situados na cauda seca, cerca de 31.000 habitantes, registra 0,47 internações adicionais em um mês que se enquadra nessa categoria. O pico ocorreu em dezembro de 2023, quando 716 municípios encontram-se na cauda seca e as estimativas apontam para cerca de 377 internações adicionais, frente às 2.750 registradas na região. Ao longo de todo o período, os 17.978 meses-município na cauda seca correspondem a cerca de 8.500 internações adicionais. Dado o intervalo de confiança de 95\%, entre 2.900 e 14.000, ou 1,3\% das 636.952 internações por doenças infecciosas intestinais registradas entre 2009 e 2025 (\ref{tab:absolutos}).
+
+Acerca da mortalidade hospitalar por todas as causas, ela segue o mesmo perfil, com um crescimento de 0,587 por 100 mil habitantes em condições de seca extrema e de 0,413 em condições de seca severa, ambos estatisticamente significantes a 10\%, enquanto a cauda seca agregada a eleva em 0,335 ($p = 0{,}060$). A \ref{tab:caudaseca} sintetiza os efeitos do extremo inferior da distribuição sobre cada desfecho analisado nesta monografia, expressos como uma porcentagem das respectivas médias para permitir que os \textit{outcomes} de diferentes medidas sejam comparáveis. Além disso, apresenta os valores-$q$ referentes ao conjunto de desfechos secundários. Nenhum dos desfechos secundários permaneceu significante após a correção para testes múltiplos.
+\vspace{0.75cm}
+
+\input{tabelas/T5_2_cauda_desfechos}
+
+\section{O efeito ao longo do ano e a adaptação}
+\label{sec:anual}
+
+A \ref{tab:anual} apresenta os resultados da equação \eqref{eq:anual}. Observa-se que cada mês na cauda seca da distribuição eleva a taxa anual de internações por doenças infecciosas intestinais em 4,572 por 100.000 habitantes, $p = 0,038$, o que corresponde a 2,7\% da média anual de 171,6. Ainda, o erro-padrão de Conley, de 1,609, reduz o valor-$p$ para 0,004. Dado o efeito anual próximo do triplo do mensal, constata-se que um mês seco expande as internações não apenas naquele mês, mas também nos subsequentes do mesmo ano. Ademais, ao incluir o número de meses secos do ano anterior, o efeito no ano corrente é de 4,417 ($p = 0,036$), enquanto o coeficiente referente ao ano anterior é de -1,575 ($p = 0,437$). Não há, portanto, evidências de que um mês seco apenas antecipe internações ou de que o efeito seja compensado no ano seguinte.
+
+% Isso também explica por que os estimadores que utilizam apenas a variação mês a mês — apresentados na Seção \ref{sec:robustez} — captam pouco desse efeito. 
+
+A análise da longa diferença, apresentada no Painel B da \ref{tab:anual}, aborda a adaptação. Entre os períodos de 2009-2013 e 2021-2025, a taxa média anual caiu 65,9 por 100.000 habitantes, ao passo que o número médio de meses secos por ano aumentou 2,4. Municípios onde a seca se tornou mais frequente registraram uma contração menor no número de internações, com um coeficiente de 20,793 para cada mês seco adicional por ano -- $p = 0,050$, ou 0,080 ao considerar os erros-padrão de Conley. Assim, como o coeficiente excede o anual, não há evidências de adaptação, com o padrão observado se aproximando mais do que \citeonline{Dell2014} descrevem como intensificação. Por fim, considerando que a interação com a cobertura da rede em 2010 apresentou coeficiente de -3,665, $p = 0,641$, a rede também não aparenta atuar como capital adaptativo no longo prazo.
+
+\vspace{0.75cm}
+
+\input{tabelas/T5_14_anual}
+
+\section{As ausências de efeito}
+\label{sec:falsificacao}
+
+A \ref{tab:falsificacao} estima cada resultado de falsificação nas extremidades seca e úmida da distribuição em uma mesma regressão, ao passo que a \ref{fig:falsificacao} acompanha o efeito ao longo das faixas. As internações eletivas, aquelas agendadas com antecedência e, dessa forma, incapazes de responder a um choque contemporâneo por meio de qualquer mecanismo biológico, apresentam uma redução de 3,129 na cauda seca ($p = 0{,}093$), enquanto crescem 1,130 durante os períodos da cauda úmida, mas sem significância estatística. Ademais, as internações por doenças respiratórias, bem como por desidratação e desnutrição, não apresentam resposta em nenhuma das pontas da distribuição.
+\vspace{0.75cm}
+
+\input{tabelas/T5_3_falsificacao}
+
+\begin{figure}[!htpb]
+    \centering
+    \captiontop{fig:falsificacao}{Desfechos de falsificação por faixa do SPEI-6, em percentual da média de cada desfecho}
+    \includegraphics[width=1\linewidth]{figuras/F5_2_escada_falsificacao.pdf}
+    \fonte{Elaboração própria com dados do SIH/SUS, do SINAN, do IBGE e do TerraClimate. Nota: coeficientes da equação \eqref{eq:principal} divididos pela média do desfecho e intervalos de confiança de 95\%, em relação à faixa neutra}
+\end{figure}
+
+A leptospirose, transmitida pelo contato com a água contaminada durante inundações, por sua vez, segue uma direção oposta à das doenças diarreicas. Seu coeficiente é de -0,238 em condições de seca extrema e de -0,172 em condições de seca severa, em contraste com +0,361 na faixa de maior pluviosidade. Além disso, durante os períodos na cauda seca, observa-se uma redução de 0,155 nos casos notificados ($p = 0{,}019$), o que corresponde a 22,0\% da média. A estimativa pelo modelo de Poisson é de -0,223 ($p = 0{,}023$), representando uma queda de 20,0\%. A presença dessa assimetria, i.e., do crescimento de internações de uma doença de veiculação hídrica enquanto as de outra diminuem, sugere que a hidrologia da fonte compõe o canal do efeito e que ele não é provocado por um mecanismo exógeno que acarreta os hospitais e os sistemas de vigilância a registrarem mais ocorrências de todos os tipos durante os meses de seca.
+
+As hospitalizações por causas externas, outrossim, constituíram o único resultado de falsificação que não se comportou conforme o esperado no extremo úmido da distribuição. Ao passo que, no extremo seco, houve uma expansão não estatisticamente significante de 0,112 ($p = 0{,}125$) nas internações, houve uma queda significante de 0,144 ($p = 0{,}014$) na cauda úmida, sobretudo nas duas faixas de maior pluviosidade. 
+
+% Como as causas externas englobam afogamentos e lesões cuja incidência pode estar associada a rios e vias de transporte, optou-se por não empregar esse indicador para validar os coeficientes obtidos para o desfecho principal nesse segmento. 
+
+Por fim, constatou-se que a seca extrema eleva o número de focos de incêndio no município em 32,8\%, assim como o índice regional de fumaça, ponderado pela população, em 36,9\% -- ambos significantes a 1\%. Ademais, a fumaça na região não se apresentou como um preditor das internações nem por causas respiratórias, coeficiente igual a 0,018 e erro-padrão de 0,071, nem por doenças diarreicas, -0,229 ($p = 0{,}207$). A hospitalização pode representar um limiar elevado, devido aos efeitos respiratórios da fumaça poderem se manifestar predominantemente em atendimentos ambulatoriais, de modo que um impacto real sobre os sintomas pode não refletir nas internações. 
+
+% Além disso, o efeito fixo por estado-mês absorve a maior parte da variação de um fenômeno com alta correlação espacial, como é o caso de uma pluma de fumaça \cite{Tang2022}. 
+
+\section{Robustez}
+\label{sec:robustez}
+
+Na maioria das alternativas descritas na Seção \ref{sec:robustez_met}, apresentadas na \ref{tab:robustez} e na \ref{fig:robustez}, o coeficiente da cauda seca permanece positivo e estatisticamente significante a 5\%. É o caso do índice ponderado pela área (1,439), da substituição do efeito estado-mês por um efeito de mês (2,411), da inclusão de sazonalidade específica por município (1,479) e da substituição do estado pela mesorregião (1,237) ou pela bacia hidrográfica de nível 2 (1,713) como unidade do efeito temporal. O efeito mantém-se quando as capitais estaduais são excluídas (1,548), quando os anos da pandemia são excluídos (2,045) e quando o período entre 2015 e 2021 é excluído, de modo que a identificação derive do episódio de 2023-2024 em comparação com o início do painel (2,518). Além disso, permanece quando o agrupamento é definido com base na bacia hidrográfica e quando foram utilizados os erros de Conley. Por fim, o resultado também se mantém quando a população interpolada é substituída pela série anual original do IBGE (1,535), quando a população é fixada no seu valor de 2010 (1,577) e quando a série do IBGE é combinada com uma tendência específica por município baseada na população de 2010 (1,531).
+\vspace{0.75cm}
+
+\input{tabelas/T5_4_robustez}
+
+\begin{figure}[!htpb]
+    \centering
+    \captiontop{fig:robustez}{Robustez do efeito da cauda seca sobre as internações por doenças infecciosas intestinais}
+    \includegraphics[width=1\linewidth]{figuras/F5_3_robustez.pdf}
+    \fonte{Elaboração própria com dados do SIH/SUS, do IBGE, da ANA e do TerraClimate. Nota: coeficiente da dummy de cauda seca em cada especificação e intervalos de confiança de 95\%; a linha tracejada marca a estimativa de base, 1,528}
+\end{figure}
+
+Sob a especificação mais rigorosa que o desenho do estudo permitiria, com a inclusão de tendências lineares específicas por município, a absorção das divergências graduais nas trajetórias de saúde entre os municípios reduziu o coeficiente pela metade, 0,786, mas ainda o manteve significante a 5\%. Além disso, a especificação com o efeito fixo espacial mais desagregado -- a bacia hidrográfica de nível 3 interagida com o mês -- reduziu a estimativa para 0,881 ($p = 0{,}194$). Nesse nível, a maioria das comparações ocorre entre um pequeno grupo de municípios que compartilham o mesmo trecho de um rio no mesmo mês, o que corresponde ao canal por meio do qual uma seca regional se propaga. Assim, essa especificação elimina tanto uma parcela expressiva do choque, quanto fatores de confusão. Quanto às janelas de acumulação, o efeito se concentra na janela de 6 meses, dada a contração da estimativa e a perda de significância ao empregar o índice de doze meses, 1,085 ($p = 0{,}159$), e de vinte e quatro meses, 0,340 ($p=0{,}856$). O resultado é compatível com o fato de que uma janela mais longa calcula a média do déficit ao longo de um período que já inclui uma fase de recuperação. Em outras palavras, um município que enfrentou uma seca aguda de seis meses, seguida de chuvas, passa a ser classificado como moderadamente seco durante todo o período, o que não condiz com a condição sob a qual o mecanismo de diluição opera.
+
+Ademais, embora contribuam para a precisão da estimativa, o resultado permanece com a retirada dos dois episódios mais intensos de seca. Conforme a \ref{tab:robustez}, ao excluir os períodos de 2015-2016 e 2023-2024, obtém-se 1,187 ($p = 0{,}091$). As estimativas para os períodos de 2009-2016 e 2017-2025, de 1,833 e 0,620, não apresentam diferença estatisticamente significante entre si ($p = 0{,}279$). Ainda, a exclusão dos municípios maranhenses, dos quais apenas a porção a oeste do meridiano de 44°O integra a região, resultou em 0,955 ($p = 0{,}029$).
+
+A ponderação pela população reduziu o coeficiente para 1,155, mantendo a significância estatística ao nível de 5\% ($p = 0{,}045$). Além disso, o estimador de Poisson com a população como variável de exposição resultou em 0,040, com erro-padrão de 0,045 e cujo intervalo de confiança de 95\%, de -4,7\% a 13,7\%, inclui os 10,7\% da especificação linear. O estimador de Poisson pressupõe que a seca altera a contagem esperada de forma proporcional, enquanto o modelo linear aplicado a taxas pressupõe um acréscimo constante por 100 mil habitantes. Dessa forma, os dois modelos divergem quando o efeito se concentra em locais onde as taxas de base são elevadas, o que, na Amazônia Legal, corresponde a municípios pequenos e remotos. Na decomposição por margens, um mês na cauda seca aumenta em 1,5 ponto percentual a probabilidade de um município, em um determinado mês, registrar ao menos uma internação ($p = 0{,}008$) e eleva em 2,162 a taxa nos municípios-mês com ao menos uma internação ($p = 0{,}027$). Como o efeito se manifesta nas duas margens, ele não decorre apenas de poucos municípios pequenos com taxas voláteis, embora sua magnitude dependa do estimador.
+
+Por fim, os estimadores que utilizam apenas a variação mês a mês forneceram estimativas menores e menos precisas, como 0,702 (erro-padrão 0,791) para o estimador de \citeonline{Chaisemartin2020} e 0,156 (0,308) para uma regressão em primeiras diferenças com os mesmos efeitos fixos. Como essa última é uma regressão de efeitos fixos convencional, a diferença em relação ao modelo de referência decorre da variação utilizada e não da ponderação que motiva esta literatura. Além disso, se o efeito de um mês seco se estender pelos meses subsequentes, como indica o painel anual, a aplicação de diferenças elimina a maior parte desse efeito.
+
+%\todo{leitura dirigida desse parágrafo em específico}
+
+\section{Antecipação}
+\label{sec:antecipacao}
+
+O Painel A da \ref{tab:antecipacao} e o painel à esquerda da \ref{fig:antecipacao} apresentam o teste de placebo da equação \eqref{eq:antecipacao}. Entre as sete antecipações, a de seis meses apresenta um coeficiente de 0,660 ($p = 0{,}055$) e a de dez meses de 0,526 ($p = 0{,}073$). Além disso, o conjunto dos sete períodos não difere de zero de forma estatisticamente significante, com $p = 0{,}214$. A antecipação de seis meses é, também, a mais exposta à persistência da seca, pois, ao controlar pelo nível atual do índice e seu quadrado, pelas faixas atuais ou por seis defasagens, o coeficiente permanece praticamente inalterado -- 0,644, 0,636 e 0,644, respectivamente --, enquanto o teste conjunto mantém-se em um patamar entre $p = 0{,}231$ e $p = 0{,}240$. O nível atual de seca, portanto, não explica o coeficiente da antecipação de seis meses.
+
+\vspace{0.75cm}
+
+\input{tabelas/T5_5_antecipacao}
+
+\begin{figure}[!htpb]
+    \centering
+    \captiontop{fig:antecipacao}{Placebo de antecipação: cauda seca futura e componente inesperado}
+    \includegraphics[width=1\linewidth]{figuras/F5_5_antecipacao.pdf}
+    \fonte{Elaboração própria com dados do SIH/SUS, do IBGE e do TerraClimate. Nota: coeficientes das antecipações de 6 a 12 meses e intervalos de confiança de 95\%. À esquerda, a cauda seca futura, sem e com controle do SPEI-6 atual; à direita, o choque seco inesperado, resíduo do SPEI-6 futuro abaixo de -1 desvio-padrão}
+\end{figure}
+
+O Painel B da \ref{tab:antecipacao}, por sua vez, substitui a seca futura por seu componente inesperado. Constatou-se que o índice de $t-6$ a $t$, juntamente com os efeitos fixos, explica cerca de 75\% da variância do índice para um horizonte de seis a doze meses à frente e a parcela restante corresponde ao choque futuro que não poderia ter sido previsto com base nas condições climáticas atuais. Esse componente não apresenta associação com as admissões observadas no presente. Os resíduos padronizados para seis, nove e doze meses apresentam coeficientes de -0,222, 0,035 e -0,030, sendo conjuntamente não significantes ($p = 0{,}352$). O índice que calcula a média dos sete resíduos apresenta um coeficiente de -0,122 ($p = 0{,}557$) e a versão binária, a qual considera um choque de seca inesperado, definido como um valor inferior a menos um desvio-padrão, também se mostra conjuntamente não significante ($p = 0{,}557$). Não há, portanto, evidência de associação entre a seca futura inesperada e as internações presentes.
+
+% No estudo de evento da equação \eqref{eq:evento}, apresentado na \ref{fig:evento}, identificam-se, com um limiar de -1, 1.025 entradas ``limpas'' na cauda de seca. Os onze coeficientes prévios à entrada não são conjuntamente significantes ($p = 0{,}148$) e, após a entrada, os coeficientes elevaram-se, atingindo 2,734 três meses após e 2,282 seis meses depois, ambos significantes a 10\%. Esse intervalo temporal condiz com a acumulação de seis meses do índice, visto que a entrada marca o mês em que o déficit ultrapassa o limiar pela primeira vez, e não o mês em que ele atinge seu pico. Ao adotar um limiar mais rigoroso de -0,5, restam apenas 208 entradas, e a hipótese de ausência de tendência prévia é rejeitada ($p = 0{,}010$), influenciada por coeficientes de -2,600 dois meses antes da entrada e -3,222 oito meses antes ($p = 0{,}062$), além de -3,563 nove meses antes ($p = 0{,}043$). Com o limiar de -1, o perfil temporal é compatível com um efeito que se acumula nos meses seguintes ao início do déficit, enquanto que, com o limiar mais restritivo, a pré-tendência não pode ser descartada.
+% \vspace{0.75cm}
+
+
+% \begin{figure}[!htpb]
+%     \centering
+%     \captiontop{fig:evento}{Estudo de evento em torno das entradas limpas na cauda seca}
+%     \includegraphics[width=1\linewidth]{figuras/F5_4_evento_limpo.pdf}
+%     \fonte{Elaboração própria com dados do SIH/SUS, do IBGE e do TerraClimate. Nota: coeficientes da equação \eqref{eq:evento} e intervalos de confiança de 95\%, em relação ao mês anterior à entrada. A entrada limpa exige o SPEI-6 acima do limiar nos seis meses anteriores; 1.025 entradas com o limiar -1 e 208 com o limiar -0,5.}
+% \end{figure}
+
+% %\todo{leitura dirigida dessa seção}
+
+\section{Incidência ou acesso?}
+\label{sec:oferta}
+
+Uma internação pressupõe a existência de um caso, a decisão de hospitalizar e a disponibilidade de um leito, i.e., o efeito sobre as internações pode refletir uma mudança na incidência, na propensão a hospitalizar um determinado caso ou na capacidade do sistema. Os casos de diarreia aguda notificados pelas unidades sentinela do SIVEP-DDA não dependem de internação e, como mostra a \ref{tab:dda}, não respondem à cauda seca. O coeficiente para os casos semanais é de 1,025, com erro-padrão de 1,301. Ademais, permanece sem significância estatística mesmo quando são considerados apenas meses com quatro ou mais semanas de notificação, quando se controla o número de unidades notificadoras, quando os casos são expressos por unidade, quando os anos de 2020-2021 ou 2025 são excluídos, quando a série é encerrada em 2023 ou quando se utiliza o estimador de Poisson. Apenas os casos entre crianças menores de cinco anos, que crescem 3,621 ($p = 0{,}055$), e a estimativa ponderada pela população, de 2,512 ($p = 0{,}043$), são significantes. 
+\vspace{0.75cm}
+
+\input{tabelas/T5_6_dda}
+
+\begin{figure}[!htpb]
+    \centering
+    \captiontop{fig:sih_dda}{Internações e casos notificados de diarreia por faixa do SPEI-6, em percentual da média}
+    \includegraphics[width=1\linewidth]{figuras/F5_6_sih_dda.pdf}
+    \fonte{Elaboração própria com dados do SIH/SUS, do SIVEP-DDA, do IBGE e do TerraClimate. Nota: coeficientes da equação \eqref{eq:principal} divididos pela média de cada desfecho e intervalos de confiança de 95\%, em relação à faixa neutra}
+\end{figure}
+
+O perfil observado entre as diferentes faixas, ilustrado na \ref{fig:sih_dda}, demonstra não apenas que os casos notificados não crescem em nenhuma das faixas de seca, mas também que, nas faixas de maior umidade, há uma expansão das notificações, com acréscimo de 2,292 na faixa entre meio e um desvio-padrão acima da média ($p = 0{,}006$), ao contrário das internações. Nesse contexto, é possível que a seca aumente a gravidade dos casos sem elevar seu número total, fazendo com que uma proporção maior deles exija hospitalização. A seca pode, alternativamente, elevar a propensão a hospitalizar um caso de determinada gravidade, por meio de uma mudança no comportamento das famílias ou dos profissionais de saúde. Por outro lado, a rede sentinela, cujo número de unidades notificadoras cresce ao longo do período, pode medir a incidência com um nível de ruído tão elevado que impossibilita a detecção de um efeito da magnitude observada nas internações.
+
+Os cinco testes da \ref{tab:canais} permitem distinguir entre essas interpretações ao mostrar que o número de internações por 100 casos notificados cresceu 0,857 no período de seca ($p = 0{,}003$), o que equivale a 11,4\% da média. Além disso, o efeito sobre as internações permaneceu inalterado mesmo após o controle pelo número de casos notificados (1,726, ante 1,753 na mesma amostra). Observa-se, portanto, um indício de que a seca eleva a taxa de internação por caso e não o número de casos em si. Os indicadores de gravidade, por outro lado, não apresentam alterações, pois o tempo médio de permanência, o custo por internação e a proporção de internações que envolvem gastos com terapia intensiva não reagiram. O local da hospitalização também não altera o efeito, uma vez que não se observa resposta nem no fluxo líquido de internações para o município, nem na proporção de residentes hospitalizados localmente. O efeito não é mais acentuado nos 231 municípios que não possuem unidade de saúde própria e dependem de encaminhamento para outras localidades. A oferta de assistência move-se em direção oposta à das internações no período de seca, com uma queda no número de estabelecimentos que registram internações de 0,123 ($p = 0{,}002$), contração que alcança 0,231 nos municípios com unidade de saúde própria. O aumento das internações ocorre, assim, mesmo com menos estabelecimentos registrando internações.
+
+\vspace{0.75cm}
+
+\input{tabelas/T5_7_canais}
+
+Esse padrão é mais compatível com um aumento na propensão a hospitalizar casos de diarreia durante os meses de seca. Essa expansão reflete a concentração do ônus em municípios remotos, conforme discutido na Seção \ref{sec:mecanismo}, pois, nesses locais, a dificuldade de acompanhamento dos pacientes e o acesso restrito à água potável em domicílio podem reduzir o limiar para a realização de uma internação. Por fim, os óbitos ocorridos fora do ambiente hospitalar -- a diferença entre o total de óbitos registrados no SIM e os óbitos hospitalares -- não apresentam crescimento, -0,485 ($p = 0{,}125$), da mesma forma que os óbitos cuja causa básica é uma infecção intestinal não apresentam resposta.
+
+% \section{El Niño como fator agravante}
+% \label{sec:agravante}
+
+% A \ref{tab:elnino} apresenta a interação entre a cauda seca e o indicador de meses sob a influência do El Niño. O efeito principal da fase climática é absorvido pelos efeitos fixos por estado-mês, i.e., os coeficientes identificados correspondem ao efeito do extremo seco da distribuição fora do período de El Niño ($\beta_1$) e ao efeito adicional de um mês seco que ocorre durante o El Niño ($\beta_2$). Constatou-se que $\beta_1$ é igual a 1,197 ($p = 0{,}039$), enquanto $\beta_2$ é igual a 1,008 ($p = 0{,}324$). O efeito total de um mês seco durante o El Niño, dado por $\beta_1 + \beta_2$, é 2,204 ($p = 0{,}015$). Ao ser estimado o efeito da cauda seca separadamente para os dois grupos de meses, obteve-se 2,249 durante o El Niño ($p = 0{,}011$) e 1,174 nos demais meses ($p = 0{,}042$).
+
+% \vspace{0.75cm}
+% \input{tabelas/T5_8_elnino}
+
+% As estimativas pontuais sugerem que um mês seco é mais prejudicial durante o El Niño, porém, não é possível afirmar que essa diferença seja estatisticamente significante. O intervalo de confiança para $\beta_2$ abrange tanto a possibilidade de ausência de um agravamento adicional quanto a possibilidade de um agravamento superior ao efeito observado fora do período de El Niño. O mesmo se aplica à interação não somente com os episódios intensos de 2015-2016 e 2023-2024, 2,533 ($p = 0{,}179$), como também com o Índice Niño Oceânico, 0,568 ($p = 0{,}223$). Na estimativa de Poisson, a interação é próxima de zero (-0,004). O El Niño atua, portanto, sobretudo pela frequência da seca, já que a proporção de observações situadas na extremidade de seca é de 18,0\% nos meses sob influência do El Niño, contra 9,4\% nos meses neutros e 8,7\% nos meses sob influência do La Niña, conforme apresentado na Seção \ref{sec:enos}.  
+
+\section{Heterogeneidade: a rede, a fonte e a dependência do SUS}
+\label{sec:mecanismo}
+
+A \ref{tab:moderadores} e a \ref{fig:moderadores} apresentam a equação \eqref{eq:heterogeneidade} para as características do abastecimento de água, da fonte de água e da dependência do SUS. Segundo a equação \eqref{eq:rede} do Capítulo \ref{chap:modelo}, a rede de abastecimento atenuaria o efeito da seca na medida em que trata a água que entrega. Essa previsão não é confirmada pelas medidas domiciliares de cobertura, visto que a interação com a proporção de domicílios conectados à rede geral, segundo o Censo de 2010, é de -0,238 ($p = 0{,}642$), enquanto a medida correspondente, obtida a partir do Cadastro Único antes de 2015, resulta em -0,347 ($p = 0{,}487$). O resultado é compatível com uma cobertura nominal que não corresponde a tratamento efetivo, seja porque a rede capta a água do mesmo corpo hídrico e a trata de maneira insuficiente, seja porque a fornece de forma intermitente.
+
+\vspace{0.75cm}
+
+\input{tabelas/T5_9_moderadores}
+
+\begin{figure}[!htpb]
+    \centering
+    \captiontop{fig:moderadores}{Interação da cauda seca com as características da água e da fonte}
+    \includegraphics[width=1\linewidth]{figuras/F5_7_moderadores.pdf}
+    \fonte{Elaboração própria com dados do IBGE, do Cadastro Único, do SNIS, da ANA, da ANS, do SIH/SUS e do TerraClimate. Nota: efeito diferencial da cauda seca por desvio-padrão de cada moderador (ou para a dummy) e intervalos de confiança de 95\%; uma regressão por moderador}
+\end{figure}
+
+A cobertura informada pelos prestadores de serviço ao SNIS, referente ao período 2006-2008, atenua o efeito -1,184 ($p = 0{,}019$), mas o SNIS abrange 605 dos 760 municípios e, ao calcular a medida do Censo de 2010 considerando apenas essas mesmas cidades, obtém-se -0,485 ($p = 0{,}437$), o que indica que a diferença decorre da métrica e não da amostra. Como demonstrado no Capítulo \ref{chap:dados}, as duas métricas apresentam apenas uma concordância moderada, visto que a informação declarada pelo prestador de serviço reflete tanto a capacidade administrativa do município quanto a infraestrutura física da rede. O resultado não se sustenta após a correção para testes múltiplos a um nível de 5\% ($q = 0{,}575$) e, como será demonstrado adiante, perde força quando a renda domiciliar é incluída na mesma regressão.
+
+Nesse contexto, as características associadas a um efeito maior são a exposição à fonte ambiental e não a conexão formal à rede de abastecimento. O efeito é maior em municípios com carga mais elevada de esgoto bruto, 1,369 ($p = 0{,}032$), maior descarte de resíduos em rios, 0,408 ($p = 0{,}027$), e aqueles que são ribeirinhos, 1,889 ($p = 0{,}020$). Por outro lado, é menor quanto maior a distância até um rio navegável, -0,809 ($p = 0{,}055$). Ademais, a interação com a proporção de domicílios que captam água de fontes superficiais, de 1,140, apresenta o sinal esperado, mas não é estatisticamente significante ($p = 0{,}102$), e o indicador de esgotamento inadequado, especificado antes da estimação, não modera o efeito, 0,322 ($p = 0{,}307$).
+
+As interações relacionadas a esgoto bruto, resíduos e localização ribeirinha apresentaram valores-$q$ entre 0,057 e 0,063, com a distância até um rio navegável apresentando $q = 0{,}067$ e a captação de água superficial $q = 0{,}083$. Nenhuma delas é, portanto, confirmada individualmente ao nível de 5\% após a correção. Contudo, a rejeição conjunta das seis hipóteses com valores-$q$ de até 0,063 implica uma proporção esperada de falsas descobertas de cerca de 6\% e as três medidas de exposição à fonte apontam na mesma direção. A interação com a condição de município ribeirinho permanece inalterada quando a cobertura da rede é incluída na mesma regressão, 1,944 ($p = 0,017$), ao passo que a cobertura da rede permanece sem efeito significante.
+
+%\todo{revisar esse último parágrafo}
+
+As medidas de dependência do SUS, por sua vez, apresentam o suporte estatístico mais robusto desse conjunto, visto que o efeito da cauda seca da distribuição é mais intenso não somente onde a parcela de domicílios com renda per capita de até meio salário mínimo é mais elevada, 1,207 ($p = 0{,}004$ e $q = 0{,}057$), como ainda onde os planos de saúde privados cobrem uma parcela menor da população, -0,916 por desvio-padrão do logaritmo da cobertura ($p = 0{,}010$ e $q = 0{,}057$). Ambos os sinais seguem o previsto na Seção \ref{sec:previsoes}, uma vez que o SIH registra apenas internações financiadas pelo sistema público, além de que os resultados não dependem da medida específica utilizada. O logaritmo da renda domiciliar média resulta em -1,264 ($p = 0{,}001$), a proporção de baixa renda no Censo de 2022 resulta em 1,304 ($p = 0{,}002$), a cobertura de planos de saúde limitada ao 99º percentil em -0,696 ($p = 0{,}027$), a cobertura em 2008, antes do início do painel, em -0,599 ($p = 0{,}092$) e, ao excluir os quatro municípios em que mais de 40\% da população possui planos de saúde privados, obtém-se -1,071 ($p = 0{,}004$). Dessa forma, dado que a medida referente a 2022 é praticamente idêntica à de 2010, o moderador não aparenta responder aos choques observados.
+
+Conforme apresentam \ref{tab:tercis} e a \ref{fig:tercis}, no tercil de municípios com a maior proporção de domicílios de baixa renda, a cauda seca eleva as internações em 4,453 ($p < 0{,}001$), em comparação com 0,654 ($p = 0{,}091$) e 0,320 ($p = 0{,}684$) nos outros dois tercis. Ademais, no tercil com a menor cobertura de planos de saúde privados, o aumento é de 3,757 ($p < 0{,}001$), contra 0,991 e 0,104 nos outros dois tercis. Em relação à taxa média de cada tercil, o efeito equivale a 22,5\% no tercil mais pobre, contra 7,6\% e 2,2\% nos demais, de modo que a concentração no terço dos municípios que mais dependem do SUS não decorre apenas de taxas de base mais elevadas. É relevante ressaltar, entretanto, que esses municípios não são os mais expostos à seca. Como demonstrado no Capítulo \ref{chap:estrategia}, o tercil mais pobre apresenta seca extrema em 2,6\% das observações de município-mês ante 4,3\% no tercil mais rico. Assim, as estimativas para o tercil mais pobre são obtidas sob menor exposição à seca.
+
+\vspace{0.75cm}
+\input{tabelas/T5_11_tercis}
+
+\begin{figure}[!htpb]
+    \centering
+    \captiontop{fig:tercis}{Efeito da cauda seca por tercil de renda e de cobertura de planos privados}
+    \includegraphics[width=1\linewidth]{figuras/F5_8_tercis.pdf}
+    \fonte{Elaboração própria com dados do SIH/SUS, do IBGE, da ANS e do TerraClimate. Nota: coeficiente da dummy de cauda seca em cada tercil de moderador e intervalos de confiança de 95\%; o tercil 3 da renda é o de maior parcela de domicílios de baixa renda e o tercil 1 dos planos é o de menor cobertura}
+\end{figure}
+
+% A \ref{tab:horserace} analisa os moderadores em conjunto, na amostra comum dos 605 municípios com dados do SNIS (123.420 municípios-mês). A renda e a cobertura de planos privados são fortemente associadas, com correlação de Spearman de -0,65, e, quando ambas entram na mesma regressão com as seis características municipais do desenho original, a renda permanece significante, 1,734 ($p = 0{,}040$), enquanto a cobertura de planos não, -0,162 ($p = 0{,}730$). A renda também permanece significante quando incluída apenas com as seis características originais, 1,805 ($p = 0{,}027$), ao passo que a cobertura de planos não, -0,498 ($p = 0{,}273$). Quando apenas renda e planos entram juntos, nenhum dos dois é significante, 0,956 e -0,223. A renda é, assim, o melhor preditor de onde o efeito é mais acentuado. A interação com o SNIS passou a -0,962 ($p = 0{,}108$) quando a renda foi incluída no modelo e a -0,930 ($p = 0{,}137$) quando tanto a renda quanto os planos de saúde foram incluídos. Reforça-se, assim, o indício de que a medida do SNIS reflete, mais do que a infraestrutura física da rede, a capacidade administrativa e a renda do município. O PIB per capita, por sua vez, torna-se positivo e signficante quando a renda entra na regressão, 1,458 ($p = 0{,}040$). Como as duas variáveis são correlacionadas, esse coeficiente mede o efeito do PIB para um mesmo nível de renda domiciliar.
+
+A renda e a cobertura de planos privados são fortemente associadas, com correlação de Spearman de -0,65. Quando ambas estão na mesma regressão, na amostra comum dos 605 municípios com dados do SNIS e com as seis características municipais do desenho original, a renda permanece significante, 1,734 ($p = 0{,}040$), enquanto a cobertura de planos não, -0,162 ($p = 0{,}730$). Além disso, a interação com o SNIS passa a ser -0,930 ($p = 0{,}137$). A renda é, assim, o melhor preditor de onde o efeito é mais intenso, enquanto a medida do SNIS aparenta refletir, mais do que a infraestrutura física da rede, a capacidade administrativa e a renda do município.
+
+Esse padrão contrasta com o semiárido brasileiro, no qual \citeonline{RochaSoares2015} constatam que a infraestrutura pública, e não a renda, é o principal fator de heterogeneidade. Os autores encontraram que a cobertura de rede de água e saneamento reduziu o impacto da escassez de chuvas sobre a mortalidade infantil, ao passo que a renda per capita perdeu significância quando essa cobertura é levada em consideração. Essa distinção nos resultados pode ser elucidada pelo desfecho escolhido, pois a mortalidade infantil reflete as consequências mais graves, enquanto as internações hospitalares dependem também da decisão de realizar a internação. Além disso, os dados censitários indicam apenas se um domicílio está conectado à rede, sem especificar a qualidade ou a regularidade da água recebida. Por fim, o SIH registra apenas as internações financiadas pelo SUS, i.e., a renda também reflete a parcela da população que aparece nesses dados.
+
+% ; por outro lado, evidências históricas sobre ganhos em saúde referem-se a tecnologias eficazes, como a filtração e a cloração \cite{Cutler2005}, bem como à combinação de água tratada e rede de esgoto \cite{Alsan2019}
+
+A cobertura florestal, a aridez de referência, o território indígena ou cobertura de atenção primária, por outro lado, não foram capazes de moderar significantemente o efeito da cauda seca em qualquer um dos modelos. No caso da cobertura florestal, ao ser estimado o efeito separadamente por tercis, obteve-se um coeficiente de 0,729 no tercil com menor cobertura ($p = 0{,}333$), 1,061 no tercil intermediário e 2,831 no tercil com maior cobertura florestal ($p = 0{,}001$). Como os três tercis estão expostos à seca em proporções quase idênticas, a hipótese de que a floresta preservada amortece as consequências da seca para a saúde não se confirmou. Visto que os municípios com maior cobertura florestal são, também, aqueles mais remotos e mais dependentes de rios, o resultado permanece consistente. 
+
+% \vspace{0.75cm}
+% \input{tabelas/T5_10_horserace}
+
+\section{Diluição ou isolamento?}
+\label{sec:diluicao}
+
+O nível do rio oferece uma segunda medida do choque, mas de natureza física em vez de climatológica. Incluída isoladamente uma anomalia contínua, a redução de um desvio-padrão no nível do rio acarretou a elevação das internações em 0,977 ($p = 0{,}010$). Dessa forma, a associação com o desfecho principal segue a direção esperada. Do mesmo modo, o mínimo e a média da cota ao longo de seis meses apresentam coeficientes de -1,455 e -1,851 por desvio-padrão, ambos significantes a um nível de significância de 1\%.
+
+De forma a responder se o nível do rio atua por meio de um mecanismo próprio, o isolamento de comunidades ribeirinhas decorrente da interrupção da navegação, ou se funciona apenas como uma medida adicional do mesmo déficit, ambas as medidas foram incluídas na mesma regressão. Constatou-se que, enquanto o efeito do déficit climatológico permaneceu, o da cota fluvial se manteve apenas parcialmente. Na análise conjunta apresentada na \ref{fig:spei_cota}, as faixas extrema, severa e moderada apresentaram, respectivamente, coeficientes de 2,738, 2,203 e 1,279, todos significantes a um nível de 5\%. Para o nível do rio, as faixas correspondentes apresentaram coeficientes de 2,246, 1,131 e 0,528, sendo apenas a extrema significante a 5\%. A faixa leve da cota apresentou, ainda, coeficiente de 1,098, significante a 5\%. Dessa forma, o nível do rio demonstra uma associação independente com as internações tanto nos extremos quanto na faixa leve, sem apresentar o perfil monotônico observado no SPEI. 
+
+\begin{figure}[!htpb]
+    \centering
+    \captiontop{fig:spei_cota}{Escadas do SPEI-6 e da anomalia da cota estimadas na mesma regressão}
+    \includegraphics[width=1\linewidth]{figuras/F5_9_spei_cota.pdf}
+    \fonte{Elaboração própria com dados da ANA, do SIH/SUS, do IBGE e do TerraClimate. Nota: coeficientes por faixa de meio desvio-padrão de cada medida e intervalos de confiança de 95\%, em relação à faixa neutra; municípios com estação fluviométrica atribuída}
+\end{figure}
+
+A cauda seca do SPEI, conforme apresentado na \ref{tab:cota_canais}, apresenta um coeficiente de 1,731 ($p = 0{,}003$), enquanto um nível do rio muito baixo apresenta um coeficiente de 0,371 ($p = 0{,}663$). Nenhuma das características que poderiam ampliar o isolamento, como a condição de ribeirinho do município, a sua distância até um rio navegável e a área de drenagem da estação, apresentou interação significante com níveis hídricos muito baixos. Apenas a dependência de águas superficiais apresentou interação significante a 10\%, além de demonstrar sinal negativo (-1,034). O efeito de uma cota muito baixa, dessa forma, é menor onde mais domicílios usam água superficial, o contrário do que o canal de isolamento prevê. Portanto, a hipótese do isolamento não é corroborada pelo teste consolidado nem pelas interações analisadas, ao passo que o déficit climatológico mostra-se o preditor mais robusto das internações, embora a faixa extrema da cota preserve uma associação própria na especificação por faixas. Como os casos notificados não aumentam (Seção \ref{sec:oferta}), esse resultado indica que o efeito está relacionado ao déficit hídrico e não à navegabilidade dos rios.
+
+Contudo, devido ao SIH registrar apenas a internação daqueles que conseguem chegar à unidade de saúde, é possível que o efeito do impedimento de deslocamento a um hospital anule o do agravamento do isolamento. Em um estudo qualitativo realizado em uma comunidade ribeirinha em Tabatinga (AM), \citeonline{Santos2025} relatam que extremos sazonais dificultam o acesso a serviços de saúde e que, durante longos períodos de seca, os moradores que dependem da água da chuva para consumo próprio enfrentam escassez ou acabam utilizando água de má qualidade. Portanto, o teste aqui apresentado não descarta o isolamento como um possível mecanismo.
+
+\vspace{0.75cm}
+\input{tabelas/T5_12_cota}
+
+% O nível hídrico, todavia, fornece informações sobre o papel da rede de abastecimento, pois, por meio da interação entre o cenário de seca, a cobertura da rede (Censo de 2010) e níveis hídricos muito baixos, obtém-se uma interação tripla de 2,405 ($p = 0{,}023$). Assim, quando o rio que serve como fonte para a rede atinge níveis muito baixos, o impacto da seca torna-se maior nos municípios com melhor cobertura de rede. No modelo do Capítulo \ref{chap:modelo}, contudo, a rede pode, no máximo, deixar de proteger ($\tau_m = 0$), de modo que um efeito maior onde a cobertura é mais alta exige um mecanismo que o modelo não contempla, como a intermitência do abastecimento, que leva ao armazenamento domiciliar e à contaminação na própria rede quando a fonte se deteriora. Por se tratar de uma única interação, estimada na subamostra com estação fluviométrica e não corrigida para testes múltiplos, o resultado deve ser lido como exploratório, embora seja consistente com a ausência de um efeito protetivo da cobertura da rede, conforme observado na seção anterior.
+
+\section{Mortalidade e custo fiscal}
+\label{sec:custo}
+
+Esta monografia encontrou, ademais, que o efeito da cauda seca sobre o gasto hospitalar total é pequeno, embora seja positivo e significante para as internações por doenças infecciosas intestinais. A \ref{tab:custo} mostra que os gastos com essas enfermidades aumentam R\$ 810,36 por 100 mil habitantes nos meses da cauda seca, significante a 5\% e correspondente a 9,5\% da média desse grupo, enquanto o gasto total cai R\$ 4.254,86, 0,7\% da sua média, sem significância estatística. Como as doenças infecciosas intestinais e a desidratação representam, juntas, apenas 1,6\% dos gastos hospitalares da região, um efeito significativo concentrado nessas causas se dilui no total. Nas faixas de seca leve a severa, o gasto total cai de forma significante (\ref{tab:escada}), em linha com a redução do número de estabelecimentos que registram internações (Seção \ref{sec:oferta}), o que indica que o aumento das internações por doenças infecciosas intestinais não decorre de uma expansão geral da atividade hospitalar. 
+
+\vspace{0.75cm}
+\input{tabelas/T5_13_custo}
+
+
+Agregando o efeito estimado sobre os municípios-mês na cauda seca, foi possível inferir o gasto hospitalar adicional atribuível à seca. Conforme a \ref{tab:absolutos}, durante o período analisado, as estimativas implicam R\$ 4,5 milhões em gastos hospitalares adicionais --sob intervalo de confiança de 95\%, entre 0,9 e 8,1 milhões --, 1,1\% dos R\$ 402 milhões gastos com internações por doenças infecciosas intestinais. Os dois episódios de El Niño representam 62\% desse total, com R\$ 0,78 milhão em 2015-2016 -- entre 0,15 e 1,40 -- e R\$ 2,00 milhões em 2023-2024 -- entre 0,40 e 3,60 --, enquanto os R\$ 1,71 milhão restantes provêm de períodos de seca fora desses episódios, principalmente em 2010 e 2020-2022. Considerando a fase do ENSO no mês, 48\% das internações adicionais ocorrem em meses de El Niño, 37\% em meses neutros e 15\% em meses de La Niña. Frente a um gasto hospitalar de R\$ 38,5 bilhões na Amazônia Legal, esse montante equivale a 0,0116\% do total. Como o coeficiente atribui o mesmo peso a cada município e o efeito é menor nos municípios mais populosos, a agregação pela população tende a superestimar esse montante, o que reforça a conclusão de que o custo fiscal é pequeno. O ônus da doença recai, portanto, sobre uma população específica, concentrada nos municípios mais pobres e mais dependentes do SUS, e não sobre o orçamento público. 
+
+\vspace{0.75cm}
+\input{TCC_Overleaf/tabelas/T5_16_absolutos}
+
+Esses valores, contudo, constituem apenas um limite inferior para o custo social do choque. Sob a ótica comportamental, diante da deterioração da qualidade da água, as famílias podem adotar diversas medidas, como fervê-la, filtrá-la, comprá-la engarrafada, deslocar-se a distâncias maiores em busca de uma fonte mais limpa ou armazenar maiores quantidades \cite{Harrington1987}. Cada uma dessas respostas acarreta custos, ao mesmo tempo em que reduz a incidência de doenças que, de outra forma, teriam sido registradas. Além disso, o desfecho principal desta monografia são as internações, escolhidas por representarem um custo direto ao setor público, e apenas os episódios que ultrapassam um determinado limiar de gravidade se convertem em internações. Os resultados da Seção \ref{sec:oferta} demonstram que esse limiar oscila em períodos de seca, o que significa que o impacto sobre as internações não representa uma proporção fixa do impacto sobre a ocorrência de doenças. Um planejador que avalie a condição de primeira ordem para a cobertura da rede, conforme discutido no Capítulo \ref{chap:modelo}, utilizando apenas os gastos registrados em prontuários hospitalares, considerará um limite inferior em vez do custo real. Os resultados referentes à fonte de abastecimento, por fim, sugerem que a margem de investimento mais relevante reside no tratamento da água captada e na proteção da própria fonte, e não apenas na expansão da rede.

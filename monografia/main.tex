@@ -1,0 +1,174 @@
+\documentclass[a4paper,12pt,oneside,openany,table,xcdraw]{uerj}
+
+\usepackage[brazilian]{babel}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{enumerate}
+\usepackage{amsfonts}
+\usepackage{cite}
+\usepackage{epsf,epsfig,psfig}
+\usepackage{pagina}
+\usepackage{indentfirst}
+\usepackage{theorem}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}   % evita o aviso do fancyhdr (headheight 0pt)
+\usepackage{setspace}
+\usepackage{boxedminipage}
+\usepackage{float}
+\usepackage{makeidx}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\pdfstringdefDisableCommands{\let\uppercase\relax}   % títulos com \uppercase nos marcadores do PDF
+\usepackage{xcolor}
+\definecolor{myLightGray}{RGB}{112, 157, 150}
+\setlength{\marginparwidth}{2cm}   % exigido pelo todonotes (antes de carregar o pacote)
+\usepackage[
+    color=myLightGray!20,        % cor de fundo
+    bordercolor=black,      % cor da borda
+    textsize=tiny,         % tamanho da fonte (sem barra; com barra a compilação quebra)
+    linecolor=myLightGray,        % cor da linha que liga ao texto
+    size=tiny              % tamanho geral da nota
+]{todonotes}
+% \setlength{\marginparwidth}{2.5cm}
+\usepackage{longtable}
+\usepackage{caption}
+
+\makeatletter
+\newcounter{quadro}
+\renewcommand{\thequadro}{Quadro\space\arabic{quadro}}
+\def\fps@quadro{tbp}
+\def\ftype@quadro{4}
+\def\ext@quadro{loq}
+\def\fnum@quadro{\nobreakspace\thequadro}
+\newenvironment{quadro}{\@float{quadro}}{\end@float}
+\makeatother
+
+\makeatletter
+\let\l@quadro\l@figure
+\newcommand\listofquadros{\chapter*{Lista de Quadros}\@mkboth{Lista de Quadros}{Lista de Quadros}\@starttoc{loq}\thispagestyle{empty}}
+\makeatother
+
+\usepackage{graphicx}
+\graphicspath{{figuras/}{TCC_Overleaf/figuras/}}
+\makeatletter\def\input@path{{./}{TCC_Overleaf/}}\makeatother
+\usepackage{multirow}
+\usepackage{tabularx}
+
+\usepackage{blindtext}
+\usepackage{afterpage}
+\usepackage[alf]{abntcite}
+\def\UrlLeft{}\def\UrlRight{}   % NBR 6023:2018: URL sem < > (o abntcite os acrescenta)
+
+\citeoption{abnt-full-initials=no}
+\citeoption{abnt-etal-text=et al.}
+\citeoption{abnt-cite-style=(AUTHOR, YEAR)}
+
+\makeindex
+
+\newtheorem{deff}{Definição}[section]
+\numberwithin{equation}{chapter}
+
+\theoremstyle{plain}
+
+% \bibliographystyle{abnt-num}
+\bibliographystyle{abnt-alf}
+
+\newcommand*{\captionsource}[3]{%
+    \caption{\label{#1}#2.}
+    \vspace{-0.3cm}
+    \caption*{Fonte: #3.}
+}
+
+\newcommand*{\captiontop}[2]{\caption{\label{#1}#2.}\vspace{0.2cm}}
+\newcommand*{\fonte}[1]{\vspace{0.2cm}\caption*{Fonte: #1.}}
+
+\begin{document}
+
+\hypersetup{
+    colorlinks,
+    citecolor=black,
+    filecolor=black,
+    linkcolor=black,
+    urlcolor=black,
+    linktoc=all
+}
+
+% Infos do projeto
+
+\newcommand{\thecenter}{Centro de Ciências Sociais Aplicadas}
+\newcommand{\thecentert}{Centro de Ciências Sociais Aplicadas da Universidade Federal de Pernambuco}
+\newcommand{\thedepartment}{Departamento de Economia}
+\newcommand{\thecourse}{Curso de Ciências Econômicas}
+\newcommand{\thetitle}{Seca, abastecimento de água e internações por doenças infecciosas intestinais na Amazônia Legal}
+\newcommand{\thetype}{Trabalho de Conclusão de Curso de Graduação}
+\newcommand{\theproftitle}{Bacharel em Economia}
+\newcommand{\thestudent}{Caio Gabriel Viana Coutinho}
+\newcommand{\theadvisor}{Prof. Dr. }
+\newcommand{\thecity}{Recife}
+
+\newcommand\blankpage{%
+    \null
+    \thispagestyle{empty}%
+    \addtocounter{page}{-1}%
+    \newpage}
+
+% \thispagestyle{empty}\listoftodos\pagebreak
+\thispagestyle{empty}\input{./01_Pre_textuais/Capa}
+\pagebreak\thispagestyle{empty}\input{./01_Pre_textuais/FolhaDeRosto}
+\pagebreak\thispagestyle{empty}\input{./01_Pre_textuais/FolhaDeAprovacao}
+\afterpage{\blankpage}
+% \pagebreak\thispagestyle{empty}\input{./01_Pre_textuais/Agradecimento}
+\pagebreak\thispagestyle{empty}\input{./01_Pre_textuais/Epigrafe}
+% ABNT: o Resumo em língua vernácula vem antes do Abstract.
+\pagebreak\thispagestyle{empty}\input{./01_Pre_textuais/Resumo}
+\pagebreak\thispagestyle{empty}\input{./01_Pre_textuais/Abstract}
+
+
+\fancypagestyle{plain}{
+\fancyhf{} % clear all header and footer fields
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}}
+\pagestyle{plain}
+
+\pagebreak
+
+% Descomente quando houver figuras e tabelas:
+\listoffigures
+\listoftables
+\listofquadros
+\input{./01_Pre_textuais/ListaDeSiglas.tex}
+\def\contentsname{SUMÁRIO}\tableofcontents
+
+\fancypagestyle{plain}{
+\fancyhf{} % clear all header and footer fields
+\fancyhead[R]{\thepage}
+\setlength{\voffset}{-1cm}
+\setlength{\headsep}{1cm}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}}
+
+\pagestyle{plain}
+
+\pagebreak
+
+% =====================================================================
+% CAPÍTULOS
+% A Introdução vai em capitulos/01_introducao.tex (já preenchida).
+% Cada capítulo seguinte tem um arquivo próprio com \chapter e \label
+% prontos; cole o texto abaixo do comentário "COLE AQUI".
+% Rótulos para \ref: chap:introducao, chap:modelo, chap:dados,
+% chap:estrategia, chap:resultados, chap:conclusao.
+% =====================================================================
+\input{capitulos/01_introducao}
+\input{capitulos/02_modelo_teorico}
+\input{capitulos/03_dados}
+\input{capitulos/04_estrategia}
+\input{capitulos/05_resultados}
+\input{capitulos/06_conclusao}
+
+\pagebreak
+\def\bibname{REFERÊNCIAS}
+\bibliography{referencias}
+
+\end{document}

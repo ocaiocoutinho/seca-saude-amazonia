@@ -1,0 +1,105 @@
+\aula{Interações e heterogeneidade}
+\section{Do termo multiplicativo ao efeito condicional}
+Retome a variável multiplicativa do capítulo \ref{freg}. Para uma característica municipal contínua $w_m$, forme $z_m=(w_m-\bar w)/s_w$ usando uma observação por município. O efeito fixo municipal absorve o nível de $z_m$, que é constante no tempo. O produto $S_{mt}z_m$ varia quando o município entra ou sai da seca,
+\begin{equation}
+ Y_{mt}=\phi S_{mt}+\theta S_{mt}z_m+\gamma_m+\delta_{s(m)t}+\varepsilon_{mt}.
+\end{equation}
+Escreva a média ajustada duas vezes, substituindo $S$ por 1 e por 0. Os interceptos desaparecem ao subtrair e resta
+\[
+ \Delta(z)=(\phi+\theta z+\gamma_m+\delta_{s(m)t})-(\gamma_m+\delta_{s(m)t})
+ =\phi+\theta z.
+\]
+Portanto, $\phi$ é o efeito previsto quando o moderador está na média e $\theta$ é a diferença desse efeito por desvio-padrão adicional. Para um indicador binário sem padronização, como ser ribeirinho, $\theta$ compara diretamente os grupos 1 e 0.
+
+\begin{exemplo}{Como interpretar 1,207 na Tabela 15?}
+O moderador é a proporção de domicílios com renda por pessoa de até meio salário mínimo. Mais $z$ significa maior parcela de baixa renda. Entre $z=-1$ e $z=1$, a diferença estimada entre os efeitos da seca é
+\[
+ (\widehat\phi+1{,}207)-(\widehat\phi-1{,}207)=2{,}414.
+\]
+A diferença tem erro-padrão $2(0{,}424)=0{,}848$. Para obter o nível de cada efeito, precisamos de $\widehat\phi$ da própria regressão com interação. Inserir automaticamente o 1,528 da Tabela 8 misturaria modelos.
+\end{exemplo}
+Para calcular a incerteza em qualquer $z$ fixado, use
+\[
+ \widehat{\Var}[\widehat\Delta(z)]=
+ \widehat{\Var}(\widehat\phi)+z^2\widehat{\Var}(\widehat\theta)
+ +2z\widehat{\Cov}(\widehat\phi,\widehat\theta).
+\]
+Essa é a razão pela qual a tabela com apenas a interação e seu erro-padrão não permite desenhar sozinha toda a curva de efeitos com intervalos de confiança.
+
+\subsection*{Da previsão econômica à variável empírica}
+A equação \eqref{rede} prevê atenuação com tratamento eficaz. Para a cobertura da rede no Censo de 2010, $\widehat\theta=-0{,}238$ e $\EP=0{,}511$, dando intervalo aproximado $[-1{,}240\,;\,0{,}764]$. O sinal pontual é compatível com proteção. A incerteza também comporta zero e amplificação. A medida de conexão disponível não informa a eficácia efetiva do tratamento.
+\origem{Seções 4.4 e 5.7. Para a renda, $p=0{,}004$ e $q=0{,}057$. Para a rede censitária, $p=0{,}642$ e a hipótese ficou fora do ajuste.}
+\ler{\fonte{28}{Rocha e Soares} estudam outro desfecho e outra janela de exposição. A comparação com \fonte{36}{Wang et al.} e \fonte{38}{Yu et al.} está na seção \ref{lig8}.}
+
+
+\section{Tercis, suporte e escolha do denominador}
+Separar os municípios em três grupos ordenados permite abandonar a restrição de que a resposta muda linearmente com $z$. Se o primeiro grupo for a referência, inclua $S$, $S\times T_2$ e $S\times T_3$. Os efeitos são $\phi$, $\phi+\theta_2$ e $\phi+\theta_3$. Para comparar o terceiro com o segundo, teste $\theta_3-\theta_2=0$.
+\grafico{.79}{F5_8_tercis.pdf}{Figura 17 da monografia. O grupo mais dependente do SUS está à direita no primeiro painel e à esquerda no segundo.}
+Na Tabela 16, o efeito no tercil com maior proporção de baixa renda é 4,453 por 100 mil, contra 0,654 no de menor proporção. A diferença pontual é 3,799. Um teste formal dessa diferença requer a covariância apropriada. Apenas comparar as estrelas não resolve o teste.
+\begin{exemplo}{31,1\% ou 22,5\%?}
+A coluna percentual da Tabela 16 usa a média da amostra. O texto da seção 5.7 usa a média do próprio tercil. Com os números impressos,
+\[
+ 100\,\frac{4{,}453}{14{,}3}\simeq31{,}1\%,\qquad
+ 100\,\frac{4{,}453}{19{,}79}\simeq22{,}5\%.
+\]
+O valor 19,79 é a média implícita aproximada, recuperada de $4{,}453/0{,}225$. Em relação à média do próprio grupo, portanto, o impacto é de 22,5\%, enquanto o percentual da tabela toma como referência a média geral.
+\end{exemplo}
+\noindent\textbf{Suporte comum.} Todos os tercis têm exposição à seca, mas a seca extrema ocorre em cerca de 2,6\% dos meses do tercil mais pobre e 4,3\% do mais rico. Ter pelo menos um episódio ajuda a comparar grupos. Isso não garante que haja a mesma intensidade, duração e frequência em todas as combinações de UF e mês.
+
+\medskip\noindent\textbf{Separar variável e amostra.} O SNIS cobre 605 municípios. Sua interação é $-1{,}184$. A cobertura censitária na mesma amostra dá $-0{,}485$, ante $-0{,}238$ em 759 municípios. Comparar as duas últimas linhas mantém a medida e muda a amostra. Comparar as duas primeiras mantém a amostra e muda a medida.
+\origem{Tabelas 15 e 16. A associação com renda ou planos localiza a heterogeneidade e está sujeita à correlação com outras características.}
+
+\section{El Niño, frequência e intensidade do efeito}
+A monografia informa que meses de El Niño representam 27,5\% das observações, concentram 42,6\% dos meses na cauda seca e que a frequência geral de seca é 11,6\%. Denote por $E$ a fase de El Niño e por $S$ a ocorrência de seca. Aplicando Bayes,
+\begin{align*}
+ \Pr(S\mid E)&=\frac{\Pr(E\mid S)\Pr(S)}{\Pr(E)}
+ \simeq\frac{0{,}426(0{,}116)}{0{,}275}=0{,}180,\\
+ \Pr(S\mid E^c)&\simeq\frac{0{,}574(0{,}116)}{0{,}725}=0{,}092.
+\end{align*}
+São aproximadamente 18,0\% contra 9,2\%. A frequência quase dobra. O número 42,6\% responde à pergunta inversa, sobre a fração das secas que ocorreu durante o fenômeno.
+
+Para investigar se uma seca tem efeito maior nesses meses, use
+\[
+ Y_{mt}=\beta_1 S_{mt}+\beta_2 S_{mt}E_t+\gamma_m+\delta_{s(m)t}+\varepsilon_{mt}.
+\]
+A fase $E_t$ é comum aos municípios na mesma data e seu nível é absorvido pelos efeitos de UF por mês. O produto com a seca local ainda varia entre municípios. O efeito fora do El Niño é $\beta_1$, durante o fenômeno é $\beta_1+\beta_2$ e a diferença é $\beta_2$.
+\begin{exemplo}{Uma conta com a tabela complementar.}
+Em uma estimação complementar, que não integra as tabelas da monografia, a estimativa fora do fenômeno é 1,197 e a diferença é 1,008 com erro-padrão 1,022. Logo,
+\[
+ \widehat\Delta(1)\simeq1{,}197+1{,}008=2{,}205,\qquad
+ t_{\text{diferença}}=\frac{1{,}008}{1{,}022}=0{,}986.
+\]
+A tabela apresenta 2,204 para a soma, diferença compatível com arredondamento. O valor-$p$ bilateral da interação é cerca de 0,324. É possível que cada efeito seja significativo em relação a zero sem que a diferença entre eles seja significativa.
+\end{exemplo}
+\subsection*{Interpretação no modelo teórico}
+Em um exemplo com aumento constante de duas internações por 100 mil por mês seco, a contribuição média associada à seca seria $2(0{,}18)=0{,}36$ durante o fenômeno e $2(0{,}092)=0{,}184$ nos demais períodos. A carga esperada pode subir só pela frequência. A comparação binária, contudo, não mantém fixa toda a severidade dentro da cauda.
+\banca{O El Niño agrava o efeito da seca?}{O resultado distingue a frequência da seca do efeito sobre a saúde em meses já classificados como secos. A frequência é maior. A interação é imprecisa e não permite afirmar igualdade dos impactos ou ausência de efeitos por outras vias.}
+\origem{Seção 2.1 e capítulo 1.}
+\ler{\fonte{3}{Arisco et al.} estudam ENOS e malária. A \fonte{58}{OMM em dezembro} trata da persistência do fenômeno. Nenhum desses resultados determina o coeficiente desta interação.}
+
+
+\section{Qual é a contribuição diante dos estudos anteriores?}\label{lig8}
+\noindent\fonte{36}{Wang et al.} comparam condições domésticas de coleta e higiene. \fonte{38}{Yu et al.} examinam água, saneamento e higiene diante de seca e calor. \fonte{28}{Rocha e Soares} consideram chuva na gestação e cobertura municipal. A pergunta sobre heterogeneidade já existia. O desenho amazônico tem desfecho, escala e contraste próprios.
+\begin{caixa}\textbf{O que a monografia acrescenta.} A contribuição está na resposta mensal das internações pelo SUS, para todas as idades, e na comparação com a cobertura da rede anterior ao período, em uma região na qual a proteção oferecida pela infraestrutura não é constante.\end{caixa}
+
+\subsection*{Uma estimativa que varia com a medida}
+Compare a interação entre seca e cobertura usando três linhas da Tabela 15. Os erros-padrão foram calculados em regressões separadas.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Indicador & Municípios & Interação & EP\\\midrule
+Censo 2010 & 759 & $-0{,}238$ & 0,511\\
+Censo 2010 na amostra do SNIS & 605 & $-0{,}485$ & 0,624\\
+SNIS 2006-2008 & 605 & $-1{,}184$ & 0,503\\\bottomrule
+\end{tabular}\end{center}
+Mantendo o indicador censitário, a mudança pontual é $-0{,}247$. Mantendo os 605 municípios, trocar a medida desloca a estimativa em $-0{,}699$. A soma é $-0{,}946$. Essa decomposição descreve os números por um caminho específico. Se os desvios-padrão forem recalculados por amostra, até a unidade de comparação pode mudar.
+
+\noindent\textbf{Como testar a segunda diferença?} Para as duas estimativas com 605 municípios,
+\[
+ \widehat{\Var}(\widehat\theta_S-\widehat\theta_C)
+ =0{,}503^2+0{,}624^2-2\widehat{\Cov}(\widehat\theta_S,\widehat\theta_C).
+\]
+Os mesmos municípios entram nas duas contas. Reamostrar os mesmos grupos nas duas regressões em cada repetição e guardar a diferença é uma opção sob independência entre grupos. Sem a covariância, a diferença de significância não é teste de diferença.
+
+\noindent\textbf{Outros estudos.} \fonte{18}{Gamper-Rabindran et al.} tratam de quantis condicionais, \fonte{17}{Galiani et al.} de privatização e \fonte{8}{Carleton et al.} de adaptação em outra exposição. Na monografia, a estimativa pontual é mais sensível à troca da medida de cobertura do que à troca da amostra.
+

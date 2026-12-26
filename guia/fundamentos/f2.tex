@@ -1,0 +1,99 @@
+\aula{Estimação e testes de hipóteses}\label{finf}
+\section{Parâmetro, estimador e estimativa}
+O \textbf{parâmetro} é uma característica da população ou do processo que gera os dados, como o efeito $\phi$ de um mês na cauda seca sobre a taxa de internações. O \textbf{estimador} $\widehat\phi$ é a regra que transforma uma amostra em um número e, como a amostra é aleatória, ele também é uma variável aleatória. A \textbf{estimativa}, 1,528 internação por 100 mil habitantes, é o número que essa regra produziu na amostra da monografia. A distribuição dos valores que o estimador assumiria em repetições do processo se denomina distribuição amostral.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{.62\linewidth}@{}}
+\toprule
+Propriedade & Definição e leitura\\\midrule
+Viés & $\E(\widehat\theta)-\theta$, o erro sistemático, que não desaparece ao se repetir a amostra.\\
+Variância & $\Var(\widehat\theta)$, a oscilação da estimativa entre amostras.\\
+Erro quadrático médio & $\E[(\widehat\theta-\theta)^2]=\Var(\widehat\theta)+\text{viés}^2$, que reúne os dois anteriores.\\
+Consistência & $\operatorname{plim}\widehat\theta=\theta$, a concentração em torno do parâmetro quando a amostra cresce (seção \ref{plim}).\\
+Eficiência & A menor variância dentro de uma classe de estimadores.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Um estimador pode ser viesado em uma amostra finita e, ainda assim, consistente. Com $n$ observações independentes, $\frac1n\sum(x_i-\bar x)^2$ possui esperança $\frac{n-1}{n}\sigma^2$, de modo que subestima a variância. Por isso, divide-se por $n-1$ para obter $S^2$. A perda de uma unidade decorre do uso de $\bar x$ no lugar de $\mu$, o que consome um grau de liberdade.
+
+\section{Três maneiras de construir um estimador}
+No \textbf{método dos momentos}, igualam-se as médias da amostra às da população. Para a Poisson, $\E(C)=\lambda$ sugere $\widehat\lambda=\bar c$. Para a regressão, a hipótese de que o erro não possui relação com o regressor, $\E(x\varepsilon)=0$, sugere que os resíduos satisfaçam $\sum_i x_i(y_i-x_i'\widehat\beta)=0$.
+
+Nos \textbf{mínimos quadrados}, escolhe-se o coeficiente que torna a menor possível a soma das distâncias ao quadrado entre o observado e o previsto, $\sum_i(y_i-x_i'\beta)^2$. A condição de primeira ordem desse problema é a mesma equação de momentos do parágrafo anterior.
+
+Na \textbf{máxima verossimilhança}, escolhe-se o parâmetro que tornaria os dados observados mais prováveis. Com observações independentes, maximiza-se $\ell(\theta)=\sum_i\ln f(y_i\mid\theta)$, a soma dos logaritmos das probabilidades. A derivada $s(\theta)=\ell'(\theta)$ se denomina \textbf{escore} e possui esperança zero no valor verdadeiro. A \textbf{informação de Fisher}, $I(\theta)=-\E[\ell''(\theta)]$, mede a curvatura da função e, quando o modelo está correto,
+\[
+ \widehat\theta\ \approx\ N\big(\theta,\ I(\theta)^{-1}\big).
+\]
+Quanto mais curvada é a log-verossimilhança em torno do máximo, mais os dados distinguem um valor do parâmetro de outro e, portanto, menor é a variância. O limite de Cramér-Rao afirma que, sob condições de regularidade, nenhum estimador não viesado possui variância menor do que $I(\theta)^{-1}$.
+\begin{exemplo}{Informação na Poisson.}
+Como $\ell''(\lambda)=-\sum c_i/\lambda^2$ e $\E(\sum c_i)=n\lambda$, tem-se $I(\lambda)=n/\lambda$ e $\Var(\widehat\lambda)=\lambda/n$. Uma cidade que espera uma internação por mês, observada durante os 204 meses do painel, teria erro-padrão de $\sqrt{1/204}\simeq0{,}07$ para a sua média mensal, caso os meses fossem independentes.
+\end{exemplo}
+
+\section{Intervalos de confiança}
+Se a distância entre a estimativa e o parâmetro, medida em erros-padrão, é aproximadamente normal padrão, então
+\[
+ \text{IC}(\theta)=\widehat\theta\pm1{,}96\,\EP(\widehat\theta)
+\]
+contém o parâmetro em cerca de 95\% das repetições da amostra. A probabilidade descreve o procedimento e, uma vez calculado, um intervalo específico contém ou não o parâmetro. Quando a variância é estimada em uma amostra pequena ou com poucos grupos, emprega-se o quantil da distribuição $t$, o que alarga o intervalo.
+\begin{exemplo}{O intervalo do efeito principal.}
+Com $\widehat\phi=1{,}528$ e erro-padrão de 0,512, o intervalo de 95\% é $1{,}528\pm1{,}96\times0{,}512$, isto é, de 0,524 a 2,532 internações por 100 mil habitantes. Como o zero está fora do intervalo, a hipótese de ausência de efeito é rejeitada a 5\%.
+\end{exemplo}
+
+\section{Testes de hipóteses}
+Um teste estabelece uma hipótese nula, $H_0$, uma estatística que mede a distância entre os dados e essa hipótese, e uma região na qual ela é rejeitada. Na monografia, a hipótese nula do resultado principal é a de que a seca não altera a taxa de internações, $H_0:\phi=0$.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & $H_0$ verdadeira & $H_0$ falsa\\\midrule
+Não rejeitar & decisão correta & erro tipo II, probabilidade $b$\\
+Rejeitar & erro tipo I, probabilidade $\alpha$ & decisão correta, poder $1-b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+O \textbf{valor-$p$} é a probabilidade, calculada sob a hipótese nula, de se obter uma estatística tão distante dela quanto a observada ou mais. O $p=0{,}003$ do resultado principal significa que, se a seca não tivesse efeito, uma estimativa tão afastada de zero ocorreria em cerca de três a cada mil amostras. Ele não é a probabilidade de $H_0$ ser verdadeira, tampouco mede o tamanho do efeito. Do mesmo modo, não rejeitar $H_0$ não demonstra que o efeito seja nulo.
+
+\subsection*{Poder e efeito mínimo detectável}
+O \textbf{poder} é a probabilidade de se detectar um efeito que existe. Em um teste bilateral a 5\% e com poder de 80\%, o menor efeito que o desenho costuma detectar é aproximadamente
+\[
+ \text{EMD}\simeq(1{,}96+0{,}84)\,\EP=2{,}8\,\EP ,
+\]
+em que 1,96 é o valor crítico do teste e 0,84, o quantil de 80\% da normal padrão. Para as internações, com erro-padrão de 0,512, obtém-se cerca de 1,43 internação por 100 mil. Para os casos de diarreia notificados pelas unidades sentinela, com erro-padrão de 1,301, obtém-se 3,64 casos. A segunda medida é, dessa forma, menos informativa, e a sua ausência de significância não permite descartar um aumento moderado do número de casos. O cálculo é aproximado e serve para dimensionar a precisão, sem substituir uma análise de poder realizada antes dos dados.
+
+\section{O teste de Wald}\label{wald}
+O teste de Wald responde a uma pergunta simples, a de quão distante a estimativa está do que a hipótese nula afirma, levando em consideração a precisão com que ela foi medida. Uma distância de 1,5 internação pode ser grande, se o erro-padrão for de 0,5, ou irrelevante, se for de 5.
+
+\subsection*{Uma hipótese}
+Quando há somente um coeficiente em teste, divide-se a distância pelo erro-padrão e eleva-se o resultado ao quadrado,
+\[
+ W=\left(\frac{\widehat\phi-\phi_0}{\EP(\widehat\phi)}\right)^2=\frac{(\widehat\phi-\phi_0)^2}{\Var(\widehat\phi)} ,
+\]
+em que $\phi_0$ é o valor sob a hipótese nula. Trata-se, portanto, da estatística $t$ ao quadrado. Elevar ao quadrado faz com que desvios para cima e para baixo contem igualmente. Sob $H_0$, a estatística $t$ é aproximadamente uma normal padrão e o seu quadrado segue uma $\chi^2_1$, cujo valor crítico a 5\% é $3{,}84=1{,}96^2$.
+\begin{exemplo}{O efeito principal.}
+Com $\widehat\phi=1{,}528$ e erro-padrão de 0,512, tem-se $t=2{,}984$ e $W=2{,}984^2=8{,}90$. Como $8{,}90>3{,}84$, rejeita-se a hipótese de que a seca não possui efeito, a mesma conclusão do teste $t$.
+\end{exemplo}
+
+\subsection*{A diferença entre dois coeficientes}
+Pode-se perguntar se a seca extrema possui um efeito maior do que a severa. As estimativas da monografia são 2,651 e 1,948, cuja diferença é de 0,703. Para saber se essa diferença é grande, é necessário o seu erro-padrão, que depende também da covariância entre as duas estimativas, pois ambas vêm da mesma regressão,
+\[
+ \Var(\widehat\beta_E-\widehat\beta_S)=\Var(\widehat\beta_E)+\Var(\widehat\beta_S)-2\Cov(\widehat\beta_E,\widehat\beta_S) .
+\]
+A monografia reporta uma estatística de 0,620, com $p=0{,}433$. Ela está bem abaixo de 3,84, de modo que os dados não permitem afirmar que os dois efeitos sejam diferentes, o que justifica reunir as duas faixas em um único indicador de cauda seca.
+
+\subsection*{Várias hipóteses ao mesmo tempo}
+O teste é especialmente útil quando a hipótese envolve vários coeficientes. No placebo de antecipação, testa-se se as sete secas futuras, de seis a doze meses à frente, são simultaneamente irrelevantes, $H_0:\lambda_6=\cdots=\lambda_{12}=0$. Examinar os sete testes $t$ em separado não responde à pergunta, visto que, com sete tentativas, é provável que alguma pareça significante por acaso.
+
+A solução é reunir as distâncias em um único número. Se as estimativas fossem independentes, bastaria somar as sete estatísticas $t$ ao quadrado. Como elas são correlacionadas, é necessário ponderá-las pela matriz de variância e covariância, o que se escreve em forma matricial como
+\[
+ W=\underbrace{(R\widehat\beta-r)'}_{\text{distância}}\ \underbrace{\big[R\,\widehat V R'\big]^{-1}}_{\text{precisão}}\ \underbrace{(R\widehat\beta-r)}_{\text{distância}}\ \xrightarrow{d}\ \chi^2_q .
+\]
+Cada termo possui uma leitura direta. A matriz $R$ seleciona os coeficientes ou as combinações em teste, com uma linha por hipótese. O vetor $r$ contém os valores que a hipótese nula atribui a elas, em geral zeros. A diferença $R\widehat\beta-r$ é, então, o vetor de distâncias. A matriz $\widehat V$ é a variância estimada dos coeficientes, de modo que $R\widehat VR'$ é a variância dessas distâncias, e a sua inversa faz o papel da divisão pelo erro-padrão ao quadrado. Por fim, $q$ é o número de hipóteses. Com $q=1$, a fórmula retorna à do caso de uma hipótese.
+\begin{exemplo}{Dois coeficientes, com e sem correlação.}
+Suponha duas estimativas com valores de 1 e 1 e variâncias de 0,25 cada. Sem correlação, $W=1^2/0{,}25+1^2/0{,}25=8$, acima do valor crítico de 5,99 da $\chi^2_2$. Se a covariância entre elas for de 0,20, a inversa da matriz de variância resulta em $W=2/(0{,}25+0{,}20)\simeq4{,}44$, abaixo de 5,99. No segundo caso, as duas estimativas trazem quase a mesma informação e contá-las como duas evidências separadas exageraria a rejeição.
+\end{exemplo}
+\begin{exemplo}{Como ler os testes conjuntos da monografia.}
+Os programas costumam reportar $F=W/q$, a distância média por hipótese. Para as sete antecipações, $p=0{,}214$, isto é, não se rejeita que todas sejam nulas, ainda que a de seis meses, isoladamente, apresente $p=0{,}055$. Para as faixas do SPEI incluídas com o índice linear, $F=2{,}03$ e $p=0{,}049$, de modo que se rejeita que uma reta seja suficiente para descrever a resposta.
+\end{exemplo}
+
+\subsection*{Duas alternativas ao teste de Wald}
+A \textbf{razão de verossimilhança} estima o modelo com e sem a restrição e compara as log-verossimilhanças, $2(\ell_{\text{sem}}-\ell_{\text{com}})$. O \textbf{multiplicador de Lagrange} estima somente o modelo restrito e verifica se o escore está distante de zero. O teste de Wald, por sua vez, exige apenas o modelo sem a restrição e, com erros robustos ou agrupados, é o mais direto, uma vez que basta empregar em $\widehat V$ a matriz de variância correspondente.

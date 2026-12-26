@@ -1,0 +1,188 @@
+\aula{Da distribuição de Poisson ao PPML}\label{ppml}
+\section{Uma média desconhecida}
+No capítulo \ref{fprob}, a média $\lambda$ era conhecida e calculava-se a probabilidade de cada contagem. Aqui, o problema se inverte, pois as contagens são observadas e busca-se descobrir como a sua média muda com a seca. Para uma variável $C$ de Poisson,
+\begin{equation}
+ \Pr(C=c\mid\lambda)=\frac{e^{-\lambda}\lambda^c}{c!},
+ \qquad c=0,1,\ldots,\quad\lambda>0.
+\end{equation}
+Como $0!=1$ e $\lambda^0=1$, a probabilidade de zero é $e^{-\lambda}$. Se uma cidade tiver média de uma internação por mês, o modelo prevê aproximadamente 36,8\% de meses sem internação. Isso é possível mesmo que o risco de doença seja positivo.
+
+\subsection*{Demonstração da média e da variância}
+No cálculo da média, o termo em $c=0$ se anula. Cancelando $c$ com o fatorial e fazendo $j=c-1$,
+\[
+ \E(C)=e^{-\lambda}\sum_{c=1}^\infty\frac{c\lambda^c}{c!}
+ =\lambda e^{-\lambda}\sum_{j=0}^\infty\frac{\lambda^j}{j!}
+ =\lambda e^{-\lambda}e^\lambda=\lambda.
+\]
+Usando o mesmo artifício para $C(C-1)$, a soma começa em dois e cancela dois fatores do denominador. Obtemos $\E[C(C-1)]=\lambda^2$. Como $C^2=C(C-1)+C$,
+\[
+ \Var(C)=\lambda^2+\lambda-\lambda^2=\lambda.
+\]
+A igualdade entre média e variância chama-se \textbf{equidispersão}. Na regressão, precisamos distinguir a dispersão condicional da dispersão que surge ao reunir municípios diferentes.
+
+\subsection*{Demonstração por máxima verossimilhança}
+Para $n$ contagens independentes com a mesma média, multiplique as probabilidades e tome o logaritmo. O produto vira soma,
+\begin{align*}
+ L(\lambda)&=\prod_{i=1}^n\frac{e^{-\lambda}\lambda^{c_i}}{c_i!},\\
+ \ell(\lambda)&=-n\lambda+\left(\sum_i c_i\right)\ln\lambda-\sum_i\ln(c_i!),\\
+ \ell'(\lambda)&=-n+\frac{\sum_i c_i}{\lambda}=0
+ \quad\Longrightarrow\quad\widehat\lambda=\bar c.
+\end{align*}
+Para soma positiva, $\ell''=-\sum_i c_i/\lambda^2<0$. Se todos os valores forem zero, o máximo está no limite $\lambda=0$ quando admitido, sem solução finita para $\ln\lambda$.
+\begin{exemplo}{Cinco observações.}
+Para $0,0,1,2,2$, a média estimada é 1. A frequência observada de zeros é $2/5=40\%$. O modelo ajustado prevê 36,8\%. Igualar a média não obriga o ajuste a reproduzir cada frequência da amostra.
+\end{exemplo}
+\origem{Os fundamentos estão nos capítulos \ref{fprob} e \ref{finf}.}
+
+\section{A população como exposição}
+Substitua a média comum por $\lambda_{mt}=\E(C_{mt}\mid X_{mt},P_{mt})$. Neste capítulo $X$ designa o conjunto de regressores, inclusive os efeitos fixos. A regressão de Poisson usa a função exponencial para obter médias positivas,
+\begin{equation}\label{poismean}
+ \lambda_{mt}=P_{mt}\exp(\beta S_{mt}+\gamma_m+\delta_{s(m)t}).
+\end{equation}
+Divida pela população e tome o logaritmo. É possível escrever a mesma restrição de dois modos,
+\begin{align*}
+ \ln(\lambda_{mt}/P_{mt})&=\beta S_{mt}+\gamma_m+\delta_{s(m)t},\\
+ \ln\lambda_{mt}&=\underbrace{\ln P_{mt}}_{\text{offset}}+\beta S_{mt}+\gamma_m+\delta_{s(m)t}.
+\end{align*}
+O \emph{offset} entra com coeficiente fixado em 1. Se dobrarmos a população, mantendo a taxa prevista constante, a contagem prevista dobra. Incluir $\ln P$ como regressor livre permitiria estimar outra elasticidade. Usar $P$ como peso em mínimos quadrados muda a função objetivo. São três decisões distintas.
+
+\begin{exemplo}{Obtenha o coeficiente sem um programa.}
+Por ora, retire os efeitos fixos e deixe apenas uma constante e a seca. Em cada grupo, some as contagens e as exposições.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Grupo & Internações & Pessoas-mês & Taxa por 100 mil\\\midrule
+Fora da cauda & 20 & 200.000 & 10\\
+Na cauda & 15 & 100.000 & 15\\\bottomrule
+\end{tabular}
+\end{center}
+A taxa de base é $e^\alpha=20/200.000$ e a taxa na cauda é $e^{\alpha+\beta}=15/100.000$. Dividindo uma pela outra, $e^\beta=1{,}5$. Portanto, $\widehat\beta=\ln(1{,}5)=0{,}4055$. Há menos internações totais na cauda, mas a taxa é 50\% maior. Comparar apenas 15 com 20 inverteria a conclusão.
+\end{exemplo}
+Por que essas razões resolvem o problema? Para o grupo $g$ com taxa $r_g$, a média da linha $i$ é $P_i r_g$. A parte da log-verossimilhança que depende de $r_g$ é
+\[
+ \ell_g=\sum_{i\in g}[c_i\ln r_g-P_ir_g]+\text{constante}.
+\]
+Derivando, $\sum_{i\in g} c_i/r_g-\sum_{i\in g}P_i=0$, o que dá $\widehat r_g=\sum c_i/\sum P_i$. Com efeitos fixos, o cálculo passa a ajustar vários parâmetros simultaneamente.
+\banca{Por que a existência de zeros não impede tomar esse logaritmo?}{O logaritmo se aplica à média condicional positiva. A variável observada entra em nível e pode valer zero. Adicionar um à contagem para depois tomar log mudaria o objeto estimado e a interpretação.}
+\origem{Seção 4.5 e Tabela 11. Usar $P/100.000$ no offset apenas deslocaria o intercepto em um modelo com interceptos.}
+\ler{\fonte{30}{Santos Silva e Tenreyro} fundamentam a estimação da média condicional. A exposição populacional entra pela definição de taxa da seção 3.1.}
+
+\section{A demonstração da pseudo-máxima verossimilhança}
+Empilhe os regressores de cada linha no vetor coluna $x_i$, os parâmetros em $b$ e escreva $\lambda_i=P_i e^{x_i'b}$. Pelo modelo de Poisson, a contribuição da linha é
+\[
+ \ell_i(b)=c_i(\ln P_i+x_i'b)-P_ie^{x_i'b}-\ln(c_i!).
+\]
+O último termo independe de $b$. A derivada de $\ln\lambda_i$ é $x_i$ e a de $\lambda_i$ é $\lambda_i x_i$. Logo, o vetor das primeiras derivadas, ou \emph{escore}, e a matriz das segundas derivadas são
+\begin{align}
+ U(b)&=\sum_i x_i(c_i-\lambda_i),\label{score}\\
+ \mathcal H(b)&=-\sum_i\lambda_i x_ix_i'.\label{hess}
+\end{align}
+Em MQO, igualamos a zero $\sum_i x_i(y_i-x_i'b)$. Em \eqref{score}, a lógica de ortogonalidade permanece, mas a média contém uma exponencial. Em geral, obtemos a solução numericamente. Um passo de Newton usa $b_{\rm novo}=b_{\rm atual}-\mathcal H^{-1}U$, com as derivadas avaliadas no ponto atual.
+
+\subsection*{Onde entra a palavra “pseudo”?}
+Suponha que a verdadeira distribuição condicional não seja Poisson, mas que $\E(C_i\mid x_i,P_i)=P_i e^{x_i'b_0}$. Pela lei das expectativas iteradas,
+\begin{align*}
+ \E[x_i(C_i-\lambda_i(b_0))]
+ &=\E\big[x_i\{\E(C_i\mid x_i,P_i)-\lambda_i(b_0)\}\big]\\
+ &=\E[x_i\cdot0]=0.
+\end{align*}
+É essa propriedade que permite usar o critério de Poisson mesmo sob sobredispersão. Com identificação, existência da solução e condições de regularidade para a amostra e os efeitos fixos, ela fundamenta a consistência do PPML. O argumento não garante uma média correta, exogeneidade ou inferência válida sob qualquer dependência.
+
+\begin{exemplo}{A variância pode exceder a média.}
+Suponha que metade dos municípios tenha média 1 e metade média 5, todos com distribuição de Poisson dentro de seu grupo. A média geral é 3. Pela lei da variância total,
+\[
+ \Var(C)=\E[\Var(C\mid g)]+\Var[\E(C\mid g)]=3+4=7.
+\]
+Mesmo sob equidispersão dentro de cada grupo, a mistura tem variância maior que a média. Portanto, comparar apenas as duas estatísticas brutas do painel não diagnostica a especificação condicional.
+\end{exemplo}
+\noindent\textbf{E a inferência?} Com $B=\sum_i\widehat\lambda_i x_ix_i'$ e $U_m=\sum_{i\in m}x_i(c_i-\widehat\lambda_i)$, a versão agrupada da matriz de covariância é, sem correções finitas, $B^{-1}(\sum_m U_mU_m')B^{-1}$. A parte central permite que os escores do mesmo município sejam correlacionados.
+\origem{Santos Silva e Tenreyro (2006) e Correia, Guimarães e Zylkin (2020).}
+\ler{\fonte{11}{Correia et al.} explicam a estimação com efeitos fixos. \fonte{54}{Chen e Roth} ajudam a entender por que somar uma constante aos zeros cria outro problema.}
+
+
+\section{Como interpretar 0,040 e comparar os estimadores}
+Fixe os efeitos de município e UF por mês. Pela equação \eqref{poismean}, a razão entre as taxas previstas com e sem a cauda seca é
+\[
+ \frac{\lambda(1)/P}{\lambda(0)/P}=
+ \frac{e^{\beta+\gamma+\delta}}{e^{\gamma+\delta}}=e^\beta.
+\]
+Para uma variável binária, a mudança percentual exata vale $100(e^\beta-1)$. A expressão $100\beta$ é uma aproximação de primeira ordem. Para a leptospirose, por exemplo, $100(e^{-0{,}223}-1)\simeq-20{,}0\%$, enquanto a aproximação daria $-22{,}3\%$.
+\begin{exemplo}{A linha de PPML da Tabela 11.}
+O coeficiente é $0{,}040$ com erro-padrão $0{,}045$. O efeito proporcional estimado é $100(e^{0{,}040}-1)=4{,}08\%$. Primeiro calcule o intervalo na escala do coeficiente,
+\[
+ 0{,}040\pm1{,}96(0{,}045)=[-0{,}0482\,;\,0{,}1282].
+\]
+Como a exponencial é crescente, transforme cada ponta separadamente,
+\[
+ \big[100(e^{-0{,}0482}-1)\,;\,100(e^{0{,}1282}-1)\big]
+ \simeq[-4{,}71\%\,;\,13{,}68\%].
+\]
+O intervalo inclui zero e aumentos relevantes. A estimativa é positiva e imprecisa. O teste de efeito nulo dá $t\simeq0{,}89$ e $p\simeq0{,}37$.
+\end{exemplo}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.32\linewidth}rrp{.34\linewidth}@{}}
+\toprule
+Tabela 11 & Estimativa & EP & Leitura\\\midrule
+MQO da taxa & 1,528 & 0,512 & Acréscimo por 100 mil\\
+MQO com peso populacional & 1,155 & 0,576 & Acréscimo por 100 mil\\
+PPML com exposição & 0,040 & 0,045 & Log da razão de taxas\\\bottomrule
+\end{tabular}
+\end{center}
+O modelo aditivo de taxa permite interpretar 1,528 como a mesma diferença prevista para bases 5 e 30. Isso representa 30,56\% e 5,09\% das respectivas bases. No modelo proporcional, 4,08\% gera acréscimos de 0,204 e 1,224 por 100 mil. Quando há heterogeneidade, a distinção entre essas restrições importa.
+
+A matriz \eqref{hess} mostra ainda que a curvatura depende da contagem esperada. Em um algoritmo de mínimos quadrados reponderados, o peso de trabalho é $\widehat\lambda_i$, que combina população e taxa prevista. A influência também depende da variação dos regressores e dos efeitos fixos.
+\banca{Os resultados se contradizem?}{O MQO estima uma diferença em nível. Os 10,7\% usam a média geral como escala. O PPML estima uma razão condicional e é impreciso. Seu intervalo abrange numericamente 10,7\%, mas isso não testa igualdade entre estimadores. A magnitude e a precisão são sensíveis à especificação.}
+
+\section{Zeros, separação e as duas margens}
+Uma contagem zero com $\lambda_i>0$ contribui com $-\lambda_i$ na log-verossimilhança. Ela penaliza previsões altas. Existe, contudo, uma diferença entre uma linha com zero e um conjunto inteiro de zeros que possa ser isolado por algum regressor.
+
+Para um município $m$ sem internações em todo o painel, a condição de primeira ordem de seu intercepto seria
+\[
+ \frac{\partial\ell}{\partial\gamma_m}=\sum_t(c_{mt}-\lambda_{mt})
+ =-\sum_t\lambda_{mt}<0.
+\]
+Nenhum $\gamma_m$ finito zera essa expressão. Quando $\gamma_m\to-\infty$, suas médias previstas tendem a zero. É um exemplo de separação. Outras combinações de indicadores também podem separar observações.
+
+\begin{caixa}\textbf{As observações excluídas no PPML.} A Tabela 11 informa 155.040 linhas no modelo linear e 154.922 no PPML. A diferença de 118 é menor que os 204 meses de um município completo. Ela não corresponde, portanto, a um município sempre zerado e é compatível com a exclusão de combinações de estado e mês sem nenhuma internação, nas quais o efeito fixo prevê zero em todos os municípios.\end{caixa}
+
+\subsection*{O efeito vem de passar do zero para algum caso?}
+Defina $D=\indic\{Y>0\}$. Pela lei das expectativas iteradas, como a média quando $D=0$ é zero,
+\[
+ \E(Y\mid X)=\underbrace{\Pr(D=1\mid X)}_{p(X)}
+ \underbrace{\E(Y\mid D=1,X)}_{m(X)}.
+\]
+Ao passar de $S=0$ para $S=1$ com os demais controles fixos, some e subtraia $p_1m_0$ para obter
+\[
+ p_1m_1-p_0m_0=(p_1-p_0)m_0+p_1(m_1-m_0).
+\]
+A margem extensiva mede a mudança na chance de haver ao menos uma internação. A intensiva descreve o que se passa com a taxa entre as observações positivas.
+\begin{exemplo}{Uma decomposição exata em dados fictícios.}
+Se $p$ passa de 0,40 para 0,42 e $m$ passa de 30 para 32, a taxa esperada passa de $0{,}40(30)=12$ para $0{,}42(32)=13{,}44$. A diferença de 1,44 é $0{,}02(30)+0{,}42(2)=0{,}60+0{,}84$.
+\end{exemplo}
+Na monografia, a probabilidade linear sobe 0,015, ou \textbf{1,5 ponto percentual}, sobre média de 0,430. A taxa positiva sobe 2,162 por 100 mil nas 66.709 linhas positivas. São regressões separadas. Seus coeficientes não se somam para produzir 1,528. Além disso, a seca pode alterar quem entra na amostra positiva. A margem intensiva pode incorporar essa mudança de composição.
+\origem{Tabela 11 e seção 5.4. Para interpretar as margens, identifique primeiro o denominador de cada linha.}
+\ler{Na discussão da Tabela 11, preserve a distinção entre zeros válidos e separação. A primeira contribui para a estimação e a segunda é retirada.}
+
+
+\section{Qual transformação responde à pergunta econômica?}\label{lig6}
+\noindent\fonte{30}{Santos Silva e Tenreyro} chegam à condição de momento do PPML ao discutir comércio internacional. Para aplicá-la ao SUS, troque o fluxo de comércio pela contagem e explicite a população exposta. \fonte{11}{Correia, Guimarães e Zylkin} tratam da estimação com muitos efeitos fixos. O estimador e o algoritmo cumprem papéis distintos.
+
+\subsection*{Por que a unidade do denominador não muda a inclinação?}
+Considere $\lambda_i=P_i\exp(\alpha+\beta S_i)$. Se expressarmos a população em centenas de milhares, $P_i'=P_i/100.000$. Escolha $\alpha'=\alpha+\ln(100.000)$. Assim,
+\[
+ P_i'\exp(\alpha'+\beta S_i)
+ =\frac{P_i}{100.000}\exp(\alpha)\,100.000\exp(\beta S_i)=\lambda_i.
+\]
+Os mesmos valores previstos preservam a função objetivo e a inclinação. Com efeitos fixos, a constante pode ser absorvida nos interceptos.
+
+\begin{exemplo}{O que aconteceria com $\ln(1+Y)$?}
+Considere uma taxa que passa de zero para uma internação por 100 mil habitantes. Na escala por 100 mil, a mudança transformada é $\ln(2)-\ln(1)=0{,}6931$. Na escala por mil, a mesma observação passa de zero para $0{,}01$ e a diferença vira $\ln(1{,}01)=0{,}00995$. A escolha da unidade mudou a resposta. Esse é o problema de interpretação discutido por \fonte{54}{Chen e Roth}.
+\end{exemplo}
+
+\subsection*{Onde entram os zeros da monografia?}
+Na função objetivo do PPML, uma linha com $C_i=0$ contribui com $-\lambda_i$. Sua derivada em relação a $\beta$ é $-S_i\lambda_i$. Para $S_i=1$, isso pesa contra uma média prevista excessiva. Para $S_i=0$, a linha ainda informa os interceptos. A possibilidade de separação é uma questão conjunta do desenho.
+
+\noindent\textbf{Tabela 11.} A estimativa de 0,040 implica 4,08\% sobre a taxa esperada de referência. Para uma taxa contrafactual de 20 por 100 mil, a diferença seria $20(\exp(0{,}040)-1)=0{,}816$ por 100 mil. O valor 20 é hipotético. Para obter uma diferença média do painel, é necessário prever as duas taxas para as mesmas linhas e definir os pesos.
+
+

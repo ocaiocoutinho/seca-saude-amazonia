@@ -1,0 +1,101 @@
+\aula{Probabilidade}\label{fprob}
+Este capítulo reúne os conceitos de probabilidade empregados nos demais. Cada objeto é apresentado em palavras, em símbolos e, por fim, em um cálculo relacionado à monografia.
+
+\section{Variável aleatória, esperança e variância}
+Uma \textbf{variável aleatória} atribui um número a cada resultado possível de um experimento. A contagem $C$ de internações de um município em um mês é um exemplo, visto que, antes do fim do mês, $C$ pode assumir os valores $0,1,2,\ldots$ e, depois dele, tem-se uma realização $c$. No caso discreto, a função de probabilidade $f(c)=\Pr(C=c)$ informa a chance de cada valor e soma um. No caso contínuo, como o do SPEI, a densidade $f(x)$ integra um e a probabilidade de um intervalo é a área sob a curva, de modo que um ponto isolado tem probabilidade zero. Em ambos os casos, a função de distribuição acumulada, $F(x)=\Pr(X\le x)$, indica a probabilidade de se observar um valor menor ou igual a $x$. Na monografia, a cauda seca é o evento em que o SPEI é menor ou igual a $-1{,}5$, cuja frequência no painel é de 11,6\%.
+
+A \textbf{esperança} é a média dos valores possíveis ponderada por suas probabilidades, enquanto a \textbf{variância} é a média das distâncias, ao quadrado, em relação a essa esperança,
+\[
+ \E(X)=\sum_x x f(x)\ \text{ ou }\int x f(x)\,dx,\qquad \Var(X)=\E\{[X-\E(X)]^2\}=\E(X^2)-[\E(X)]^2 .
+\]
+Como a variância é medida na unidade ao quadrado, costuma-se reportar a sua raiz, o desvio-padrão. No painel, o SPEI-6 possui média de $-0{,}268$ e desvio-padrão de $1{,}022$, isto é, o período foi, em média, mais seco do que a referência climatológica e um mês típico se afasta dessa média em cerca de um ponto do índice.
+
+A esperança é linear, $\E(a+bX+cY)=a+b\E(X)+c\E(Y)$, mesmo que $X$ e $Y$ sejam dependentes. A variância, por sua vez, não é linear, pois
+\[
+ \Var(a+bX)=b^2\Var(X),\qquad \Var(X+Y)=\Var(X)+\Var(Y)+2\Cov(X,Y),
+\]
+em que a covariância, $\Cov(X,Y)=\E(XY)-\E(X)\E(Y)$, é positiva quando as duas variáveis tendem a estar, ao mesmo tempo, acima ou abaixo de suas médias. A correlação, $\rho=\Cov(X,Y)/\sqrt{\Var(X)\Var(Y)}$, reescreve a covariância em uma escala entre $-1$ e $1$. O termo $2\Cov(X,Y)$ é o motivo pelo qual os erros-padrão da monografia são agrupados por município, uma vez que os erros de janeiro e de fevereiro de uma mesma cidade não são independentes.
+
+\begin{caixa}\textbf{Independência, média condicional e covariância.} Se $X$ e $Y$ são independentes, conhecer $X$ não altera a média de $Y$, isto é, $\E(Y\mid X)=\E(Y)$, o que implica $\Cov(X,Y)=0$. As implicações contrárias não valem. Se $X$ assume $-1$, $0$ e $1$ com igual probabilidade e $Y=X^2$, a covariância é zero, embora $Y$ seja inteiramente determinado por $X$.\end{caixa}
+
+\section{Esperança condicional}
+A expressão $\E(Y\mid X=x)$ se lê como a média de $Y$ entre os casos em que $X$ é igual a $x$. Por exemplo, $\E(Y_{mt}\mid S_{mt}=1)$ é a taxa média de internações nos municípios-mês que estão na cauda seca. Considerada para todos os valores de $X$, ela é a \textbf{função de esperança condicional}, o objeto que uma regressão busca descrever. A \textbf{lei das expectativas iteradas} afirma que a média das médias condicionais, ponderada pela frequência de cada grupo, é igual à média geral,
+\[
+ \E(Y)=\E[\E(Y\mid X)].
+\]
+Dela decorrem dois resultados empregados ao longo de todo o guia. Definido o erro como a distância entre o valor observado e a média condicional, $\varepsilon=Y-\E(Y\mid X)$, tem-se $\E(\varepsilon\mid X)=0$ por construção e, para qualquer função $g$, $\E[g(X)\varepsilon]=\E[g(X)\E(\varepsilon\mid X)]=0$. Em palavras, o que sobra depois de retirada a média condicional não possui relação com nenhuma função de $X$. Além disso, vale a decomposição
+\[
+ \Var(Y)=\underbrace{\E[\Var(Y\mid X)]}_{\text{dentro dos grupos}}+\underbrace{\Var[\E(Y\mid X)]}_{\text{entre os grupos}} .
+\]
+Se os grupos são os municípios, o primeiro termo mede o quanto a taxa oscila ao longo do tempo em uma mesma cidade e o segundo, o quanto as cidades diferem entre si. A estratégia empírica da monografia utiliza somente o primeiro.
+\begin{exemplo}{Média da região a partir de dois grupos.}
+Na monografia, 11,6\% dos municípios-mês estão na cauda seca. Suponha que a taxa média fosse de 16 internações por 100 mil habitantes na cauda seca e de 14 nos demais meses. A média geral seria $0{,}116\times16+0{,}884\times14\simeq14{,}23$. As duas taxas são fictícias e a comparação direta entre elas não seria o efeito da seca, pois os municípios mais secos podem diferir dos demais por outras razões.
+\end{exemplo}
+\noindent Há, ademais, duas afirmações semelhantes que não se confundem. O resíduo de uma regressão não possui correlação com os regressores \emph{por construção}, em qualquer amostra. Já a condição $\E(\varepsilon\mid X)=0$ para o erro de um modelo \emph{causal} é uma hipótese sobre o mundo, que não se demonstra pelo fato de os desvios em relação à média somarem zero. A estratégia de identificação consiste em justificar essa hipótese.
+
+\section{As distribuições que aparecem no trabalho}
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Distribuição & Média & Variância & Onde aparece\\\midrule
+Bernoulli$(p)$ & $p$ & $p(1-p)$ & indicador de cauda seca\\
+Binomial$(n,p)$ & $np$ & $np(1-p)$ & meses secos entre $n$ independentes\\
+Poisson$(\lambda)$ & $\lambda$ & $\lambda$ & contagem de internações\\
+Binomial negativa & $\lambda$ & $\lambda+\lambda^2/r$ & contagem superdispersa\\
+Normal$(\mu,\sigma^2)$ & $\mu$ & $\sigma^2$ & aproximação dos estimadores\\
+$\chi^2_q$ & $q$ & $2q$ & testes de Wald\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection*{Da binomial à Poisson}
+Divida o mês em $n$ instantes e suponha que, em cada um deles, ocorra uma internação com probabilidade $\lambda/n$, de modo independente. A probabilidade de haver $c$ internações no mês é, então, a de uma binomial e, à medida que os instantes se tornam mais curtos,
+\[
+ \Pr(C=c)=\binom{n}{c}\Big(\frac{\lambda}{n}\Big)^c\Big(1-\frac{\lambda}{n}\Big)^{n-c}
+ \xrightarrow[n\to\infty]{}\frac{e^{-\lambda}\lambda^c}{c!},
+\]
+porque $n(n-1)\cdots(n-c+1)/n^c\to1$ e $(1-\lambda/n)^n\to e^{-\lambda}$. A constante $\lambda$ é, portanto, o número esperado de internações no mês. A derivação também explicita o que o modelo supõe, pois, em um surto de diarreia, um caso aumenta a chance do seguinte e a independência deixa de valer.
+\begin{exemplo}{Zeros em um município pequeno.}
+Uma cidade de 7 mil habitantes com a taxa média do painel, de 14,3 por 100 mil, espera $\lambda=0{,}07\times14{,}3\simeq1$ internação por mês. A probabilidade de um mês sem nenhuma internação é $e^{-1}\simeq36{,}8\%$. Um zero, dessa forma, não indica ausência de risco, o que ajuda a compreender por que 57,0\% dos municípios-mês do painel não registram internações.
+\end{exemplo}
+
+\subsection*{Por que aparece superdispersão}
+Na Poisson, a variância é igual à média. Os municípios, contudo, possuem médias diferentes. Suponha que, dado o valor de $\Lambda$, a contagem $C$ seja Poisson, mas que $\Lambda$ varie entre os municípios, com $\E(\Lambda)=\lambda$. Pela decomposição da variância,
+\[
+ \Var(C)=\E(\Lambda)+\Var(\Lambda)=\lambda+\Var(\Lambda)\ge\lambda.
+\]
+A variância total soma a oscilação própria da Poisson à diferença entre os municípios, de modo que supera a média. Esse fenômeno se denomina superdispersão e, se $\Lambda$ seguir uma distribuição gama, a mistura é a binomial negativa. Como se discute no capítulo \ref{fmv}, a superdispersão não invalida a regressão de Poisson para a média, desde que a incerteza seja calculada de outra maneira.
+
+\subsection*{A normal e as distribuições derivadas}
+Se $X\sim N(\mu,\sigma^2)$, então $Z=(X-\mu)/\sigma\sim N(0,1)$, ou seja, $Z$ conta a quantos desvios-padrão $X$ está de sua média. A função $\Phi(z)$ é a probabilidade acumulada da normal padrão, com $\Phi(1{,}645)=0{,}95$, $\Phi(1{,}96)=0{,}975$ e $\Phi(2{,}576)=0{,}995$. Ainda, $\Phi(-1{,}5)\simeq0{,}067$, isto é, em uma normal padrão, 6,7\% dos meses estariam na cauda seca. A frequência observada de 11,6\% é maior porque o índice foi calibrado entre 1981 e 2025, enquanto a amostra cobre somente os anos mais secos, a partir de 2009.
+
+A soma dos quadrados de $q$ normais padrão independentes segue uma \textbf{qui-quadrado} com $q$ graus de liberdade, $\chi^2_q$, a distribuição empregada no teste de Wald (seção \ref{wald}). A razão $Z/\sqrt{\chi^2_q/q}$, com numerador e denominador independentes, segue uma $t$ com $q$ graus de liberdade, enquanto a razão entre duas qui-quadrado independentes, cada uma dividida por seus graus de liberdade, segue uma $F$. Com muitos graus de liberdade, a $t$ se aproxima da normal.
+
+\section{O que acontece quando a amostra cresce}
+A \textbf{lei dos grandes números} afirma que a média de observações independentes e identicamente distribuídas, com esperança finita, se aproxima da média populacional $\mu$ à medida que a amostra cresce. O \textbf{teorema central do limite} descreve a dispersão em torno desse valor, pois, se a variância $\sigma^2$ é finita,
+\[
+ \sqrt{n}\,(\bar X-\mu)\xrightarrow{d}N(0,\sigma^2),
+\]
+em que a seta com a letra $d$ se lê como ``converge em distribuição para''. Dessa forma, $\bar X$ é aproximadamente normal, com média $\mu$ e variância $\sigma^2/n$, qualquer que seja a distribuição de origem. É por essa razão que se pode empregar o valor crítico de 1,96 ainda que as taxas de internação sejam assimétricas e com muitos zeros. Sob dependência fraca, a exemplo daquela que diminui com o tempo ou com a distância, os dois resultados se mantêm, mas a variância da média passa a incluir as covariâncias.
+
+\subsection*{O limite em probabilidade}\label{plim}
+A notação $\operatorname{plim}\widehat\theta=\theta$ se lê como ``o limite em probabilidade de $\widehat\theta$ é $\theta$''. Ela significa que, para qualquer distância $d>0$, por menor que seja, a probabilidade de a estimativa estar a mais do que $d$ do parâmetro tende a zero quando a amostra cresce,
+\[
+ \operatorname{plim}\widehat\theta=\theta
+ \quad\Longleftrightarrow\quad
+ \lim_{n\to\infty}\Pr\big(|\widehat\theta-\theta|>d\big)=0\ \text{ para todo } d>0 .
+\]
+Quando isso ocorre, o estimador é \textbf{consistente}. O conceito difere do de esperança, visto que $\E(\widehat\theta)$ é a média do estimador entre amostras de um mesmo tamanho, enquanto o $\operatorname{plim}$ é o valor em torno do qual ele se concentra em uma amostra cada vez maior.
+
+O $\operatorname{plim}$ é preferido em muitas demonstrações porque atravessa operações que a esperança não atravessa. Se $\operatorname{plim}A=a$ e $\operatorname{plim}B=b\neq0$, então $\operatorname{plim}(A/B)=a/b$, ao passo que, em geral, $\E(A/B)\neq\E(A)/\E(B)$. Como o coeficiente de uma regressão simples é uma razão entre a covariância e a variância amostrais, tem-se
+\[
+ \operatorname{plim}\widehat\beta_1=\frac{\operatorname{plim}\widehat{\Cov}(x,y)}{\operatorname{plim}\widehat{\Var}(x)}=\frac{\Cov(x,y)}{\Var(x)} .
+\]
+\begin{exemplo}{O que cresce na monografia?}
+Suponha que um efeito verdadeiro seja de 1,5 internação e que o erro-padrão seja de 0,5 com 760 municípios. Se fosse possível observar quatro vezes mais municípios comparáveis, o erro-padrão cairia aproximadamente pela metade, para 0,25, e as estimativas se concentrariam em torno de $\operatorname{plim}\widehat\phi$. Se houver uma variável omitida, contudo, elas se concentrariam em torno de um valor diferente de 1,5. Uma amostra maior reduz a imprecisão, mas não corrige o viés.
+\end{exemplo}
+
+\subsection*{O método delta}
+O \textbf{método delta} transporta a incerteza de um estimador para uma transformação dele. Se $\widehat\theta$ é aproximadamente $N(\theta,V)$ e $g$ é diferenciável, a expansão de primeira ordem $g(\widehat\theta)\approx g(\theta)+g'(\theta)(\widehat\theta-\theta)$ implica uma variância de $[g'(\theta)]^2V$. Em palavras, o erro-padrão da transformação é o erro-padrão original multiplicado pela inclinação da função naquele ponto.
+\begin{exemplo}{O erro-padrão da variação percentual no PPML.}
+O estimador de Poisson da monografia resultou em $\widehat\beta=0{,}040$, com erro-padrão de $0{,}045$. A variação percentual é $g(\beta)=100(e^\beta-1)$, isto é, 4,08\%, e a sua derivada é $100e^{0{,}040}\simeq104{,}1$. O erro-padrão da variação percentual é, então, de $104{,}1\times0{,}045\simeq4{,}7$ pontos percentuais.
+\end{exemplo}

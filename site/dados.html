@@ -1,0 +1,14 @@
+<p>Os programas estão no <a href="https://github.com/ocaiocoutinho/seca-saude-amazonia/tree/main/codigos">repositório</a>, em pastas numeradas pela ordem de execução. A coleta e a montagem do painel foram feitas em Python e as estimações, em Stata.</p>
+<div class="tab"><table><thead><tr><th class="l">Informação</th><th class="l">Fonte</th><th class="l">Detalhe</th></tr></thead><tbody>
+<tr><td class="l">Internações e gastos hospitalares</td><td class="l">SIH/SUS, Base dos Dados</td><td class="l">Município de residência e mês, pelo diagnóstico principal (A00 a A09)</td></tr>
+<tr><td class="l">Internações por idade</td><td class="l">SIH/SUS, Base dos Dados</td><td class="l">Quatro faixas, de 0 a 4, 5 a 14, 15 a 64 e 65 anos ou mais, sem estimação própria na monografia</td></tr>
+<tr><td class="l">Casos de diarreia aguda</td><td class="l">SIVEP-DDA, Ministério da Saúde</td><td class="l">Casos notificados por semana epidemiológica</td></tr>
+<tr><td class="l">Leptospirose e óbitos</td><td class="l">SINAN e SIM, Ministério da Saúde</td><td class="l">Desfechos de comparação</td></tr>
+<tr><td class="l">Balanço hídrico</td><td class="l">TerraClimate</td><td class="l">Precipitação e evapotranspiração em grade de cerca de 4 km, base do SPEI-6</td></tr>
+<tr><td class="l">Cota dos rios</td><td class="l">ANA</td><td class="l">Leituras das estações fluviométricas</td></tr>
+<tr><td class="l">População, renda, água e saneamento</td><td class="l">IBGE</td><td class="l">Censos de 2010 e 2022</td></tr>
+<tr><td class="l">Planos privados de saúde</td><td class="l">ANS</td><td class="l">Beneficiários em dezembro de 2010</td></tr>
+</tbody></table></div>
+<p>As bases são públicas e não foram copiadas para o repositório em razão do tamanho. A pasta <a href="https://github.com/ocaiocoutinho/seca-saude-amazonia/tree/main/dados">dados</a> descreve os arquivos esperados e a <a href="mono-3.html">apresentação do capítulo 3</a> detalha a construção das variáveis.</p>
+<h3>Reprodução</h3>
+<p>O painel reúne 760 municípios e 204 meses, de janeiro de 2009 a dezembro de 2025, ou 155.040 observações. As estimações utilizam os pacotes reghdfe e ppmlhdfe, do Stata. A leitura das bases no BigQuery exige um projeto próprio do Google Cloud.</p>

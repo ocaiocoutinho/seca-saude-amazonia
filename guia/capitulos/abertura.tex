@@ -1,0 +1,46 @@
+% A fotografia vem da capa das notas de Econometria enviadas.
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=south,inner sep=0pt] at (current page.south)
+ {\includegraphics[width=\paperwidth,trim=0 0 0 447bp,clip]{figuras/capa-azul.jpg}};
+\fill[oliva] (current page.north west) rectangle ([yshift=-9.2mm]current page.east);
+\node[anchor=west,inner sep=0pt,text=white] at ([xshift=12.5mm,yshift=-60mm]current page.north west)
+ {\fontfamily{phv}\selectfont\large\textls[120]{CAIO G. V. COUTINHO}};
+\node[anchor=west,inner sep=0pt,text=white] at ([xshift=12mm,yshift=-80mm]current page.north west)
+ {\fontfamily{phv}\selectfont\fontsize{40}{42}\selectfont\textls[130]{ECONOMETRIA}};
+\node[anchor=west,inner sep=0pt,text=white] at ([xshift=12.5mm,yshift=-98mm]current page.north west)
+ {\fontfamily{phv}\selectfont\Large\textls[65]{SECA E INTERNAÇÕES NA AMAZÔNIA LEGAL}};
+\node[anchor=west,inner sep=0pt,text=white] at ([xshift=12.5mm,yshift=-113mm]current page.north west)
+ {\fontfamily{phv}\selectfont\large\textls[70]{GUIA DE ESTUDO DA MONOGRAFIA}};
+\end{tikzpicture}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=west,inner sep=0pt,text=white] at ([xshift=12.5mm,yshift=-127mm]current page.north west)
+ {\fontfamily{phv}\selectfont\small\textls[70]{FUNDAMENTOS, MODELO, ESTIMAÇÃO E LITERATURA}};
+\end{tikzpicture}
+\null\clearpage\thispagestyle{empty}
+\begin{center}\large\textbf{Econometria aplicada à monografia}\end{center}
+\medskip
+Este guia acompanha a monografia \emph{Seca, abastecimento de água e internações por doenças infecciosas intestinais na Amazônia Legal}. Ele parte dos conceitos de probabilidade e de econometria, passa pelas derivações do modelo teórico e chega à leitura de cada resultado, de modo que o texto possa ser compreendido por quem ainda não conhece os métodos empregados. As aplicações utilizam os números da versão de 26 de dezembro de 2026. Os exemplos com municípios A e B são fictícios.
+
+\section*{Organização}
+Os capítulos F1 a F7 apresentam os fundamentos e a literatura. Os capítulos 1 e 2 tratam do modelo teórico, cujas equações (2.1) a (2.9) recebem os mesmos números nos dois textos, e os capítulos 3 a 10, da estimação. Em seguida, há um estudo dirigido com resoluções, um conjunto de perguntas e respostas e as fichas das obras.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.24\linewidth}p{.69\linewidth}@{}}
+\toprule
+\textbf{Capítulos} & \textbf{Questão tratada}\\\midrule
+\ref{fprob} e \ref{fmv} & A passagem de uma distribuição de Poisson com média fixa para uma média que depende da seca e da população\\[4pt]
+\ref{freg} e \ref{fcausal} & O que resta da seca após a retirada dos efeitos fixos e por que a cobertura de rede aparece somente na interação\\[4pt]
+\ref{freg} e \ref{ftempo} & Como a matriz de variância se altera quando um município contribui com 204 meses\\[4pt]
+\ref{finf} & O teste de Wald, os intervalos de confiança e o tipo de erro que se deseja limitar ao examinar onze desfechos\\[4pt]
+\ref{fcausal} e \ref{ftempo} & A comparação entre entradas e saídas da seca e a relação entre o índice futuro e o presente\\[4pt]
+\ref{flit} & O que os outros estudos mostraram e o que a monografia acrescenta\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Notação}
+Um vetor de coeficientes é indicado por $\beta$ e a sua estimativa, por $\widehat\beta$. O erro é $\varepsilon$ e o resíduo, $\widehat\varepsilon$. O índice $m$ identifica o município, $t$, o mês, e $s(m)$, o estado. $\E(\cdot)$ é a esperança, $\Var(\cdot)$, a variância, e $\EP(\cdot)$, o erro-padrão. Nas tabelas, o erro-padrão aparece entre parênteses.
+
+O texto também está disponível em \href{https://ocaiocoutinho.github.io/seca-saude-amazonia/}{ocaiocoutinho.github.io/seca-saude-amazonia}, com busca e marcação de trechos.
+
+{\hypersetup{linkcolor=black}\linespread{1.07}\selectfont\tableofcontents}

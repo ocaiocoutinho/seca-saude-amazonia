@@ -1,0 +1,41 @@
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{8pt}\setlength{\LTpost}{8pt}\setlength{\LTcapwidth}{15.5cm}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}m{7.95cm}>{\centering\arraybackslash}m{1.81cm}>{\centering\arraybackslash}m{1.14cm}>{\centering\arraybackslash}m{1.50cm}>{\centering\arraybackslash}m{1.98cm}@{}}
+\caption{\label{tab:canais}Incidência ou acesso: canais do efeito sobre as internações.}\\[0.15cm]
+\hline
+Desfecho & Coef. & EP & Média & Observações \\
+\hline
+\endfirsthead
+\caption[]{Incidência ou acesso: canais do efeito sobre as internações (conclusão).}\\[0.15cm]
+\hline
+Desfecho & Coef. & EP & Média & Observações \\
+\hline
+\endhead
+\multicolumn{5}{r}{\footnotesize (continua)}\\
+\endfoot
+\multicolumn{5}{@{}p{15.5cm}@{}}{\footnotesize Fonte: Elaboração própria com dados do SIH/SUS, do SIM, do SIVEP-DDA, do IBGE e do TerraClimate. Nota: cada linha é uma regressão na \textit{dummy} de cauda seca; taxas por 100 mil habitantes. $^{a}$ Municípios-mês com ao menos 20 casos de DDA, razão winsorizada no percentil 99. $^{b}$ Interação com a \textit{dummy} de município sem estabelecimento de saúde em 2009-2012 (231 dos 760); o efeito principal da cauda seca nessa regressão é 1,330 (0,632). $^{c}$ Municípios-mês com ao menos uma internação A00-A09. $^{d}$ 2009-2024. Efeitos fixos de município e de UF $\times$ mês; erros-padrão agrupados por município entre parênteses. $^{*}$ $p<0{,}10$; $^{**}$ $p<0{,}05$; $^{***}$ $p<0{,}01$.}\\
+\endlastfoot
+\multicolumn{5}{l}{\textit{A. Internação por caso notificado}} \\*
+Internações A00-A09 por 100 casos de DDA$^{a}$ & 0,857$^{***}$ & (0,288) & 7,492 & 87.684 \\
+Internações A00-A09, amostra do DDA & 1,753$^{***}$ & (0,522) & 14,361 & 149.053 \\
+Internações A00-A09, controlando casos de DDA & 1,726$^{***}$ & (0,523) & 14,361 & 149.053 \\
+\hline
+\multicolumn{5}{l}{\textit{B. Onde a internação ocorre (todas as causas)}} \\*
+Fluxo líquido (internações ocorridas - de residentes) & -0,525 & (3,245) & -195,413 & 155.040 \\
+Parcela de residentes internada no próprio município & -0,004 & (0,008) & 0,557 & 143.765 \\
+Idem, municípios com estabelecimento próprio & 0,005 & (0,011) & 0,746 & 105.193 \\
+Cauda seca $\times$ sem estabelecimento próprio (A00-A09)$^{b}$ & 0,595 & (0,711) & 14,300 & 155.040 \\
+\hline
+\multicolumn{5}{l}{\textit{C. Gravidade das internações A00-A09$^{c}$}} \\*
+Permanência média (dias) & -0,020 & (0,054) & 3,228 & 66.709 \\
+Valor por internação (R\$) & -13,67 & (8,53) & 605,85 & 66.709 \\
+Parcela com gasto em UTI & -0,003 & (0,002) & 0,015 & 66.709 \\
+\hline
+\multicolumn{5}{l}{\textit{D. Oferta e óbitos}} \\*
+Estabelecimentos que reportam internações & -0,123$^{***}$ & (0,040) & 9,667 & 155.040 \\
+Idem, municípios com estabelecimento próprio & -0,231$^{***}$ & (0,055) & 11,508 & 107.916 \\
+Óbitos SIM menos óbitos hospitalares$^{d}$ & -0,485 & (0,316) & 28,926 & 145.920 \\
+Óbitos por infecção intestinal (SIM)$^{d}$ & 0,013 & (0,018) & 0,210 & 145.920 \\
+\hline
+\end{longtable}}

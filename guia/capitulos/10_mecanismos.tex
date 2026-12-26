@@ -1,0 +1,61 @@
+\aula{Como confrontar o modelo com os resultados}
+\section{Incidência, acesso ou decisão de internar?}
+A equação \eqref{adm} permite que as internações cresçam com a doença, com a probabilidade de internar um doente ou com a cobertura do registro público. A comparação com as notificações sentinela procura distinguir essas possibilidades.
+\grafico{.89}{F5_6_sih_dda.pdf}{Figura 15 da monografia. Cada série é expressa em percentual da própria média e tem a faixa neutra como referência.}
+\noindent\textbf{Primeira comparação.} Na especificação de cauda seca, os casos semanais de DDA apresentam coeficiente 1,025 e EP de 1,301. Na amostra em que a vigilância está disponível, a estimativa para internações é 1,753. Ao controlar os casos, passa a 1,726. Um desfecho é semanal e o outro mensal. Subtrair diretamente seus coeficientes não mediria uma diferença de riscos.
+
+\medskip\noindent\textbf{Segunda comparação.} A razão de internações por 100 casos notificados cresce 0,857 sobre média de 7,492, aproximadamente 11,4\%. A análise exige ao menos 20 casos e limita a razão no percentil 99. Essa última operação, a winsorização superior, substitui valores acima do corte pelo próprio corte. Diminui a influência de extremos, sem resolver todos os problemas de um denominador variável.
+
+\medskip\noindent\textbf{Terceira comparação.} Não se observa aumento claro na permanência média, no gasto por internação ou no uso de UTI. O número de estabelecimentos que reportam internações diminui em 0,123, com EP de 0,040. Uma expansão generalizada de registros parece uma explicação insuficiente.
+
+\begin{caixa}\textbf{Por que falar em indício?} A rede sentinela não acompanha necessariamente os mesmos indivíduos que chegam ao hospital. Uma mudança de cobertura pode alterar a razão. Além disso, controlar os casos pode bloquear parte do próprio efeito da seca se eles forem um mediador. A estabilidade do coeficiente é um diagnóstico. Ela não identifica, por si só, um efeito causal direto sobre a decisão de internar.\end{caixa}
+\origem{Seção 5.6 e Tabelas 13 e 14. A estimativa ponderada de DDA é 2,512, com $p=0{,}043$. A conclusão precisa mencionar a sensibilidade à ponderação.}
+
+\section{Falsificações, especificações alternativas e gasto}
+O placebo pergunta se algo que não deveria acompanhar o mecanismo também se move na seca. Um aumento amplo de registros hospitalares poderia elevar inclusive procedimentos programados. A Tabela 10 inclui cauda seca e cauda úmida simultaneamente. O grupo de referência passa a excluir ambas.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrp{.43\linewidth}@{}}
+\toprule
+Desfecho & Seca & Úmida & O que a comparação sugere\\\midrule
+Infecções intestinais & 1,527 & 0,123 & Aumento concentrado na seca.\\
+Eletivas & $-3{,}129$ & 1,130 & Sem expansão geral dos procedimentos.\\
+Respiratórias & $-0{,}079$ & 0,193 & Pouco sinal de alta simultânea.\\
+Leptospirose & $-0{,}157$ & 0,288 & Sinais opostos, com incerteza.\\\bottomrule
+\end{tabular}
+\end{center}
+Uma seca também pode dificultar viagens para procedimentos eletivos. Por isso, o placebo é informativo sobre a hipótese de expansão geral, mas não exclui qualquer alteração de acesso. Os números da leptospirose aqui diferem da Tabela 8 porque a categoria de referência mudou.
+
+\subsection*{O que se perde ao controlar mais?}
+O efeito da cauda seca cai para 0,786 (EP de 0,365) com tendências lineares municipais e para 0,881 (EP de 0,677) com bacia de nível 3 por mês. Absorver trajetórias próprias ou choques de áreas menores pode reduzir confundimento e eliminar variação informativa da seca. Trocar SPEI-6 por SPEI-12 ou SPEI-24 muda a duração do déficit medido. As estimativas são 1,085 e 0,340, com erros-padrão 0,768 e 0,856, respectivamente.
+
+Na Tabela 17, incluindo os dois indicadores no mesmo modelo, o coeficiente da seca meteorológica é 1,731 (EP de 0,585) e o da cota muito baixa é 0,371 (EP de 0,853). O primeiro mantém associação condicional. Navegabilidade e disponibilidade de água são medidas imperfeitas e relacionadas. A regressão não separa perfeitamente os mecanismos físicos.
+
+\subsection*{Da taxa de gasto aos reais do período}
+O gasto por infecções intestinais aumenta R\$ 810,36 por 100 mil habitantes em um mês de cauda seca. Aplicar o mesmo acréscimo a todos os municípios expostos implica
+\[
+ \widehat G=\sum_{m,t}S_{mt}\frac{P_{mt}}{100\,000}\,810{,}36.
+\]
+Uma cidade de 25 mil habitantes exposta por dois meses contribuiria com R\$ 405,18. O trabalho reporta cerca de R\$ 4,5 milhões no período. O total depende da extrapolação de um efeito comum e pode ser superestimado se o efeito for menor em cidades populosas.
+
+\begin{caixa}\textbf{Dois limites distintos.} O gasto hospitalar cobre apenas parte dos custos sociais descritos em \eqref{envelope}. Isso não garante que o valor agregado estimado seja um limite inferior numérico rigoroso do custo social. A estimativa fiscal também tem incerteza e pode sofrer viés de agregação.\end{caixa}
+\origem{Tabelas 10, 11, 17 e 18. Valores monetários em reais de 2026.}
+
+
+
+\section{Como separar o que os resultados conseguem mostrar}\label{lig10}
+\noindent\textbf{Duas histórias podem produzir a mesma taxa.} Volte a \eqref{adm}. Se $A$, $R$, $\sigma$ e $H$ forem positivos, a transformação em logaritmos do modelo de probabilidades fornece a identidade exata
+\[
+ \ln(A_1/A_0)=\ln(R_1/R_0)+\ln(H_1/H_0)+\ln(\sigma_1/\sigma_0).
+\]
+Para ilustrar, mantenha $\sigma$ fixa. Um aumento de 10\% em $R$ e nenhum em $H$ gera a mesma razão de internações que um aumento de 10\% em $H$ com $R$ fixo. Se $R$ subir 20\% e $H$ cair 10\%, o produto será $1{,}2\times0{,}9=1{,}08$. A conta vale para os componentes do modelo, sem tomar log dos zeros observados no SIH.
+
+\subsection*{Dois mecanismos que atuam na mesma direção ou se compensam}
+\noindent\textbf{Qualidade e disponibilidade.} \fonte{32}{Stanke et al.} e \fonte{56}{Rufino et al.} ajudam a pensar em troca de fonte. Os trabalhos de \fonte{9}{Costa et al.} e \fonte{31}{de Sousa et al.} motivam a distinção entre infraestrutura e acesso à água subterrânea. A ausência de alta durante a seca em \fonte{26}{Lee et al.} ajuda a evitar uma previsão universal.
+
+\medskip\noindent\textbf{Acesso ao hospital.} \fonte{50}{Marengo et al.} e \fonte{san}{dos Santos et al.} descrevem barreiras relacionadas ao isolamento. \fonte{13}{del Valle} mostra a importância da infraestrutura médica em outro contexto. A razão de internações por casos notificados cresce 0,857 sobre 7,492. Essa variação de 11,4\% pode refletir mudanças nos casos que chegam à vigilância ou aos hospitais. As duas fontes não acompanham necessariamente as mesmas pessoas.
+
+
+
+\noindent\textbf{Gasto e bem-estar.} \fonte{27}{Malpartida e Guembes} mostram que o gasto das famílias pode cair depois de um choque. Isso pode coexistir com aumento de necessidades não atendidas. Da mesma forma, os R\$ 4,5 milhões calculados na monografia são uma extrapolação fiscal. A defesa privada e o tempo perdido, descritos na seção \ref{lig2}, ficam fora da conta, de modo que o gasto público é uma parcela mensurada do custo.
+

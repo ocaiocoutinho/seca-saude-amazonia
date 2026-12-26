@@ -1,0 +1,126 @@
+\aula{Do erro-padrão aos testes conjuntos}\label{infer}
+\section{Reconstrução de uma linha da Tabela 8}
+Mesmo que a regressão esteja corretamente especificada, outros choques locais teriam produzido outro $\widehat\phi$. O erro-padrão estima a dispersão desse estimador em repetições do processo que gerou os dados. A coluna de desvio-padrão das estatísticas descritivas, por sua vez, mede a dispersão das próprias observações.
+
+Se desejamos testar $H_0:\phi=0$ contra $H_1:\phi\ne0$, medimos a distância entre o coeficiente e zero em unidades de erro-padrão. Para o desfecho principal,
+\begin{equation}
+ t_{\text{obs}}=\frac{\widehat\phi-0}{\EP(\widehat\phi)}
+ =\frac{1{,}528}{0{,}512}=2{,}984.
+\end{equation}
+O valor-$p$ bilateral é a probabilidade, sob a nula e os demais pressupostos do teste, de uma estatística tão distante de zero quanto a observada ou mais. Na aproximação normal, $2[1-\Phi(2{,}984)]\simeq0{,}0028$. A tabela reporta $0{,}003$. Esse número não dá a probabilidade de a hipótese nula ser verdadeira.
+
+Invertendo a regra de rejeição, obtemos o conjunto de valores $\phi_0$ que não seriam rejeitados a 5\% em um teste bilateral com valor crítico 1,96,
+\[
+ \left|\frac{1{,}528-\phi_0}{0{,}512}\right|\leq 1{,}96
+ \quad\Longleftrightarrow\quad
+ 0{,}524\leq\phi_0\leq2{,}532.
+\]
+Em repetições do desenho, sob os pressupostos, intervalos construídos dessa forma cobririam o parâmetro em aproximadamente 95\% das vezes. O intervalo dá uma noção da precisão que se perde ao mostrar apenas as estrelas.
+
+\begin{exemplo}{Que aumento ainda cabe nos dados de vigilância?}
+Para os casos semanais de doença diarreica aguda por 100 mil habitantes, temos $\widehat\phi=1{,}025$, $\EP=1{,}301$ e $p=0{,}431$. Assim,
+\[
+ 1{,}025\pm1{,}96(1{,}301)=[-1{,}525\,;\,3{,}575].
+\]
+Um aumento de três casos na taxa semanal é compatível com o intervalo. Afirmar que a incidência permaneceu idêntica exigiria mais informação. Para defender equivalência prática, seria preciso definir antes uma margem pequena e mostrar precisão suficiente para descartar efeitos relevantes.
+\end{exemplo}
+\section{Por que 155.040 linhas não são 155.040 sorteios?}
+Uma falha de registro em A pode durar dois meses. Se os dois resíduos se movem juntos, a variância de sua soma inclui $2\Cov(\varepsilon_{A1},\varepsilon_{A2})$. A conta que impõe independência descarta esse termo. Por exemplo, com variâncias unitárias e correlação $0{,}6$, a variância da soma é $3{,}2$ em vez de 2. É esse tipo de produto cruzado que a correção por agrupamento procura recuperar.
+\origem{Tabelas 8 e 13. Neste guia, os intervalos calculados à mão usam 1,96 e números publicados arredondados.}
+\ler{Veja \fonte{6}{Bertrand et al.} sobre persistência e \fonte{7}{Cameron e Miller} sobre o que o agrupamento permite. O cálculo com pares está na seção \ref{lig5}.}
+
+\section{Agrupamento municipal, bacias e Conley}
+Retome a equação \eqref{fwl}. Substituindo $\widetilde Y$ pela expressão do modelo, obtemos
+\[
+ \widehat\phi-\phi=\frac{\sum_m\sum_t\widetilde S_{mt}\varepsilon_{mt}}{\sum_{mt}\widetilde S_{mt}^2}.
+\]
+Defina a contribuição do município por $g_m=\sum_t\widetilde S_{mt}\widehat \varepsilon_{mt}$. Se os municípios forem independentes entre si e houver muitos grupos, a estimativa agrupada da variância, omitindo fatores de correção de amostra finita, é
+\begin{equation}
+ \widehat{\Var}_{\mathrm{mun}}(\widehat\phi)=
+ \frac{\sum_m g_m^2}{(\sum_{mt}\widetilde S_{mt}^2)^2}.
+\end{equation}
+Para enxergar o que mudou, escreva $a_t=\widetilde S_{mt}\widehat \varepsilon_{mt}$ dentro de um município. Então $(\sum_t a_t)^2=\sum_t a_t^2+2\sum_{t<j}a_ta_j$. Somar antes de elevar ao quadrado preserva os produtos entre meses do mesmo município. A versão robusta apenas à heterocedasticidade utiliza só a soma de quadrados individuais.
+
+\textbf{A ameaça espacial.} Um rio pode atravessar municípios. Agrupar por bacia permite dependência dentro desse grupo. A alternativa de Conley considera pares próximos segundo distâncias geográficas e temporais. Para visualizar os pesos de um corte uniforme no espaço e de Bartlett no tempo, uma convenção com horizonte $L$ é
+\[
+ w_{mt,nv}=\indic\{d_{mn}\leq d_0\}
+ \max\left\{0,1-\frac{|t-v|}{L+1}\right\}.
+\]
+Com $d_0=250$ km e $L=12$, duas observações a 80 km e seis meses de distância têm peso $7/13$ nessa convenção. A 300 km, o peso é zero. Os pesos incidem nos produtos que estimam a covariância. A monografia também usa horizonte de dois anos no painel anual.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Inferência da Tabela 11 & Coeficiente & EP & $|t|$ aproximado\\\midrule
+Município & 1,528 & 0,512 & 2,98\\
+Bacia & 1,528 & 0,478 & 3,20\\
+Conley, 100 km & 1,528 & 0,484 & 3,16\\
+Conley, 250 km & 1,528 & 0,479 & 3,19\\
+Conley, 500 km & 1,528 & 0,485 & 3,15\\\bottomrule
+\end{tabular}
+\end{center}
+\banca{Se Conley permite correlação espacial, por que o erro-padrão caiu?}{A correção espacial muda os pares incluídos e trunca a dimensão temporal. Os produtos cruzados podem ter ambos os sinais. Nesta aplicação, agrupar por município produziu o maior erro-padrão entre as alternativas exibidas. A ordem pode se inverter em outros dados.}
+\noindent\textbf{Distinção central.} O efeito fixo ajusta a média. O agrupamento ajusta a incerteza. A persistência do SPEI torna importante examinar a dependência dos erros, mas a autocorrelação do regressor, sozinha, não demonstra autocorrelação dos resíduos.
+\origem{Seção 4.3 e Tabela 11. A matriz de variância é deduzida no capítulo \ref{freg}.}
+\ler{O texto integral de \fonte{40}{Conley} fundamenta a ponderação espacial. As distâncias e a extensão ao tempo são escolhas da aplicação.}
+
+
+\section{Quando a pergunta exige um teste de Wald}
+Cada barra da Figura 11 compara uma faixa com a neutra. A pergunta “o efeito extremo é maior que o severo?” envolve dois parâmetros estimados na mesma regressão. Comecemos pela igualdade bilateral,
+\[
+ H_0:\beta_E-\beta_S=0,\qquad
+ \widehat d=2{,}651-1{,}948=0{,}703.
+\]
+A regra para a variância de uma diferença é
+\begin{equation}\label{dif}
+ \widehat{\Var}(\widehat d)=\widehat{\Var}(\widehat\beta_E)
+ +\widehat{\Var}(\widehat\beta_S)-2\widehat{\Cov}(\widehat\beta_E,\widehat\beta_S).
+\end{equation}
+Logo, as duas colunas de erros-padrão, sozinhas, são insuficientes. A seção 5.1 informa $F=0{,}620$ e $p=0{,}433$. Com uma restrição e a mesma matriz de variância, $F=t^2$. Podemos até recuperar o erro-padrão aproximado do contraste,
+\[
+ \EP(\widehat d)\simeq\frac{0{,}703}{\sqrt{0{,}620}}=0{,}893.
+\]
+O intervalo aproximado é $[-1{,}05\,;\,2{,}45]$. A diferença estimada é positiva, mas há pouca precisão para ordenar os efeitos. Agrupar as faixas é uma simplificação útil para examinar os canais. A igualdade exata continua sendo uma hipótese.
+
+\subsection*{Várias restrições simultâneas}
+Escreva a hipótese como $H_0:R\beta=r$. Cada linha de $R$ seleciona uma combinação de coeficientes. Se $\beta=(\beta_E,\beta_S)'$, por exemplo, $R=(1,-1)$ e $r=0$ representam a comparação que acabamos de fazer. Para $J$ restrições independentes e matriz de covariância estimada $\widehat V$, a estatística é
+\[
+ W=(R\widehat\beta-r)'(R\widehat V R')^{-1}(R\widehat\beta-r).
+\]
+Sob condições regulares, $W$ tem distribuição assintótica $\chi^2_J$ sob a nula. Uma apresentação frequente usa $F=W/J$ com graus de liberdade apropriados à inferência. As covariâncias impedem que sete testes isolados substituam automaticamente o teste conjunto.
+
+\begin{exemplo}{Uma reta basta?}
+Inclua o SPEI contínuo e os sete indicadores de faixa na mesma regressão, mantendo os efeitos fixos. A hipótese nula fixa em zero todos os sete coeficientes dos indicadores, deixando livre a inclinação do SPEI. A monografia encontra $F=2{,}03$ e $p=0{,}049$. Há evidência limítrofe a 5\% de informação adicional nas faixas. O teste permite rejeitar essa forma linear restrita, mas não demonstra por si só que a curva seja convexa em todos os pontos.
+\end{exemplo}
+\banca{Qual a diferença entre um teste conjunto e o valor-$q$?}{O teste conjunto dá uma decisão para um conjunto de restrições. O ajuste de multiplicidade orienta quais hipóteses individuais destacar dentro de uma família, controlando um critério de erro para esse conjunto.}
+\origem{Seção 5.1. O capítulo \ref{fdr} desenvolve o segundo problema.}
+
+
+\section{Da covariância espacial aos pesos usados no painel}\label{lig5}
+\noindent\fonte{6}{Bertrand, Duflo e Mullainathan} mostram por que a persistência pode comprometer a inferência convencional. \fonte{7}{Cameron e Miller} explicam a agregação por grupos. \fonte{40}{Conley} parte da possibilidade de dependência entre localidades distintas. Veja como cada hipótese entra na mesma soma.
+
+\subsection*{O ponto de partida é uma identidade}
+Com $a_i=\widetilde S_i\widehat \varepsilon_i$ e $D=\sum_i\widetilde S_i^2$, a forma escalar de uma estimativa de variância com pesos simétricos e $w_{ii}=1$ é
+\[
+ \widehat V=\frac{1}{D^2}\sum_i\sum_j w_{ij}a_i a_j
+ =\frac{1}{D^2}\left(\sum_i a_i^2+2\sum_{i<j} w_{ij}a_i a_j\right).
+\]
+O fator dois vem dos pares $(i,j)$ e $(j,i)$. Considere três linhas com $a=(2,-1,-1)$. As duas primeiras pertencem a A e a terceira a B. Mantenha $D$ fixo para comparar os numeradores.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.45\linewidth}ll@{}}
+\toprule
+Convenção ilustrativa & Conta & Numerador\\\midrule
+Só diagonal & $4+1+1$ & 6\\
+Agrupar por município & $(2-1)^2+(-1)^2$ & 2\\
+Mesmo grupo e pesos $1/2$ nos dois pares entre grupos & $2+2(1/2)(-2+1)$ & 1\\\bottomrule
+\end{tabular}
+\end{center}
+Adicionar pares pode diminuir o resultado. A última linha é uma ilustração algébrica. Na Tabela 11, de fato o erro municipal de 0,512 é maior que o espacial de 0,479 a 250 km. A mudança também altera quais defasagens recebem peso.
+
+\begin{caixa}
+\textbf{Os pesos no artigo original.}\par\smallskip
+Na p. 11, Conley apresenta a média ponderada de autocovariâncias espaciais. Na p. 12, a equação (3.13) e o exemplo de Bartlett são construídos sobre dimensões do espaço. O artigo fundamenta a ideia de pesos por distância. O uso de uma dimensão temporal com horizonte de 12 meses é uma adaptação ao painel.
+\end{caixa}
+
+

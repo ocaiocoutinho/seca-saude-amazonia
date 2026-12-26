@@ -1,0 +1,40 @@
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{8pt}\setlength{\LTpost}{8pt}\setlength{\LTcapwidth}{15.5cm}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}m{6.36cm}>{\centering\arraybackslash}m{1.89cm}>{\centering\arraybackslash}m{1.89cm}>{\centering\arraybackslash}m{1.89cm}>{\centering\arraybackslash}m{2.36cm}@{}}
+\caption{\label{tab:antecipacao}Placebo de antecipação: a seca futura e as internações de hoje.}\\[0.15cm]
+\hline
+ & (1) & (2) & (3) & (4) \\
+Cauda seca em $t+k$ & Base & + SPEI atual & + escada atual & + seis defasagens \\
+\hline
+\endfirsthead
+\caption[]{Placebo de antecipação: a seca futura e as internações de hoje (conclusão).}\\[0.15cm]
+\hline
+ & (1) & (2) & (3) & (4) \\
+Cauda seca em $t+k$ & Base & + SPEI atual & + escada atual & + seis defasagens \\
+\hline
+\endhead
+\multicolumn{5}{r}{\footnotesize (continua)}\\
+\endfoot
+\multicolumn{5}{@{}p{15.5cm}@{}}{\footnotesize Fonte: Elaboração própria com dados do SIH/SUS, do IBGE e do TerraClimate. Nota: no painel A, cada coluna é uma regressão das internações A00-A09 em $t$ na dummy de cauda seca em $t$ e em $t+6$ a $t+12$; a coluna (2) acrescenta o SPEI-6 atual em nível e ao quadrado, a (3) a escada atual e a (4) o SPEI-6 de $t$ a $t-6$. No painel B, o resíduo é a parte do SPEI-6 de $t+k$ não prevista pelo SPEI-6 de $t$ a $t-6$ e pelos efeitos fixos, padronizado, e a regressão inclui a cauda seca atual; a coluna (1) reporta coeficiente e erro-padrão lado a lado. O choque binário indica resíduo abaixo de -1 desvio-padrão. Efeitos fixos de município e de UF $\times$ mês; erros-padrão agrupados por município entre parênteses. $^{*}$ $p<0{,}10$; $^{**}$ $p<0{,}05$; $^{***}$ $p<0{,}01$.}\\
+\endlastfoot
+\multicolumn{5}{l}{\textit{A. Cauda seca futura}} \\*
+$k = 6$ & \begin{tabular}[c]{@{}c@{}}0,660$^{*}$\\(0,344)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,644$^{*}$\\(0,341)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,636$^{*}$\\(0,342)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,644$^{*}$\\(0,334)\end{tabular} \\[3pt]
+$k = 7$ & \begin{tabular}[c]{@{}c@{}}-0,242\\(0,272)\end{tabular} & \begin{tabular}[c]{@{}c@{}}-0,251\\(0,270)\end{tabular} & \begin{tabular}[c]{@{}c@{}}-0,263\\(0,270)\end{tabular} & \begin{tabular}[c]{@{}c@{}}-0,251\\(0,269)\end{tabular} \\[3pt]
+$k = 8$ & \begin{tabular}[c]{@{}c@{}}0,038\\(0,268)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,020\\(0,267)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,013\\(0,268)\end{tabular} & \begin{tabular}[c]{@{}c@{}}-0,006\\(0,274)\end{tabular} \\[3pt]
+$k = 9$ & \begin{tabular}[c]{@{}c@{}}0,470\\(0,293)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,448\\(0,291)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,454\\(0,292)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,507$^{*}$\\(0,300)\end{tabular} \\[3pt]
+$k = 10$ & \begin{tabular}[c]{@{}c@{}}0,526$^{*}$\\(0,293)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,496$^{*}$\\(0,291)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,502$^{*}$\\(0,291)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,443\\(0,305)\end{tabular} \\[3pt]
+$k = 11$ & \begin{tabular}[c]{@{}c@{}}0,298\\(0,315)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,262\\(0,308)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,266\\(0,309)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,246\\(0,313)\end{tabular} \\[3pt]
+$k = 12$ & \begin{tabular}[c]{@{}c@{}}0,550\\(0,456)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,514\\(0,449)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,516\\(0,453)\end{tabular} & \begin{tabular}[c]{@{}c@{}}0,337\\(0,449)\end{tabular} \\[3pt]
+$p$ conjunto ($k = 6$ a 12) & 0,214 & 0,240 & 0,233 & 0,231 \\
+Observações & 145.920 & 145.920 & 145.920 & 141.360 \\
+\hline
+\multicolumn{5}{l}{\textit{B. Componente inesperado da seca futura (resíduo padronizado)}} \\*
+Resíduo em $t+6$ & -0,222 & (0,165) &  &  \\
+Resíduo em $t+9$ & 0,035 & (0,090) &  &  \\
+Resíduo em $t+12$ & -0,030 & (0,159) &  &  \\
+Índice médio, $k = 6$ a 12 & -0,122 & (0,208) &  &  \\
+$p$ conjunto (6, 9 e 12) & 0,352 &  &  &  \\
+$p$ conjunto, choque binário ($k = 6$ a 12) & 0,557 &  &  &  \\
+\hline
+\end{longtable}}

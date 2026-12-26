@@ -1,0 +1,194 @@
+\chapter{Dados}
+\label{chap:dados}
+
+\section{Unidade de análise e painel}
+\label{sec:painel}
+
+Nesta monografia, adotou-se como unidade de observação o município-mês. Em 2022, segundo o IBGE, 772 municípios compunham a Amazônia Legal, dos quais 181 estavam no Maranhão, onde apenas a porção a oeste do meridiano de 44°O integra a região, conforme a Lei Complementar nº 124/2007. De forma que os dados seguissem a definição legal, como o meridiano secciona 21 desses municípios, atribuiu-se a cada um deles o lado em que se situa seu ponto representativo, de modo que foram mantidos nove e excluídos doze, todos maranhenses, com entre 0,1\% e 52,1\% de sua área na região. Esses municípios abrigam 1,3\% da população da região, 332 mil habitantes. A amostra resultante compreende 760 municípios ao longo de 204 meses, de janeiro de 2009 a dezembro de 2025, o que acarreta 155.040 observações. Por construção, o painel desenvolvido é balanceado e o índice de seca não apresenta valores ausentes. Ademais, a identificação exige que o município seja observado sob mais de uma condição de seca, uma vez que aquele que nunca deixa a faixa neutra não contribui para a comparação, enquanto infla o número de observações. Neste painel, todos os municípios satisfazem essas premissas, de modo que a amostra empregada na estimação coincide com o painel completo.
+
+A população provém dos Censos de 2010 e 2022, assim como das estimativas municipais anuais do IBGE, sendo empregada como denominador de todas as taxas -- em 100 mil habitantes --, e como exposição nas estimações por contagem. A série oficial de estimativas, contudo, apresenta uma quebra em 2022, quando aquelas ancoradas no Censo de 2010 foram substituídas pelos resultados de 2022. Em relação às estimativas de 2021, a população da região recuou 6,2\% em 2022, de 28,05 para 26,32 milhões de habitantes, além de a variação municipal se estender de uma queda de 31\% a um aumento de 21\% entre o 5º e o 95º percentis. Devido aos efeitos fixos de UF por mês absorverem apenas o que é comum aos municípios de um mesmo estado, esse salto distinto entre os municípios se reflete nas taxas. Dessa forma, optou-se por interpolar a população de forma log-linear entre os Censos de 2010 e 2022 e, em seguida, até as estimativas do IBGE de 2024 e 2025, retroprojetando-se o ano de 2009. Na série interpolada, a variação entre 2021 e 2022 é de 1,0\% na região e se estende de uma queda de 1,7\% a um aumento de 2,9\% entre o 5º e o 95º percentis municipais. Para fins de robustez, o Capítulo \ref{chap:resultados} reestima o efeito com a série original de estimativas do IBGE, de maneira a verificar se os resultados se mantêm. Por fim, também do IBGE, os valores monetários foram deflacionados para reais de 2026 pelo Índice de Preços ao Consumidor Amplo (IPCA).
+
+\section{Medida de seca}
+
+As variáveis climáticas são oriundas do TerraClimate \cite{Abatzoglou2018}, um banco de dados de abrangência global, com frequência mensal e resolução espacial de aproximadamente quatro quilômetros, que combina climatologia interpolada e reanálise. Neste trabalho, os dados foram agregados aos municípios com ponderação pela população, a partir da grade populacional de 2015 do WorldPop, com resolução de um quilômetro. A escolha desse meio de ponderação baseia-se no argumento de \citeonline{Dell2014} de que, para resultados que afetam seres humanos, o mais relevante é o clima vivenciado pelas pessoas e não o registrado em um determinado local. Essa distinção é, sobretudo, relevante em regiões com municípios de grande extensão territorial, onde o centroide ponderado pela população pode estar a centenas de quilômetros de distância do centroide ponderado pela área. Por essa razão, a versão do índice ponderada pela área é mantida apenas como um teste de robustez.
+
+Nesse contexto, a seca foi mensurada por meio do Standardized Precipitation-Evapotranspiration Index (SPEI) de \citeonline{VicenteSerrano2010}. Para um município $m$, no mês $t$, o balanço hídrico é a diferença entre a precipitação e a evapotranspiração potencial acumulada em uma janela temporal de $k$ meses, tal que
+
+\begin{equation}
+D_{mt}^{(k)} \;=\; \sum_{j=0}^{k-1} \left( P_{m,t-j} - \mathrm{PET}_{m,t-j} \right),
+\label{eq:balanco}
+\end{equation}
+
+\noindent em que $P$ representa a precipitação acumulada e $\mathrm{PET}$ a evapotranspiração potencial, de forma que valores positivos indicam um excesso de umidade, enquanto valores negativos um déficit hídrico. O balanço acumulado é, então, ajustado a uma distribuição log-logística de três parâmetros por meio do método dos L-momentos.
+
+% \todo{revisar essa forma de acumulação}
+
+\begin{equation}
+F(x) \;=\; \left[ 1 + \left( \frac{\alpha}{x - \gamma} \right)^{\beta} \right]^{-1},
+\label{eq:loglogistica}
+\end{equation}
+
+\noindent em que $\alpha$, $\beta$ e $\gamma$ denotam, respectivamente, os parâmetros de escala, forma e posição. O índice é o quantil da normal padrão correspondente à probabilidade acumulada ajustada.
+
+\begin{equation}
+\mathrm{SPEI}^{(k)}_{mt} \;=\; \Phi^{-1}\!\left[ F\!\left( D^{(k)}_{mt} \right) \right].
+\label{eq:spei}
+\end{equation}
+
+O SPEI é lido, dessa forma, como desvios-padrão em relação à norma climatológica do local. Essa norma foi calibrada com base no período entre 1981 e 2025, uma janela mais extensa do que a da amostra, que, por isso, não centraliza o índice em zero no período estimado. Optou-se por esse índice em detrimento do Standardized Precipitation Index (SPI), que emprega exclusivamente a precipitação, porque, para um mesmo déficit pluviométrico, o estresse hídrico é maior quando a temperatura e o déficit de pressão de vapor são mais elevados. Em outras palavras, para uma região em processo de aquecimento, como a Amazônia, um índice que não incorpore a evapotranspiração tenderá a subestimar a severidade de secas recentes em comparação às anteriores.
+
+Definiu-se seis meses como a janela de acumulação da especificação principal, pois é nesse horizonte que as reservas familiares e locais se esgotam, ou seja, quando o mecanismo apresentado no Capítulo \ref{chap:modelo} opera. Além disso, ressalta-se que dois valores de um índice de seis meses, com defasagem de um mês entre si, compartilham cinco dos seis meses que os compõem, i.e, não se trata de eventos independentes. Neste painel, a correlação entre o índice em $t$ e em $t+1$ é de 0,878 e reduz para 0,22 em $t+6$, o primeiro horizonte no qual as duas janelas de acumulação não possuem meses em comum. Dessa forma, conforme abordado no Capítulo \ref{chap:estrategia}, o teste placebo baseado em valores futuros do índice demandará que seja empregada uma defasagem de, no mínimo, seis meses. 
+
+% \todo{revisar essa autocorrelação serial}
+
+Na amostra, o índice apresenta uma média de -0,268 e um desvio-padrão de 1,022, o que indica que o período entre 2009 e 2025 foi mais seco do que as condições climáticas sob as quais o índice foi normalizado. A \ref{tab:faixas} apresenta a distribuição das observações ao longo de faixas de meio desvio-padrão do índice de seca. Constata-se que a seca severa, definida por um índice igual ou inferior a -1,5, representa 11,60\% das observações, dos quais 3,5 pontos percentuais pertencem à faixa extrema, os valores iguais ou inferiores a -2. A \ref{fig:histograma} exibe a distribuição completa.
+\vspace{0.75cm}
+
+\input{tabelas/T3_1_faixas_spei}
+
+\begin{figure}[!htbp]
+    \centering
+    \captiontop{fig:histograma}{Distribuição do SPEI-6 no painel}
+    \includegraphics[width=1\linewidth]{figuras/F3_4_histograma_spei.pdf}
+    \fonte{Elaboração própria a partir do TerraClimate. Nota: municípios-mês por intervalo de 0,1 desvio-padrão}
+\end{figure}
+
+\section{Cota dos rios}
+\label{sec:cota}
+
+De modo a investigar a navegabilidade dos rios como um canal das sequelas da seca sobre a saúde, construiu-se uma medida do nível dos rios, distinta do índice de seca, a partir da rede fluviométrica da Agência Nacional de Águas (ANA). Entre as 2.792 estações fluviométricas da Amazônia Legal, 425 apresentam uma série de níveis fluviométricos iniciada até 2008 e que ainda permanece em operação. Dentre essas, 345 são a primeira ou a segunda estação mais próxima de pelo menos um município do painel, enquanto 298 apresentam dados, o que resulta em 5,19 milhões de leituras diárias e 57.363 estações-mês entre 2009 e 2025. 
+
+Devido à cota dos rios ser fortemente sazonal, um nível baixo pode refletir apenas a época do ano e não necessariamente uma seca. Por isso, os níveis foram normalizados por estação e mês, considerando toda a série histórica de registros. Além dessa anomalia contemporânea, construiu-se uma média móvel e um mínimo móvel de seis meses para medir a persistência dos reduzidos níveis fluviométricos, fundamentais para a análise do canal de isolamento. 
+
+Dessa forma, a cada município foi atribuída a estação mais próxima de seu centroide, ponderado pela população, mantendo-se a segunda mais próxima como uma reserva caso a primeira não possuísse dados disponíveis. Atribuiu-se, assim, uma estação a 711 dos 760 municípios da amostra, sendo a segunda mais próxima para 68 deles. A distância mediana até a estação atribuída é de 40 quilômetros e 93,2\% dos municípios com uma estação atribuída encontram-se a uma distância de até 100 quilômetros dela. Optou-se por manter apenas os municípios-mês em que a estação registrou ao menos quinze dias no mês, de modo que a anomalia cobre 139.437 dos 155.040 municípios-mês. A \ref{fig:estacoes} apresenta as estações ao longo dos principais rios da região, de ordem 6 ou superior na classificação de Strahler, assim como os municípios sem série de nível fluvial.
+% \vspace{0.75cm}
+
+\begin{figure}[!htbp]
+  \centering
+  \captiontop{fig:estacoes}{Estações fluviométricas e municípios sem série de cota}
+  \includegraphics[width=1\linewidth]{figuras/F3_2_mapa_estacoes.pdf}
+  \fonte{Elaboração própria com dados da ANA (inventário de estações e Base Hidrográfica Ottocodificada 2017) e do IBGE}
+\end{figure}
+
+Conforme apresentado na \ref{tab:cota}, a correlação entre a anomalia do nível do rio e o SPEI-6 ponderado pela população é de 0,471 no painel, oscilando entre 0,44 e 0,55 nos nove estados que compõem a Amazônia Legal. As duas séries descrevem, portanto, a hidrologia do mesmo território, o que valida o índice de seca por meio de uma medida física produzida por outra instituição e com outro propósito. O nível moderado da correlação indica, ao mesmo tempo, que as cotas e o déficit climatológico não são redundantes, de modo que o Capítulo \ref{chap:resultados} pode incluir ambos na mesma especificação, identificando cada coeficiente a partir dos meses em que as duas medidas divergem.
+\vspace{0.75cm}
+
+\input{tabelas/T3_6_cota_cobertura}
+
+% \begin{figure}[!htbp]
+%   \centering
+%   \captiontop{fig:manaus}{Nível do rio (Jatuarana, Manaus) e SPEI-6 do município, 2009-2025}
+%   \includegraphics[width=1\linewidth]{figuras/F3_8_manaus_cota_spei.pdf}
+%   \fonte{Elaboração própria com dados da ANA e do TerraClimate}
+% \end{figure}
+
+\section{Desfechos de saúde}
+\label{sec:desfechos}
+
+Os dados referentes à saúde da população da Amazônia Legal provêm de registros administrativos do Sistema Único de Saúde (SUS), agregados por município de residência e mês. O primeiro deles é o das internações hospitalares, proveniente do Sistema de Informações Hospitalares (SIH/SUS) e datado pelo início das hospitalizações nas Autorizações de Internação Hospitalar (AIH). Devido à possibilidade de o processamento ocorrer com uma defasagem de até dois meses em relação à internação, empregar essa data em vez do mês de processamento evita distorções na dinâmica mensal explorada pelo desenho do estudo. Cada internação é, ainda, atribuída ao município de residência do paciente e não ao município onde se localiza o estabelecimento de saúde que prestou o atendimento. Como o índice de seca se refere ao local onde as pessoas vivem e obtêm água, e dado que o encaminhamento de pacientes para cidades maiores é usual, atribuir as internações ao local do hospital associaria as consequências da seca no interior ao clima do centro regional. 
+
+As internações foram classificadas segundo a categoria de três caracteres da décima revisão da Classificação Internacional de Doenças (CID-10), conforme a \ref{tab:cid}. As doenças infecciosas intestinais (A00-A09) constituem o desfecho de interesse, ou seja, o grupo pelo qual o mecanismo descrito no Capítulo \ref{chap:modelo} deve operar, conforme a literatura \cite{Wang2022,Yu2025}. Além disso, a desidratação e as deficiências nutricionais (E40-E46 e E86) refletem as consequências mais graves desses episódios, enquanto as doenças respiratórias (o capítulo J) representam o mecanismo pelo qual o fogo e a fumaça poderiam atuar. Foram incluídas lesões e envenenamentos com base na natureza da lesão (S00-T98), e as internações foram classificadas como eletivas ou de urgência, de acordo com a forma de admissão registrada no prontuário ou no registro de atendimento. Os procedimentos eletivos funcionam, por fim, como um placebo, visto que um procedimento agendado com antecedência não pode ser influenciado por um choque climático contemporâneo por meio de qualquer mecanismo biológico.
+\vspace{0.75cm}
+
+\input{tabelas/T3_0_grupos_cid}
+
+A \ref{fig:serie_internacoes} apresenta a série de internações por doenças infecciosas intestinais na Amazônia Legal. A taxa cai ao longo do período, com picos sazonais, motivo pelo qual a identificação utilizada no Capítulo \ref{chap:estrategia} se baseia em desvios dentro de cada município e de cada unidade da federação (UF) por mês, em vez de na tendência geral. A taxa mensal regional atingiu um pico de 22,7 por 100 mil habitantes em janeiro de 2010, enquanto a média móvel de doze meses caiu para 5,1 em 2025. A \ref{fig:taxa_diarreia} apresenta, por sua vez, onde se concentram as maiores taxas.
+\vspace{0.25cm}
+
+\begin{figure}[!htbp]
+  \centering
+  \captiontop{fig:serie_internacoes}{Internações por doenças infecciosas intestinais na Amazônia Legal, taxa mensal por 100 mil habitantes}
+  \includegraphics[width=1\linewidth]{figuras/F3_5_serie_internacoes.pdf}
+  \fonte{Elaboração própria com dados do SIH/SUS e do IBGE}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \captiontop{fig:taxa_diarreia}{Taxa média de internações por doenças infecciosas intestinais, por município}
+  \includegraphics[width=1\linewidth]{figuras/F3_7_mapa_taxa_diarreia.pdf}
+  \fonte{Elaboração própria com dados do SIH/SUS e do IBGE}
+\end{figure}
+
+% \begin{figure}[!htbp]
+%   \centering
+%   \captiontop{fig:internacoes_total}{Total de internações por doenças infecciosas intestinais, por município, 2009-2025}
+%   \includegraphics[width=1\linewidth]{figuras/F3_11_mapa_internacoes_total.pdf}
+%   \fonte{Elaboração própria com dados do SIH/SUS}
+% \end{figure}
+
+O SIH também disponibiliza, por meio do registro de faturamento hospitalar, informações sobre o tempo de permanência, os dias em unidade de terapia intensiva (UTI), os óbitos hospitalares e o valor reembolsado. Esse valor é mantido desagregado por causa de internação, o que permite, no Capítulo \ref{chap:resultados}, estimar o efeito fiscal sobre as causas específicas que apresentam variação. A \ref{tab:desc_A} apresenta as estatísticas descritivas dos desfechos de saúde do painel de estimação.
+
+\vspace{0.75cm}
+\input{tabelas/T3_2A_descritivas_saude}
+
+O segundo conjunto de dados empregados do Sistema Único de Saúde é o de óbitos, do Sistema de Informações sobre Mortalidade (SIM/SUS), que utiliza a mesma classificação de causa básica. Essa fonte fornece dados sobre mortalidade infantil, além dos óbitos por todas as causas, inclusive por infecções intestinais, ocorridos dentro e fora do ambiente hospitalar, de modo a complementar os registros hospitalares. A cobertura do sistema abrange o período até 2024, enquanto os dados hospitalares se estendem até 2025.
+
+Por fim, foram coletadas as notificações das enfermidades, as quais permitirão distinguir, no Capítulo \ref{chap:resultados}, entre incidência e acesso aos serviços de saúde. No Sistema de Informação de Agravos de Notificação (SINAN), extraíram-se os casos de leptospirose, doença transmitida por água de enchente e utilizada como teste de falsificação. No Sistema de Informação de Vigilância Epidemiológica da Doença Diarreica Aguda (SIVEP-DDA), que registra, por semana epidemiológica, os casos de diarreia atendidos em unidades sentinela.\footnote{Dados obtidos por meio da Lei de Acesso à Informação e disponibilizados por Raphael Saldanha (Fiocruz), sob licença CC-BY 4.0 (Zenodo, DOI 10.5281/zenodo.20752238).} Como a notificação independe de haver internação, o SIVEP-DDA mede a incidência de casos leves de forma independente da oferta de leitos. As semanas foram atribuídas ao mês pela quarta-feira que as contém, enquanto o município-mês é tratado como ausente e não como zero quando nenhuma semana foi informada, o que ocorre em 3,9\% das observações, totalizando 5.987 municípios-mês. A cobertura anual varia de 93,9\% a 98,8\%, com mínimo em 2025. Como o número de unidades informantes cresce ao longo da série, a \ref{fig:dda} apresenta a cobertura, ao passo que as estimações do Capítulo \ref{chap:resultados} verificam a sensibilidade ao número de unidades.
+
+\begin{figure}[!htbp]
+  \centering
+  \captiontop{fig:dda}{Cobertura do SIVEP-DDA}
+  \includegraphics[width=1\linewidth]{figuras/F3_9_cobertura_sivep_dda.pdf}
+  \fonte{Elaboração própria com dados do SIVEP-DDA (Ministério da Saúde). Nota: os dados de 2025 são preliminares}
+\end{figure}
+
+% A terceira é o SIVEP-Malária. Foram mantidos os casos de detecção passiva, i.e., por demanda espontânea, excluídos os de busca ativa, atribuídos ao município de infecção e ao mês de início dos sintomas. Em 77,4\% dos municípios-mês não há caso, 574 municípios registram ao menos um caso e 79 municípios concentram 90\% do total, razão pela qual a malária é estimada, no Capítulo \ref{chap:resultados}, por máxima verossimilhança de Poisson (PPML), que acomoda os zeros e a concentração. A \ref{fig:malaria} mostra essa concentração.
+
+% \begin{figure}[!htbp]
+%   \centering
+%   \captiontop{fig:malaria}{Casos de malária, por município}
+%   \includegraphics[width=1\linewidth]{figuras/F3_15_mapa_malaria.pdf}
+%   \fonte{Elaboração própria com dados do SIVEP-Malária (Ministério da Saúde). Nota: casos de detecção passiva, atribuídos ao município de infecção; escala logarítmica; municípios sem casos em bege}
+% \end{figure}
+
+
+\section{Moderadores}
+\label{sec:moderadores}
+
+O modelo estabelecido no Capítulo \ref{chap:modelo} apresenta o custo da seca à saúde como uma função da carga de poluentes lançada no corpo hídrico local e do volume disponível para diluí-la, ponderada pela parcela da população que utiliza essa fonte em vez de recorrer a uma rede de abastecimento tratada. Nesse contexto, é fundamental compreender quais são os moderadores desse mecanismo. Por meio do Censo Demográfico de 2022, e.g., mensura-se a dependência da população em relação a fontes hídricas naturais, com base não apenas na proporção de domicílios cuja principal fonte de abastecimento é um rio, riacho, lagoa ou igarapé, como também na parcela que depende de poços rasos. Por meio do sistema ottocodificado da Agência Nacional de Águas, ademais, pode-se construir a distância entre a sede municipal e o trecho de drenagem navegável mais próximo, verificando também se o município é ribeirinho.
+
+Na ausência de variáveis observáveis acerca da carga de poluentes lançada localmente, foram coletados os registros mensais do Cadastro Único para Programas Sociais (CadÚnico), os quais demonstram as condições sanitárias dos domicílios das famílias cadastradas em cada município. Assim, incorporou-se ao painel a parcela de domicílios que despeja esgoto diretamente em rios ou valas a céu aberto, assim como aqueles sem qualquer forma adequada de esgotamento sanitário e que descartam resíduos sólidos em rios. Essas \textit{proxies} foram calculadas como médias referentes ao período de agosto de 2012 a dezembro de 2014, i.e., o intervalo que antecede o primeiro episódio de El Niño de forte intensidade observado na amostra.
+
+A cobertura da rede de abastecimento de água tratada pôde ser mensurada tanto através dos autorreportes das companhias de saneamento quanto por meio do Censo Demográfico e do Cadastro Único, com informações coletadas diretamente nos domicílios. A \ref{tab:medidas_agua} apresenta uma comparação entre as seis diferentes métricas coletadas. As baseadas em domicílios apresentam uma correlação de 0,943, enquanto cada uma delas apresenta uma correlação de apenas 0,69 e 0,71, respectivamente, com os dados autodeclarados pelas empresas prestadoras de serviços públicos. 
+\vspace{0.75cm}
+
+\input{tabelas/T3_4_medidas_agua}
+
+Além desse distanciamento dos resultados censitários, o SNIS não registra cobertura para 155 dos 760 municípios. Esses municípios ausentes apresentam maior incidência média de doenças infecciosas intestinais, menor população e renda per capita, assim como cerca do dobro de domicílios que dependem de águas superficiais. Portanto, excluir esses municípios da análise significaria remover o grupo para o qual se espera maior efeito. Os dados sugerem, nesse contexto, que o registro no sistema de saneamento funciona mais como um indicador da capacidade administrativa municipal e do nível de desenvolvimento em geral -- a \ref{fig:censo_snis} compara as duas métricas município a município. Optou-se, por isso, por empregar o Censo Demográfico de 2010 como a principal métrica de cobertura.
+
+\begin{figure}[!htbp]
+  \centering
+  \captiontop{fig:censo_snis}{Cobertura de rede de água: Censo 2010 e SNIS, por município}
+  \includegraphics[width=1\linewidth]{figuras/F3_10_censo_vs_snis.pdf}
+  \fonte{Elaboração própria com dados do IBGE (Censo 2010) e do SNIS}
+\end{figure}
+
+A medida do SNIS é mantida apenas como um teste de robustez, ao passo que uma medida combinada, que utiliza os dados do Censo e recorre a outras fontes nos demais casos, abrange todos os 760 municípios. O único município sem dados do Censo de 2010 é Mojuí dos Campos, no Pará, criado em 2013 e, portanto, inexistente à época daquele Censo. Para esse caso, o valor foi obtido a partir do cadastro social. A \ref{fig:cobertura_rede} apresenta a medida principal, enquanto a \ref{fig:variacao_rede} mostra sua variação entre os dois Censos.
+
+% \input{tabelas/T3_5_atrito_snis}
+
+\begin{figure}[!htbp]
+  \centering
+  \captiontop{fig:cobertura_rede}{Cobertura de rede de água no Censo 2010, por município}
+  \includegraphics[width=1\linewidth]{figuras/F3_6_mapa_cobertura_rede.pdf}
+  \fonte{Elaboração própria com dados do IBGE (Censo 2010)}
+\end{figure}
+
+\begin{figure}[!htpb]
+  \centering
+  \captiontop{fig:variacao_rede}{Variação da cobertura de rede de água entre os Censos 2010 e 2022, em pontos percentuais}
+  \includegraphics[width=1\linewidth]{figuras/F3_14_mapa_variacao_rede.pdf}
+  \fonte{Elaboração própria com dados do IBGE (Censos 2010 e 2022)}
+\end{figure}
+
+Ainda entre as características municipais, testou-se a presença de um ambiente mais preservado como um moderador do efeito. No MapBiomas, coletou-se a cobertura florestal dos municípios, com a média calculada para o período de 1985 a 2007, e, na Fundação Nacional dos Povos Indígenas (FUNAI), os dados geoespaciais para a construção da proporção da área municipal ocupada por territórios indígenas consolidados. Municípios mais florestados ou com mais terras indígenas, em tese, sofreriam com secas menos intensas ou menos prolongadas e, por conseguinte, registrariam um impacto menor. Por meio do TerraClimate, ademais, estabeleceu-se uma referência de aridez para o período anterior à amostra. Como o SPEI é padronizado localmente, a aridez de base verifica ainda se um mesmo desvio da norma climatológica tem consequências distintas em climas mais secos, nos quais a população tende a estar adaptada. 
+
+Outrossim, devido ao SIH registrar apenas as internações custeadas pelo sistema público, um mesmo choque se converte em mais internações observadas onde a população recorre mais a ele, de modo que a magnitude estimada reflete, em parte, a dependência do SUS e não apenas a vulnerabilidade à seca. Nesse contexto, testaram-se como moderadores a parcela de domicílios com renda domiciliar per capita de até meio salário mínimo, por meio do Censo Demográfico de 2010, além da cobertura de planos privados de assistência médica, calculada a partir dos dados da Agência Nacional de Saúde Suplementar (ANS), como a razão entre os beneficiários de cada município em dezembro de 2010 e a população do painel. Incluíram-se, ainda, o produto interno bruto (PIB) per capita anterior a 2008, do IBGE, como um reflexo da atividade econômica local. Por fim, através da cobertura por equipes de saúde da família, extraída do Cadastro Nacional de Estabelecimentos de Saúde (CNES) e fixada na média de 2008 a 2012, testou-se a atenção primária como moderadora, uma vez que uma maior cobertura pode reduzir as internações por diarreia, por se tratar de uma condição tratável em ambulatório, além de melhorar o registro dos casos.
+
+%A parcela de baixa renda e a cobertura de planos são fortemente associadas, com correlação de Spearman de $-0{,}65$, o que limita a capacidade de a estimação separar uma da outra, como mostra a \ref{tab:moderadores_corr}.
+
+%\input{tabelas/T3_9_moderadores_correlacao}
+
+Os moderadores, majoritariamente, foram fixados em valores anteriores aos choques e padronizados entre os municípios, com média e desvio-padrão calculados com uma observação por município, de modo que cada coeficiente de interação se lê como o efeito diferencial por desvio-padrão entre municípios. Complementarmente, empregaram-se a contagem de focos de incêndio e um índice de fumaça ponderado pela população, construídos a partir da base de focos do INPE e restritos a um único satélite de referência. Esses indicadores permitem distinguir o canal hídrico de um canal concorrente, pois a seca eleva a incidência de fogo e fumaça, de forma que a fumaça pode afetar a saúde por outra via. Caso a fumaça explique as internações por diarreia, o efeito estimado estará contaminado, enquanto que a ausência de efeito sobre as internações respiratórias indicaria que a seca não eleva as internações de modo geral.
+
+% \input{tabelas/T3_3_moderadores}

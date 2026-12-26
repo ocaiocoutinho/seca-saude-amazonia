@@ -1,0 +1,129 @@
+\aula{Regressão linear}\label{freg}
+\section{O que a regressão estima}
+O modelo de regressão é escrito como
+\[
+ y_i=\beta_0+\beta_1x_{1i}+\cdots+\beta_kx_{ki}+\varepsilon_i=x_i'\beta+\varepsilon_i ,
+\]
+em que $y_i$ é a variável de interesse da observação $i$, $x_i$ é o vetor que reúne a constante e as variáveis explicativas, $\beta$ é o vetor de parâmetros e $\varepsilon_i$ é o erro, isto é, a parcela de $y_i$ que não é explicada por $x_i$. Na monografia, $y$ é a taxa de internações, $x$ contém o indicador de cauda seca e os efeitos fixos, e $\varepsilon$ reúne tudo o que altera as internações daquele município naquele mês e não foi incluído.
+
+Há três leituras possíveis, em ordem crescente de exigência. Como \textbf{projeção linear}, $\beta=[\E(xx')]^{-1}\E(xy)$ é apenas a melhor aproximação linear de $y$. Como \textbf{esperança condicional}, supõe-se que a média de $y$ para cada valor de $x$ seja, de fato, a reta, $\E(y\mid x)=x'\beta$. Como \textbf{modelo causal}, supõe-se ainda que o que ficou no erro não se relaciona com a variação de $x$ empregada na comparação, de modo que $\beta_1$ possa ser lido como a mudança em $y$ provocada por uma mudança em $x_1$.
+
+\section{Mínimos quadrados em forma matricial}
+Empilhadas as $n$ observações, o modelo se torna $y=X\beta+\varepsilon$, em que cada linha da matriz $X$ é uma observação e cada coluna, uma variável. Minimizar a soma dos quadrados dos erros, $\varepsilon'\varepsilon=(y-X\beta)'(y-X\beta)$, leva a
+\[
+ -2X'y+2X'X\widehat\beta=0\quad\Longrightarrow\quad\widehat\beta=(X'X)^{-1}X'y,
+\]
+desde que nenhuma coluna seja combinação linear das outras, pois, nesse caso, $X'X$ não possuiria inversa. A matriz $X'X$ resume a variação das variáveis explicativas e $X'y$, o quanto elas se movem em conjunto com $y$. Assim, o estimador é uma versão, com várias variáveis, da razão entre covariância e variância. Substituindo o modelo,
+\[
+ \widehat\beta=\beta+(X'X)^{-1}X'\varepsilon ,
+\]
+ou seja, a estimativa é o parâmetro verdadeiro somado a um termo que depende da relação entre as explicativas e o erro. Se $\E(\varepsilon\mid X)=0$, esse termo é, em média, zero e $\E(\widehat\beta\mid X)=\beta$, i.e., o estimador não é viesado.
+
+Os resíduos, $\widehat\varepsilon=y-X\widehat\beta$, são a contrapartida observável dos erros. A matriz $M=I-X(X'X)^{-1}X'$ os produz diretamente, $\widehat\varepsilon=My$, e retira de $y$ tudo o que $X$ consegue explicar. Como a estimação de $k$ parâmetros consome $k$ graus de liberdade, o estimador não viesado da variância dos erros é $S^2=\widehat\varepsilon'\widehat\varepsilon/(n-k)$.
+
+\section{Ajuste e \texorpdfstring{$R^2$}{R2}}
+O coeficiente de determinação,
+\[
+ R^2=1-\frac{\sum_i\widehat\varepsilon_i^{\,2}}{\sum_i(y_i-\bar y)^2},
+\]
+é a parcela da variação de $y$ explicada pelo modelo. Com a inclusão de um regressor, a soma dos quadrados dos resíduos não pode aumentar, uma vez que o modelo anterior continua disponível com um coeficiente igual a zero. O $R^2$, portanto, nunca se reduz. Um $R^2$ alto pode decorrer somente dos efeitos fixos, pois as diferenças permanentes entre municípios explicam boa parte da variação das taxas, e não informa se o efeito da seca foi bem identificado.
+
+\section{Gauss-Markov}
+Se o modelo é linear, nenhuma coluna de $X$ é redundante, $\E(\varepsilon\mid X)=0$ e $\Var(\varepsilon\mid X)=\sigma^2I$, o estimador de mínimos quadrados possui a menor variância entre todos os lineares e não viesados. A última hipótese, denominada esfericidade, reúne duas afirmações. A primeira é que os erros possuem a mesma variância, a homocedasticidade. A segunda é que os erros de observações diferentes não se relacionam. Para demonstrar o resultado, escreve-se qualquer outro estimador linear como $\tilde\beta=[(X'X)^{-1}X'+D]y$. A ausência de viés exige $DX=0$ e, então,
+\[
+ \Var(\tilde\beta\mid X)=\sigma^2(X'X)^{-1}+\sigma^2DD',
+\]
+em que $DD'$ não pode ser negativa, no sentido matricial. A variância do concorrente é, dessa forma, a de mínimos quadrados somada a um termo que não a reduz.
+
+Na monografia, a esfericidade não é plausível. A taxa de um município pequeno oscila mais do que a de um grande e os erros de um mesmo município são relacionados ao longo do tempo. O estimador continua não viesado, mas o seu erro-padrão precisa ser calculado de outra forma, como na seção \ref{sanduiche}.
+
+\section{Variância de um coeficiente e colinearidade}
+Para o coeficiente da variável $j$, sob erros esféricos,
+\[
+ \Var(\widehat\beta_j\mid X)=\frac{\sigma^2}{\sum_i(x_{ij}-\bar x_j)^2\,(1-R_j^2)},
+\]
+em que $R_j^2$ é o coeficiente de determinação da regressão auxiliar de $x_j$ sobre as demais explicativas. A precisão é maior quando os erros são pequenos, quando $x_j$ varia muito e quando ela não pode ser prevista pelas outras. O fator $1/(1-R_j^2)$ é o fator de inflação da variância.
+\begin{exemplo}{O que sobra da seca após os efeitos fixos.}
+Suponha que os efeitos de município e de estado por mês expliquem 60\% da variação do indicador de seca. Nesse caso, $1/(1-0{,}60)=2{,}5$ e a variância do coeficiente é duas vezes e meia a que se teria sem essa sobreposição, com um erro-padrão cerca de 58\% maior. O percentual é ilustrativo. O princípio, por sua vez, explica por que a especificação com bacias de nível 3 por mês é menos precisa na monografia, com erro-padrão de 0,677 ante 0,512.
+\end{exemplo}
+
+\section{Variável omitida}
+Suponha que o modelo verdadeiro seja $y=\beta_0+\beta_1x_1+\beta_2x_2+\varepsilon$, mas que se estime $y=\beta_0+\beta_1x_1+\xi$, sem $x_2$. Considere, ainda, a regressão auxiliar $x_2=\delta_0+\delta_1x_1+v$, que descreve como a variável omitida acompanha a incluída. Substituindo a segunda na primeira, o coeficiente de $x_1$ passa a ser $\beta_1+\beta_2\delta_1$ e, dessa forma,
+\[
+ \operatorname{plim}\tilde\beta_1=\underbrace{\beta_1}_{\text{efeito}}+\underbrace{\beta_2\,\delta_1}_{\text{viés}} .
+\]
+O $\operatorname{plim}$, definido na seção \ref{plim}, é o valor em torno do qual o estimador se concentra em uma amostra cada vez maior. A expressão mostra, portanto, que o viés não desaparece com mais dados. Ele é o produto entre o efeito da variável omitida sobre $y$ e a relação dela com $x_1$, de modo que não há viés se um dos dois for zero.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $\delta_1>0$ & $\delta_1<0$\\\midrule
+$\beta_2>0$ & superestima & subestima\\
+$\beta_2<0$ & subestima & superestima\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{exemplo}{A renda dos municípios.}
+Na Amazônia Legal, os municípios em melhor situação socioeconômica são os mais expostos à seca, isto é, a renda acompanha positivamente a seca ($\delta_1>0$). Como mais renda está associada a menos internações ($\beta_2<0$), uma regressão que ignorasse a renda subestimaria o efeito da seca. O efeito fixo de município elimina esse problema na medida em que a renda relativa dos municípios não se altere ao longo do período.
+\end{exemplo}
+Controlar uma variável que afeta $y$ e não se relaciona com $x_1$ reduz a variância dos resíduos. Controlar uma variável relacionada com $x_1$ que não afeta $y$ apenas aumenta a variância. Controlar uma \textbf{consequência} do tratamento, por fim, altera a pergunta e pode gerar viés. Se a seca aumenta os casos de diarreia e estes aumentam as internações, incluir o número de casos na regressão retira parte do efeito que se deseja medir.
+
+\section{Endogeneidade}
+Há endogeneidade quando a variável explicativa se relaciona com o erro, $\Cov(x,\varepsilon)\neq0$. As fontes mais comuns são a omissão de variáveis, a causalidade reversa, o erro de medida e a seleção. No caso da seca, a causalidade reversa é implausível, uma vez que as internações não alteram a chuva. O erro de medida, por outro lado, é uma possibilidade. No caso clássico, observa-se $x=x^*+e$, em que $x^*$ é a exposição verdadeira e $e$ é um ruído independente, e
+\[
+ \operatorname{plim}\widehat\beta=\beta\,\frac{\Var(x^*)}{\Var(x^*)+\Var(e)} .
+\]
+A fração é menor do que um, de modo que o coeficiente é puxado em direção a zero. O SPEI municipal é calculado a partir de uma grade climática modelada, logo, há algum erro de medida, que pode atenuar o efeito estimado. A fórmula exata, contudo, depende de hipóteses que um indicador binário de cauda não satisfaz integralmente.
+
+\section{Interações, quadrados e logaritmos}
+Uma interação permite que o efeito da seca dependa de uma característica do município. Em $y=\beta_1S+\beta_2z+\beta_3S z+\varepsilon$, em que $z$ é, por exemplo, a proporção de domicílios de baixa renda, o efeito da seca é $\beta_1+\beta_3z$ e a sua variância é $\Var(\widehat\beta_1)+z^2\Var(\widehat\beta_3)+2z\Cov(\widehat\beta_1,\widehat\beta_3)$. Quando $z$ é padronizada, com média zero e desvio-padrão um, $\beta_1$ é o efeito no município médio e $\beta_3$, a mudança do efeito a cada desvio-padrão. Na monografia, $\widehat\beta_3=1{,}207$ para a baixa renda, ou seja, o efeito da seca é 1,207 internação por 100 mil maior em um município um desvio-padrão mais pobre do que a média. Em um modelo quadrático, $\beta_1x+\beta_2x^2$, o efeito marginal é $\beta_1+2\beta_2x$.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Forma & Leitura de $\beta$ & Exata ou aproximada\\\midrule
+$y$ em $x$ & unidades de $y$ por unidade de $x$ & exata\\
+$\ln y$ em $x$ & $100(e^\beta-1)$\% por unidade & $100\beta$\% se $\beta$ é pequeno\\
+$y$ em $\ln x$ & $\beta/100$ unidades por 1\% & aproximada\\
+$\ln y$ em $\ln x$ & elasticidade & aproximada\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Quando a variância não é a usual}\label{sanduiche}
+O erro-padrão usual supõe erros esféricos. Sem essa hipótese, é necessário descrever como os erros se relacionam, o que é o papel da matriz
+\[
+ \Omega=\E(\varepsilon\varepsilon'\mid X) .
+\]
+O vetor $\varepsilon$ possui $n$ linhas e uma coluna, enquanto $\varepsilon'$ possui uma linha e $n$ colunas. O produto $\varepsilon\varepsilon'$ é, assim, uma tabela de $n$ por $n$ em que a posição $(i,j)$ contém o erro da observação $i$ multiplicado pelo da observação $j$. Com três observações,
+\[
+ \varepsilon\varepsilon'=
+ \begin{bmatrix}
+ \varepsilon_1^2 & \varepsilon_1\varepsilon_2 & \varepsilon_1\varepsilon_3\\
+ \varepsilon_2\varepsilon_1 & \varepsilon_2^2 & \varepsilon_2\varepsilon_3\\
+ \varepsilon_3\varepsilon_1 & \varepsilon_3\varepsilon_2 & \varepsilon_3^2
+ \end{bmatrix},
+\]
+de modo que, tomada a esperança, a diagonal de $\Omega$ traz a variância de cada erro e as posições fora dela, as covariâncias entre erros de observações diferentes. Os erros esféricos correspondem ao caso particular em que a diagonal é toda igual a $\sigma^2$ e o restante é zero. Na monografia, se as linhas 1 e 2 são janeiro e fevereiro do mesmo município, o termo $\E(\varepsilon_1\varepsilon_2)$ dificilmente é zero.
+
+Sem impor nenhuma forma a $\Omega$, a variância do estimador é
+\[
+ \Var(\widehat\beta\mid X)=\underbrace{(X'X)^{-1}}_{\text{pão}}\ \underbrace{(X'\Omega X)}_{\text{recheio}}\ \underbrace{(X'X)^{-1}}_{\text{pão}} ,
+\]
+a denominada fórmula \textbf{sanduíche}. O pão depende apenas da variação das explicativas e é o mesmo em todas as correções. O recheio, por sua vez, pode ser escrito como a soma, para todos os pares de observações, do produto entre as explicativas e a covariância dos erros,
+\[
+ X'\Omega X=\sum_i\sum_j x_ix_j'\,\E(\varepsilon_i\varepsilon_j\mid X) .
+\]
+Como os erros não são observados, empregam-se os resíduos. As correções diferem quanto aos pares $(i,j)$ que se admite serem relacionados.
+\begin{center}\small
+\begin{tabular}{@{}lp{.6\linewidth}@{}}
+\toprule
+Correção & Pares que entram no recheio\\\midrule
+Robusta de White & Somente cada observação com ela mesma, $i=j$. Admite variâncias diferentes, mas não covariâncias.\\
+Agrupada por município & Todos os pares de meses de um mesmo município, qualquer que seja a distância no tempo.\\
+Conley & Pares de municípios próximos no espaço e, se especificado, próximos no tempo, com peso conforme a distância.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{exemplo}{O mesmo coeficiente com três erros-padrão.}
+Na monografia, o coeficiente da cauda seca é 1,528 em todos os casos. O erro-padrão é de 0,512 com agrupamento por município, 0,478 por bacia hidrográfica e 0,479 com Conley a 250 quilômetros. A correção não altera a estimativa, apenas a incerteza atribuída a ela. Optou-se pela maior das três, a mais conservadora.
+\end{exemplo}
+O agrupamento se apoia em um número grande de grupos, como os 760 municípios. Com poucos grupos, os erros-padrão tendem a ser menores do que deveriam. Para verificar se a variância depende das explicativas, o teste de Breusch-Pagan regride $\widehat\varepsilon^{\,2}$ em $x$ e o de White acrescenta quadrados e produtos. Em ambos, compara-se $nR^2$ dessa regressão auxiliar a uma qui-quadrado. O uso de erros robustos, contudo, não depende desse teste. O capítulo \ref{infer} refaz esses cálculos com os dados da monografia.

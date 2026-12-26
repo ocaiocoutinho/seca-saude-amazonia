@@ -1,0 +1,29 @@
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{8pt}\setlength{\LTpost}{8pt}\setlength{\LTcapwidth}{15.5cm}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}m{4.96cm}>{\centering\arraybackslash}m{2.14cm}>{\centering\arraybackslash}m{1.65cm}>{\centering\arraybackslash}m{2.14cm}>{\centering\arraybackslash}m{1.65cm}>{\centering\arraybackslash}m{1.55cm}@{}}
+\caption{\label{tab:falsificacao}Testes de falsificação: cauda seca e cauda úmida na mesma regressão.}\\[0.15cm]
+\hline
+ & \multicolumn{2}{c}{Cauda seca} & \multicolumn{2}{c}{Cauda úmida} &  \\
+Desfecho & Coef. & EP & Coef. & EP & Média \\
+\hline
+\endfirsthead
+\caption[]{Testes de falsificação: cauda seca e cauda úmida na mesma regressão (conclusão).}\\[0.15cm]
+\hline
+ & \multicolumn{2}{c}{Cauda seca} & \multicolumn{2}{c}{Cauda úmida} &  \\
+Desfecho & Coef. & EP & Coef. & EP & Média \\
+\hline
+\endhead
+\multicolumn{6}{r}{\footnotesize (continua)}\\
+\endfoot
+\multicolumn{6}{@{}p{15.5cm}@{}}{\footnotesize Fonte: Elaboração própria com dados do SIH/SUS, do SINAN, do IBGE e do TerraClimate. Nota: cada linha é uma regressão do desfecho nas dummies de cauda seca (SPEI-6 $\leq -1{,}5$) e de cauda úmida (SPEI-6 $\geq 1{,}5$). A linha PPML reporta semi-elasticidades, estimadas em 132.427 municípios-mês de 667 municípios com algum caso. Efeitos fixos de município e de UF $\times$ mês; erros-padrão agrupados por município entre parênteses. $^{*}$ $p<0{,}10$; $^{**}$ $p<0{,}05$; $^{***}$ $p<0{,}01$.}\\
+\endlastfoot
+Infecções intestinais (A00-A09) & 1,527$^{***}$ & (0,513) & 0,123 & (0,708) & 14,300 \\
+Eletivas (placebo) & -3,129$^{*}$ & (1,858) & 1,130 & (2,271) & 73,840 \\
+Respiratórias & -0,079 & (0,180) & 0,193 & (0,419) & 4,757 \\
+Desidratação e nutrição & -0,054 & (0,087) & -0,106 & (0,100) & 1,696 \\
+Causas externas & 0,112 & (0,073) & -0,144$^{**}$ & (0,059) & 0,794 \\
+Leptospirose (linear) & -0,157$^{**}$ & (0,066) & 0,288 & (0,178) & 0,705 \\
+Leptospirose (PPML) & -0,223$^{**}$ & (0,098) & 0,084 & (0,062) & -- \\
+\hline
+\end{longtable}}

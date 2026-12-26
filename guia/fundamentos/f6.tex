@@ -1,0 +1,27 @@
+\aula{Tempo, persistência e dependência}\label{ftempo}
+\section{Estacionariedade e autocorrelação}
+Uma série $\{y_t\}$ é \textbf{fracamente estacionária} quando a sua média e a sua variância não mudam ao longo do tempo e a covariância entre $y_t$ e $y_{t-h}$ depende somente da defasagem $h$, isto é, da distância entre as duas datas. A autocorrelação de ordem $h$, $\rho_h$, é a correlação da série com ela mesma $h$ períodos antes. No painel da monografia, a autocorrelação do SPEI-6 é de 0,878 com um mês de distância, ou seja, saber que um município está em seca neste mês informa muito sobre o próximo.
+
+Em um processo autorregressivo de primeira ordem, $y_t=\alpha y_{t-1}+\varepsilon_t$, com $|\alpha|<1$, a autocorrelação é $\rho_h=\alpha^h$ e diminui aos poucos. Em uma média móvel de ordem $q$, na qual cada valor é uma soma dos últimos $q$ choques, a autocorrelação é zero para $h>q$. Em um passeio aleatório, $y_t=y_{t-1}+\varepsilon_t$, os choques se acumulam sem se dissipar e a série não é estacionária. A regressão entre duas séries desse último tipo pode resultar em uma relação espúria. Na monografia, o índice de seca é padronizado e os efeitos fixos de estado por mês retiram as tendências comuns, como a queda das internações na região.
+
+\section{Por que o SPEI-6 é persistente por construção}
+O SPEI de seis meses resume o balanço hídrico acumulado de $t-5$ a $t$. Dois índices consecutivos compartilham, dessa forma, cinco de seus seis meses. Para compreender o que essa sobreposição implica, suponha que o balanço mensal $b_t$ fosse um ruído branco, i.e., sem nenhuma relação entre um mês e outro. A soma $A_t=\sum_{j=0}^{5}b_{t-j}$ teria autocorrelação de
+\[
+ \operatorname{Corr}(A_t,A_{t-h})=\frac{6-h}{6}\quad\text{para }0\le h<6,\qquad 0\ \text{para }h\ge6 ,
+\]
+isto é, a fração dos meses que as duas somas possuem em comum. Entre meses vizinhos, ela seria de $5/6\simeq0{,}833$ e, a partir de seis meses de distância, seria zero.
+
+Esses valores são uma referência e não os que se observam nos dados, porque duas suposições do cálculo não valem para o SPEI. A primeira é a de que os meses são independentes, enquanto, na realidade, um mês seco tende a ser seguido por outro. A segunda é a de que o índice é uma soma simples, ao passo que o SPEI compara a soma ao histórico do próprio município naquele mês do ano e a converte em um quantil da normal, o que altera ligeiramente a correlação. A comparação com o painel mostra o tamanho da diferença. A autocorrelação observada é de 0,878 com um mês de distância, ante os 0,833 do cálculo, e de 0,22 com seis meses, ante zero. A parcela que permanece após seis meses, quando não há mais sobreposição, provém da persistência do próprio clima.
+
+\section{Defasagens e antecipações}
+Em um modelo com defasagens distribuídas,
+\[
+ y_{mt}=\sum_{j=-J}^{K}\phi_jS_{m,t-j}+\gamma_m+\delta_{s(m)t}+\varepsilon_{mt},
+\]
+em que $J$ é o número de meses futuros e $K$, o de meses passados incluídos, os termos com $j>0$ medem efeitos que demoram a aparecer, e a soma $\sum_{j\ge0}\phi_j$ é o efeito acumulado. Os termos com $j<0$ usam secas futuras e funcionam como \textbf{placebo}, pois uma seca que ainda não ocorreu não deveria causar internações. Coeficientes futuros diferentes de zero podem decorrer da sobreposição das janelas, da persistência do clima, de tendências locais ou de respostas antecipadas. Por isso, a monografia só inclui antecipações de seis a doze meses. Com regressores muito correlacionados, cada coeficiente fica impreciso, mesmo que a soma seja estimada com mais segurança.
+
+\section{Sazonalidade e tendência}
+Internações e chuva têm ciclos anuais. O efeito fixo de UF por data retira a sazonalidade comum ao estado, e o efeito municipal retira o nível de cada lugar, mas não uma sazonalidade própria de um município. Interações de município com mês do calendário fariam isso, ao custo de parte da variação. Tendências locais específicas são outra opção, que também pode absorver parte do efeito se ele se acumular.
+
+\section{Dependência e erro-padrão}
+Se os resíduos são correlacionados no tempo, a variância da média não é $\sigma^2/T$. Para um AR(1), o fator de inflação de longo prazo é aproximadamente $(1+\alpha)/(1-\alpha)$, em que $\alpha$ é a correlação entre meses vizinhos. Com $\alpha=0{,}5$, o fator é 3 e os 204 meses do painel informam o mesmo que 68 meses independentes. Como a seca também é persistente, a imprecisão do seu coeficiente é ainda mais afetada. O agrupamento por município permite qualquer correlação temporal dentro dele, o que explica sua presença ao lado da correção espacial.

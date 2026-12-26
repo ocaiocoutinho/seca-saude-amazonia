@@ -1,0 +1,42 @@
+{\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\LTcaptype}{quadro}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}m{3.4cm}|>{\raggedright\arraybackslash}m{2.0cm}|>{\raggedright\arraybackslash}m{6.6cm}|>{\raggedright\arraybackslash}m{2.1cm}|}
+\caption{\label{quad:previsoes}Previsões do modelo e testes correspondentes.}\\
+\hline
+\textbf{Previsão} & \textbf{Equação} & \textbf{Teste} & \textbf{Seção} \\
+\hline
+\endfirsthead
+\caption[]{Previsões do modelo e testes correspondentes (conclusão).}\\
+\hline
+\textbf{Previsão} & \textbf{Equação} & \textbf{Teste} & \textbf{Seção} \\
+\hline
+\endhead
+\multicolumn{4}{r}{\footnotesize (continua)}\\
+\endfoot
+\multicolumn{4}{l}{\footnotesize Fonte: Elaboração própria.}\\
+\endlastfoot
+A seca eleva as doenças de veiculação hídrica & \eqref{eq:agregado} & Efeito da cauda seca sobre as internações A00-A09 & \ref{sec:principal} \\
+\hline
+Resposta convexa & \eqref{eq:convexidade} & Efeito crescente ao longo das faixas do SPEI; teste de linearidade & \ref{sec:principal} \\
+\hline
+A rede atenua o efeito quando trata a água ($\tau_m > 0$) & \eqref{eq:rede} & Interação com a cobertura da rede (Censo 2010, CadÚnico, SNIS) & \ref{sec:mecanismo} \\
+\hline
+Efeito maior com mais carga sobre a fonte e mais dependência dela & \eqref{eq:carga} & Interações com esgoto, lixo lançado em rios, condição ribeirinha, água superficial e distância a rio navegável & \ref{sec:mecanismo} \\
+\hline
+Efeito observado maior onde o SUS é mais usado & \eqref{eq:internacoes} & Interações com baixa renda e planos privados; efeito por tercil & \ref{sec:mecanismo} \\
+\hline
+Propensão a internar, e não só incidência & \eqref{eq:internacoes} & Casos notificados (SIVEP-DDA); internações por caso; indicadores de gravidade & \ref{sec:oferta} \\
+\hline
+Diluição e isolamento & \eqref{eq:internacoes} & SPEI e cota do rio na mesma regressão & \ref{sec:diluicao} \\
+\hline
+El Niño pela frequência da seca & \eqref{eq:agregado} & Interação entre a cauda seca e a fase do ENOS & \ref{sec:robustez} \\
+\hline
+Adaptação ou intensificação no longo prazo & -- & Diferença longa e sua interação com a cobertura da rede & \ref{sec:anual} \\
+\hline
+Sem resposta onde não há caminho pela água & -- & Eletivas, respiratórias e leptospirose & \ref{sec:falsificacao} \\
+\hline
+O custo medido é um limite inferior & \eqref{eq:pred_custo} & Gasto por causa e gasto total & \ref{sec:custo} \\
+\hline
+\end{longtable}}

@@ -1,0 +1,35 @@
+\aula{Perguntas e respostas}\label{defesa}
+\section{Perguntas sobre a teoria}
+As perguntas reúnem dúvidas frequentes sobre o modelo. O número de cada equação leva à sua derivação.
+
+\banca{1. Se a concentração é convexa, por que impor uma condição adicional sobre a dose?}{A função que transforma dose em risco pode saturar. Na composição aparecem $\pi''c_s^2$ e $\pi'c_{ss}$. Uma curvatura negativa forte pode compensar a convexidade da concentração. A condição \eqref{dose} é suficiente para o sinal em \eqref{conv} e ajuda a determinar os sinais das duas derivadas cruzadas.}
+
+\banca{2. O que exatamente a rede protege no modelo?}{A conexão reduz a dose se o tratamento remover parte da carga. A equação \eqref{rede} mostra como muda a sensibilidade do risco à seca quando aumenta a cobertura. Se $\tau=0$, os dois grupos recebem a mesma concentração. Por isso é possível observar muita conexão e pouca atenuação.}
+
+\banca{3. Como as internações podem subir sem uma elevação detectável dos casos?}{Pela equação \eqref{adm}, o mesmo risco de doença gera mais internações se uma fração maior dos doentes superar o limiar de hospitalização. A razão por 100 casos aumenta, e os indicadores de gravidade não mostram aumento claro. As notificações, contudo, são imprecisas e os dois sistemas possuem coberturas diferentes.}
+
+\banca{4. Por que a resposta das famílias desaparece pelo envelope e reaparece no custo?}{Ao avaliar o custo ótimo, a economia marginal em doença compensa o gasto marginal em defesa. O termo que multiplica a resposta do gasto é zero no ótimo interior. Ao medir apenas a doença, falta o desembolso. A identidade \eqref{envelope} recoloca os dois componentes na mesma unidade monetária.}
+
+\banca{5. Secas mais frequentes sempre justificam ampliar a rede?}{A equação \eqref{planejador} iguala o custo marginal de expansão ao benefício esperado. Em uma solução interior, a cobertura aumenta com a frequência se a economia por conexão for maior na seca. Se a própria rede perder qualidade, pode ser mais importante tratar a água. Nos limites de cobertura, a solução também pode não mudar.}
+
+\banca{6. O resultado de renda permite atribuir o mecanismo à pobreza?}{A renda indica onde o efeito sobre registros do SUS é maior. Ela pode refletir acesso a planos, qualidade da água ou capacidade de defesa. O fator $\sigma$ sozinho já permite uma resposta em nível maior onde há mais dependência do SUS. A interação não identifica o efeito de uma política de renda.}
+\origem{Quadro 1 e Tabelas 14, 15 e 16.}
+
+
+\section{Perguntas sobre o desenho e os resultados}
+\banca{7. Qual é a comparação mais importante do trabalho?}{Compara-se a taxa de internações de um município em condições hidrológicas distintas, descontado o movimento comum aos municípios da mesma UF naquele mês. Na especificação por faixas, a referência é a condição neutra. Na versão binária, a referência inclui todos os meses fora da cauda seca.}
+
+\banca{8. Se 57\% das observações são zero, por que apresentar MQO?}{O desfecho principal é uma taxa e a diferença aditiva por 100 mil tem interpretação direta. Zeros são valores possíveis dessa taxa. A forma linear pode gerar previsões negativas e é sensível à escala dos municípios. Por isso, a monografia apresenta também a ponderação populacional e o modelo multiplicativo de contagem.}
+
+\banca{9. O PPML derruba o resultado?}{A estimativa proporcional é de cerca de 4,1\%, com intervalo de $-4{,}7\%$ a $13{,}7\%$. Ela é compatível com ausência de efeito e com aumentos relevantes. O resultado é mais claro na taxa municipal sem ponderação. A mesma magnitude não deve ser generalizada para o conjunto dos moradores.}
+
+\banca{10. Por que reportar uma associação com $p=0{,}004$ e $q=0{,}057$?}{O primeiro número testa a interação de baixa renda individualmente. O segundo a situa na família de moderadores exploratórios. Pelo valor publicado, passa a 10\%, mas não a 5\%. A conclusão é, portanto, exploratória.}
+
+\banca{11. As antecipações validam a hipótese causal?}{O teste conjunto das sete antecipações dá $p=0{,}214$. Como o clima persiste, examinou-se também a parte futura não prevista pela história recente. Os resultados reduzem uma preocupação específica com trajetórias anteriores. Ainda pode haver fatores locais omitidos, baixo poder ou efeitos que se espalham para outros municípios.}
+
+\banca{12. Qual é a principal limitação para interpretar o efeito anual?}{O coeficiente anual é maior e isso é compatível com persistência. As regressões mensal e anual usam variações distintas e a soma por ano depende da posição dos episódios no calendário. O efeito do ano anterior é impreciso. Não há compensação clara, mas ela não pode ser excluída.}
+
+\subsection*{Em síntese}
+Na Amazônia Legal, os meses de seca severa e extrema apresentam maior taxa municipal de internações pelo SUS por infecções intestinais. O aumento aparece com mais clareza no modelo linear sem pesos populacionais. A comparação com a vigilância sentinela sugere que a decisão de internar pode ter mudado, embora aumentos moderados da incidência continuem possíveis. A cobertura nominal da rede não mostrou proteção estatisticamente clara. O trabalho permite localizar vulnerabilidades e formular hipóteses sobre os canais, com limites para atribuir eficácia causal a uma intervenção específica.
+
+

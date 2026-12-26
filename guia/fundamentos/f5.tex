@@ -1,0 +1,65 @@
+\aula{Causalidade e dados em painel}\label{fcausal}
+\section{Resultados potenciais}
+Para cada unidade, há dois \textit{outcomes} potenciais, $y_i(1)$ com o tratamento e $y_i(0)$ sem ele. Observa-se somente um, $y_i=y_i(1)T_i+y_i(0)(1-T_i)$, em que $T_i$ é igual a um se a unidade foi tratada. Na monografia, $y(1)$ é a taxa de internações que um município teria em um mês seco e $y(0)$, a que o mesmo município teria, no mesmo mês, sem a seca. O segundo valor é o contrafactual e nunca é observado para quem está em seca.
+
+O efeito médio do tratamento é $\text{ATE}=\E[y(1)-y(0)]$, a média do efeito em toda a população, enquanto o efeito médio sobre os tratados é $\text{ATT}=\E[y(1)-y(0)\mid T=1]$, a média entre os que de fato receberam o tratamento. A diferença observada entre tratados e não tratados não corresponde, em geral, a nenhum dos dois. Ao se somar e subtrair $\E[y(0)\mid T=1]$,
+\[
+ \underbrace{\E(y\mid T=1)-\E(y\mid T=0)}_{\text{diferença observada}}
+ =\underbrace{\text{ATT}}_{\text{efeito}}+
+ \underbrace{\E[y(0)\mid T=1]-\E[y(0)\mid T=0]}_{\text{viés de seleção}} .
+\]
+O viés de seleção é a diferença que existiria entre os dois grupos mesmo sem o tratamento. Se os municípios atingidos pela seca já registrassem menos internações por serem mais ricos, por exemplo, a comparação direta subestimaria o efeito. Sob sorteio, os grupos são, em média, iguais, o viés é zero e o ATT é igual ao ATE. Sem sorteio, o desenho de pesquisa precisa justificar por que o viés seria zero após determinadas comparações.
+
+\section{Os desenhos principais}
+\subsection*{Variável instrumental}
+Um instrumento $Z$ precisa afetar o tratamento, a relevância, não se relacionar com o erro e só alcançar $y$ por meio do tratamento, a exclusão. Com um instrumento,
+\[
+ \beta_{VI}=\frac{\Cov(Z,y)}{\Cov(Z,T)}=\frac{\text{efeito de }Z\text{ sobre }y}{\text{efeito de }Z\text{ sobre }T}.
+\]
+Instrumentos fracos geram estimativas imprecisas e viesadas, e a estatística $F$ do primeiro estágio é o diagnóstico usual. Com efeitos heterogêneos, identifica-se o efeito médio local, isto é, o das unidades cujo tratamento muda por causa de $Z$. A chuva é um instrumento frequente na literatura. Na monografia, contudo, a seca é a própria exposição de interesse e não um instrumento para outra variável.
+
+\subsection*{Diferença em diferenças}
+Com dois grupos e dois períodos, compara-se a variação dos tratados à variação dos demais,
+\[
+ \widehat\tau=(\bar y_{T,\text{depois}}-\bar y_{T,\text{antes}})-(\bar y_{C,\text{depois}}-\bar y_{C,\text{antes}}) ,
+\]
+em que $T$ indica os tratados e $C$, o grupo de controle. Para identificar o ATT, são necessárias duas hipóteses. A de \textbf{tendências paralelas} estabelece que, sem o tratamento, os dois grupos teriam variado da mesma forma, embora possam possuir níveis diferentes. A de \textbf{não antecipação} estabelece que o tratamento não altera os resultados antes de ocorrer. A primeira não pode ser testada diretamente, pois envolve o contrafactual, mas trajetórias semelhantes antes do tratamento a tornam mais plausível. Ela pode deixar de valer quando os grupos já seguiam tendências distintas ou quando a composição de um deles se altera ao longo do tempo.
+
+A regressão equivalente é $y=\beta_0+\beta_1G+\beta_2P+\beta_3(G\times P)+\varepsilon$, em que $G$ indica o grupo tratado, $P$, o período posterior, e $\beta_3=\widehat\tau$. Com efeitos fixos, ela se torna $y_{it}=\alpha_i+\lambda_t+\beta D_{it}+\varepsilon_{it}$, a forma de dois efeitos fixos, conhecida pela sigla em inglês TWFE. O tratamento pode, ainda, possuir intensidades diferentes, como as faixas do SPEI, o que requer uma versão mais forte das tendências paralelas, válida para cada nível de intensidade.
+
+\subsection*{Estudo de evento}
+O estudo de evento substitui o indicador único por um coeficiente para cada período antes e depois da mudança. Os coeficientes anteriores permitem examinar antecipação e tendências distintas, ao passo que os posteriores descrevem a dinâmica do efeito. Coeficientes anteriores próximos de zero são compatíveis com a hipótese, sem prová-la. O método exige uma data de evento bem definida, o que é difícil quando a seca começa e termina repetidas vezes. Por isso, a monografia examina a antecipação por meio de secas futuras.
+
+\subsection*{Regressão descontínua}
+Quando o tratamento muda em um ponto de corte $c$ de uma variável $r$, comparam-se unidades logo abaixo e logo acima dele. O efeito no corte é o salto entre os dois lados, sob a hipótese de que, sem o tratamento, o resultado seria contínuo. Em uma regressão local $y=\delta_0+\delta_1(r-c)+\delta_2D+\delta_3D(r-c)+\varepsilon$, centrar a variável em $c$ faz com que $\delta_2$ seja o salto, enquanto a mudança de inclinação, $\delta_3$, continua a ser estimada. Uma janela estreita em torno do corte reduz o viés e aumenta a variância. O limite de $-1{,}5$ do SPEI não é um corte desse tipo, pois nenhuma regra ou política muda exatamente nesse valor.
+
+\section{Painel e efeitos fixos}
+A especificação da monografia com um único indicador de seca é
+\[
+ Y_{mt}=\phi S_{mt}+\gamma_m+\delta_{s(m)t}+\varepsilon_{mt} ,
+\]
+em que $Y_{mt}$ é a taxa de internações do município $m$ no mês $t$ e $S_{mt}$ indica se ele está na cauda seca. O efeito fixo $\gamma_m$ absorve tudo o que é constante no município, como a distância à capital, enquanto $\delta_{s(m)t}$ absorve tudo o que é comum aos municípios de um mesmo estado em um dado mês, como uma epidemia estadual ou uma mudança nas regras do SUS. O coeficiente $\phi$ é, assim, identificado pela diferença entre municípios do mesmo estado que, no mesmo mês, estão ou não em seca, descontado o nível habitual de cada um.
+
+Na prática, os efeitos fixos equivalem a subtrair médias. Com um efeito fixo por município, por exemplo, estima-se a regressão de $Y_{mt}-\bar Y_m$ em $S_{mt}-\bar S_m$, o denominado estimador \textit{within}. Um modelo de \textbf{efeitos aleatórios}, por sua vez, trata $\gamma_m$ como parte do erro e só é adequado se as características permanentes do município não se relacionarem com a seca, uma hipótese pouco plausível, visto que os municípios mais secos são também os mais ricos.
+
+Os efeitos fixos não resolvem todos os problemas. Um fator que varie dentro do município, ao longo do tempo, e acompanhe a seca permanece no erro. Primeiras diferenças, que comparam cada mês ao anterior, também eliminam $\gamma_m$. Com duas datas, coincidem com o efeito fixo e, com mais datas, ponderam a informação de outro modo.
+
+A hipótese de \textbf{exogeneidade estrita},
+\[
+ \E(\varepsilon_{mt}\mid S_{m1},\ldots,S_{mT},\gamma_m,\delta)=0 ,
+\]
+estabelece que o erro de um mês não se relaciona com a seca de nenhum mês do período, passado, presente ou futuro. Uma seca futura que ``explica'' as internações de hoje é, portanto, um sinal de alerta, seja de uma tendência própria do município, seja da persistência da própria seca.
+
+\section{Efeitos heterogêneos com dois efeitos fixos}
+Quando o efeito varia entre unidades ou ao longo do tempo, o coeficiente de dois efeitos fixos é uma média ponderada dos efeitos, na qual alguns pesos podem ser \textbf{negativos}. Nesse caso, o coeficiente pode ser menor do que todos os efeitos ou, no limite, possuir o sinal contrário. A origem dos pesos está na parte do tratamento que os efeitos fixos preveem. Se uma unidade é tratada em quase todos os períodos e, em um dado período, quase todas as unidades são tratadas, o tratamento previsto pode ser maior do que um e o resíduo, $S_{mt}-\widehat S_{mt}$, torna-se negativo, embora a unidade esteja tratada.
+
+Com adoção escalonada, isto é, quando as unidades passam a ser tratadas em datas diferentes e não deixam de sê-lo, a decomposição de Goodman-Bacon mostra que o coeficiente inclui comparações nas quais unidades já tratadas servem de controle. Callaway e Sant'Anna estimam, para cada coorte e data, a variação dos tratados em relação à dos ainda não tratados. Borusyak, Jaravel e Spiess utilizam as observações não tratadas para prever o que ocorreria sem o tratamento. De Chaisemartin e D'Haultfœuille, por sua vez, calculam os pesos e propõem estimadores que comparam quem muda de condição com quem permanece.
+
+Na monografia, a seca é um tratamento recorrente, que começa e termina, de modo que os métodos de adoção escalonada não se aplicam diretamente. Além disso, somente 11,6\% dos municípios-mês estão tratados, o que reduz, embora não elimine, a possibilidade de pesos negativos. Como verificação, empregou-se o estimador de de Chaisemartin e D'Haultfœuille, que resultou em 0,702, com erro-padrão de 0,791.
+
+\section{O clima como variação quase experimental}
+O tempo atmosférico varia de modo pouco previsível em torno do padrão de cada lugar. Ao comparar o mesmo lugar em meses diferentes, a literatura estima o efeito de um \textbf{choque de tempo}, que difere do efeito de uma \textbf{mudança do clima}, à qual famílias e governos podem se adaptar. Há três maneiras de aproximar os dois. Pode-se comparar a resposta entre regiões com históricos diferentes, permitir que o efeito dependa da frequência passada do choque ou empregar as \textbf{diferenças longas}, que relacionam mudanças de médias de vários anos,
+\[
+ \Delta\bar Y_m=\beta^L\,\Delta\bar N^S_m+\delta_{s(m)}+\Delta\varepsilon_m .
+\]
+Na monografia, $\Delta\bar Y_m$ é a variação da taxa média anual de internações entre 2009-2013 e 2021-2025, e $\Delta\bar N^S_m$, a variação do número médio de meses secos por ano. Se $\beta^L$ for menor do que o coeficiente do painel anual, há indício de adaptação, ao passo que, se for maior, de intensificação. A estimativa foi de 20,793, ante 4,572 no painel anual, o que não aponta para adaptação, embora a primeira seja imprecisa.

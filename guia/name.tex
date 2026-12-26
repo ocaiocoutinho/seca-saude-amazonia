@@ -1,0 +1,73 @@
+% Adaptado de name.tex do caderno de Econometria.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{brazil.ldf}{\usepackage[brazil]{babel}}{\IfFileExists{portuges.ldf}{\usepackage[portuges]{babel}}{}}
+\usepackage{palatino,amsmath,amssymb,graphicx,booktabs,array,microtype}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.88cm,bottom=2.8cm,headheight=14pt,headsep=21pt,footskip=30pt]{geometry}
+\usepackage{fancyhdr,tcolorbox,tikz,titlesec,indentfirst,enumitem}
+\usepackage{hyperref}
+\definecolor{vinho}{HTML}{1F5AA6}
+\definecolor{myexamplecolor}{RGB}{42, 88, 150} % azul
+
+% Configuração da caixa
+\tcbset{
+%    enhanced,
+    colback=myexamplecolor!10, % Transparência definida aqui
+    colframe=myexamplecolor!10,
+    arc=4pt, % Raio das quinas
+    before skip=10pt,
+    after skip=10pt,
+%    breakable, % Permite que a caixa quebre entre páginas
+}
+
+\newcommand{\disciplina}{Econometria aplicada à monografia}
+\newcommand{\autor}{Caio G. V. Coutinho}
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,commentstyle=\bfseries,columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=true}
+
+\definecolor{oliva}{RGB}{24,68,122}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=vinho,urlcolor=vinho,
+ pdftitle={Econometria aplicada à monografia | Seca e internações na Amazônia Legal},
+ pdfsubject={Guia de estudo da monografia de Caio G. V. Coutinho}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize \disciplina}
+\rhead{\footnotesize \autor}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0.75cm}
+\setlength{\emergencystretch}{2em}
+\linespread{1.16}
+\renewcommand{\arraystretch}{1.16}
+\setcounter{tocdepth}{1}
+\AtBeginDocument{\renewcommand{\contentsname}{Sumário}}
+\titleformat{\chapter}[block]{\centering\Large\bfseries}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{11pt}
+\titleformat{\section}{\bfseries\large}{\thesection}{1em}{}
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titleformat{\subsection}{\bfseries\normalsize}{\thesubsection}{1em}{}
+\titlespacing{\subsection}{0pt}{10pt}{5pt}
+\newcommand{\aula}[1]{\chapter{#1}\thispagestyle{fancy}}
+\newcounter{ex}[chapter]
+\newtcolorbox{caixa}{boxrule=0pt,
+  left=13pt,right=13pt,top=8pt,bottom=8pt,boxsep=0pt,before skip=9pt,after skip=10pt}
+\newenvironment{exemplo}[1]{\refstepcounter{ex}\begin{caixa}\textbf{Exemplo (\thechapter.\arabic{ex}). #1}\enspace\ignorespaces}{\end{caixa}}
+\newcommand{\banca}[2]{\begin{caixa}\textbf{#1}\par\smallskip #2\end{caixa}}
+\newcommand{\origem}[1]{\par\smallskip{\noindent\footnotesize\emph{Na monografia.} #1\par}}
+\newcommand{\nota}[1]{\par\smallskip{\noindent\footnotesize #1\par}}
+\newcommand{\grafico}[3]{\begin{center}\includegraphics[width=#1\linewidth]{figuras/#2}\par{\footnotesize #3\par}\end{center}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\EP}{\operatorname{EP}}
+\newcommand{\FDR}{\operatorname{FDR}}
+\newcommand{\indic}{\mathbf{1}}
+\newcommand{\quest}[2]{\par\medskip\noindent\textbf{Questão #1.}\enspace #2\par}
+\newcommand{\sol}[2]{\par\medskip\noindent\textbf{Resolução #1.}\enspace #2\par}
+\setlist[enumerate]{label=\roman*.,leftmargin=32pt,topsep=5pt,itemsep=3pt}
+\raggedbottom
+\clubpenalty=9000\widowpenalty=9000
+
+\newcommand{\fonte}[2]{\hyperref[f#1]{#2}}
+\newcommand{\ajuste}[2]{\begin{caixa}\noindent\textbf{\color{vinho}Ajuste sugerido \enspace #1}\par\smallskip #2\end{caixa}}
+\newcommand{\ler}[1]{\par\smallskip{\noindent\footnotesize\textbf{\color{myexamplecolor}Na literatura}\quad #1\par}}

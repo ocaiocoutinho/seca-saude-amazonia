@@ -1,0 +1,105 @@
+\aula{Persistência, antecipação e adaptação}
+\section{Por que olhar de seis a doze meses à frente?}
+Para o SPEI-6 de junho, o balanço usa janeiro a junho. Em julho entram fevereiro a julho. Cinco dos seis meses coincidem. Em dezembro entram julho a dezembro, já sem sobreposição com junho. A correlação observada do índice cai de 0,878 em $t+1$ para 0,22 em $t+6$. Ausência de meses compartilhados não garante independência.
+
+O diagnóstico de antecipação inclui a seca corrente e sete indicadores futuros,
+\[
+ Y_{mt}=\phi S_{mt}+\sum_{k=6}^{12}\lambda_k S_{m,t+k}+\gamma_m+\delta_{s(m)t}+\varepsilon_{mt}.
+\]
+Se os municípios prestes a entrar em seca já têm mais internações, a interpretação do coeficiente corrente merece cautela. Cada $\lambda_k$ testa a associação com uma data futura, condicionada aos demais termos. A hipótese conjunta é $\lambda_6=\cdots=\lambda_{12}=0$.
+\grafico{.76}{F5_5_antecipacao.pdf}{Figura 14 da monografia. À esquerda, a cauda futura. À direita, o indicador de choque inesperado.}
+\noindent\textbf{Resultado.} A antecipação de seis meses tem coeficiente 0,660 e $p=0{,}055$. A de dez meses tem $p=0{,}073$. O teste conjunto reporta $p=0{,}214$. Perdemos doze meses ao exigir dados até $t+12$. São $760(204-12)=145.920$ linhas.
+
+\subsection*{A inovação climática}
+Projete o índice futuro nos valores do índice de $t-6$ a $t$ e nos efeitos fixos. Subtraia a previsão do realizado, $v_{m,t+k}=X_{m,t+k}-\widehat X_{m,t+k}$. Esse resíduo é ortogonal, na amostra, aos regressores incluídos na projeção linear. Isso não o torna independente de qualquer informação disponível.
+
+A monografia usa resíduos padronizados e também um indicador de resíduo abaixo de $-1$ desvio-padrão. Para os resíduos em 6, 9 e 12 meses, o teste conjunto dá $p=0{,}352$. Para os sete choques binários, $p=0{,}557$. São diagnósticos favoráveis, mas podem ter pouco poder contra certas violações.
+\origem{Tabela 12. Ao acrescentar seis defasagens, restam $760(204-12-6)=141.360$ observações.}
+
+\section{Primeiras diferenças e tratamentos recorrentes}
+Uma política de adoção permanente pode seguir a sequência $(0,0,1,1,1,1)$. Já uma seca pode seguir $(0,1,1,0,0,1)$. A primeira entrada não transforma o município em tratado para sempre. Na segunda sequência, as variações de $S$ são $+1,0,-1,0,+1$.
+
+Subtraia a equação do mês anterior da equação \eqref{linear}. Como $\gamma_m-\gamma_m=0$,
+\[
+ \Delta Y_{mt}=\phi\Delta S_{mt}+\Delta\delta_{s(m)t}+\Delta \varepsilon_{mt}.
+\]
+Na regressão em primeiras diferenças, as transições são centrais. Um segundo mês consecutivo de seca tem $\Delta S=0$, mesmo que $S=1$. Se a doença se manifesta gradualmente, a resposta no mês de entrada pode ser pequena em comparação à resposta durante o episódio.
+
+\begin{exemplo}{Quem serve de comparação para uma saída?}
+Considere quatro municípios da mesma UF, em duas datas.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Município & Exposição & Taxas & $\Delta Y$\\\midrule
+A & $0\to1$ & $10\to15$ & 5\\
+B & $0\to0$ & $10\to12$ & 2\\
+C & $1\to0$ & $16\to14$ & $-2$\\
+D & $1\to1$ & $16\to17$ & 1\\\bottomrule
+\end{tabular}
+\end{center}
+Para a entrada, compare A a B, que começou sem seca e continuou sem seca. O contraste é $5-2=3$. Para a saída, compare C a D, que começou seco e permaneceu seco. A saída muda a taxa em $-2-1=-3$. Invertendo o sinal para expressar o efeito da presença da seca, obtemos 3.
+\end{exemplo}
+O DID$_M$ agrega comparações desse tipo entre municípios que mudam e que permanecem na condição inicial. A interpretação requer tendências contrafactuais comparáveis e, na versão estática, ausência de efeitos retardados relevantes. A extensão dinâmica organiza a comparação a partir da primeira mudança e examina horizontes posteriores e placebos prévios.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Tabela 11 & Estimativa & EP & Unidade da última coluna\\\midrule
+Primeiras diferenças & 0,156 & 0,308 & 154.280 pares mensais\\
+DID$_M$ & 0,702 & 0,791 & 11.049 mudanças\\
+Mês da primeira mudança & 1,095 & 1,255 & 712 municípios\\\bottomrule
+\end{tabular}
+\end{center}
+No DID$_M$, a incerteza é estimada por 200 reamostragens de municípios com reposição, preservando suas séries inteiras. Esse é o \emph{bootstrap} por grupos. A versão dinâmica reporta $p=0{,}079$ para doze efeitos e $p=0{,}446$ para seis placebos. As estimativas de transição são imprecisas e oferecem apoio mais limitado a uma reação imediata.
+\origem{Seção 5.4 e notas da Tabela 11. Compare os denominadores antes de comparar o número de observações.}
+\ler{\fonte{10}{O artigo de 2020} fundamenta a comparação de transições. A versão a partir da primeira mudança está na \fonte{39}{revisão de 2023}.}
+
+\section{Painel anual e diferenças longas}
+No painel anual, $Y_{my}=\sum_{t\in y}Y_{mt}$ e $N^S_{my}=\sum_{t\in y}S_{mt}$. Some a equação mensal sob efeito contemporâneo constante. O intercepto municipal se torna $12\gamma_m$ e a soma dos efeitos estaduais por mês é um termo de UF por ano. Na ausência de outras dinâmicas, o termo de interesse se torna $\phi N^S_{my}$. Isso motiva comparar o coeficiente anual ao mensal.
+
+\begin{exemplo}{O que acontece se houver defasagem?}
+Suponha que o efeito no mês seja $\phi S_t+\psi S_{t-1}$. Somando doze meses,
+\[
+ \sum_{t=1}^{12}(\phi S_t+\psi S_{t-1})
+ =(\phi+\psi)N_y^S+\psi(S_{\text{dez. anterior}}-S_{\text{dez. atual}}).
+\]
+Quando $\psi>0$, a resposta se prolonga. Quando $\psi<0$, pode haver compensação. Dezembro mostra por que a fronteira do ano importa e por que a regressão anual não recupera automaticamente cada efeito mensal.
+\end{exemplo}
+A monografia estima uma versão sem defasagem anual e outra com o número de meses secos do ano anterior,
+\[
+ Y_{my}=\beta^A N^S_{my}+\rho N^S_{m,y-1}+\gamma_m+\delta_{s(m)y}+\varepsilon_{my}.
+\]
+Sem o termo anterior, obtemos 4,572 por 100 mil na soma anual por mês seco adicional. Isso equivale a $100(4{,}572/171{,}6)=2{,}66\%$ da média anual. Com o termo anterior, o coeficiente corrente é 4,417 e $\widehat\rho=-1{,}575$ com erro-padrão 2,024. O intervalo de $\rho$, aproximadamente $[-5{,}54\,;\,2{,}39]$, ainda comporta compensação.
+
+\subsection*{Uma diferença entre dois quinquênios}
+Calcule para cada município a média anual de 2021-2025 menos a de 2009-2013. Regresse a mudança da taxa na mudança do número médio de meses secos, incluindo indicadores de UF,
+\[
+ \Delta\overline Y_m=\beta^L\Delta\overline N^S_m+\delta_{s(m)}+\Delta\overline\varepsilon_m.
+\]
+A taxa anual média caiu 65,9 por 100 mil ao longo do período. Ainda assim, a inclinação pode ser positiva. Se A tiver queda de 45 e B queda de 65, A caiu 20 a menos. Se A também apresentar um mês seco adicional em relação a B, o contraste das mudanças será positivo.
+
+\begin{caixa}\textbf{Leitura da Tabela 9.} A estimativa de 20,793 tem EP de 10,621 e EP de Conley de 11,869. Com o segundo, $p\simeq0{,}080$. Há imprecisão e possíveis tendências locais distintas. Os números são compatíveis com intensificação, sem permitir concluir que a adaptação inexiste. Demonstrar que o coeficiente longo excede o anual exigiria testar a diferença considerando a incerteza dos dois.\end{caixa}
+\origem{Seções 4.2 e 5.2. A unidade anual soma taxas mensais. O painel longo tem uma linha por município.}
+\ler{\fonte{42}{Deschênes e Moretti} motivam o teste de antecipação. Os quatro horizontes são comparados na próxima seção.}
+
+
+\section{Quatro maneiras de usar o tempo}\label{lig9}
+\noindent\fonte{14}{Deschênes e Greenstone} usam flutuações anuais. \fonte{42}{Deschênes e Moretti} investigam se a mortalidade se antecipa após extremos térmicos. A monografia observa hospitalizações que podem ser repetidas, adiadas ou impedidas. A analogia indica o que procurar, sem determinar o sinal.
+\begin{center}\small
+\begin{tabular}{@{}p{.22\linewidth}p{.34\linewidth}p{.35\linewidth}@{}}
+\toprule
+Pergunta & Comparação & Onde aparece\\\midrule
+O que ocorre no mês seco? & Mês na cauda contra os demais, após efeitos fixos. & Tabela 8, diferença de 1,528 por 100 mil.\\[4pt]
+O que ocorre na troca? & Entradas e saídas contra municípios estáveis no estado anterior. & Tabela 11, DID$_M$ de 0,702 com EP de 0,791.\\[4pt]
+Há saldo no ano? & Taxa acumulada anual por mês seco adicional. & Tabela 9, 4,572 sem defasagem anual.\\[4pt]
+Como mudaram as trajetórias? & Mudanças entre médias de dois quinquênios dentro da UF. & Tabela 9, 20,793 com EP espacial de 11,869.\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Um município com três mudanças}
+Considere a trajetória $(0,1,1,0,1)$. As mudanças ocorrem em 2, 4 e 5. O exercício estático de \fonte{10}{de Chaisemartin e D'Haultf{\oe}uille} admite usar cada troca com controles adequados. Na definição dinâmica da \fonte{39}{revisão de 2023}, o primeiro evento é 2. Dois períodos depois, a unidade já saiu da seca. Um efeito nesse horizonte não equivale a três meses consecutivos de exposição. A decomposição de \fonte{19}{Goodman-Bacon} é útil para estudar adoção escalonada, com outra trajetória.
+
+\subsection*{Qual é o teste para afirmar intensificação?}
+A diferença pontual entre os contrastes longo e anual é $20{,}793-4{,}572=16{,}221$. Como os dados se sobrepõem, não some simplesmente as variâncias. Ainda que uma diferença fosse detectada, mudanças coincidentes de renda, infraestrutura e oferta hospitalar poderiam alterar o contraste.
+
+

@@ -1,0 +1,70 @@
+\aula{Do registro hospitalar à variável de seca}
+\section{Contagem, taxa e população exposta}
+Seja $C_{mt}$ o número de internações financiadas pelo SUS por doenças infecciosas intestinais (CID-10, A00-A09) de residentes no município $m$ no mês $t$. Uma mesma pessoa pode aparecer em mais de uma internação. O denominador $P_{mt}$ é a população residente. O desfecho do modelo linear é
+\begin{equation}
+Y_{mt}=100\,000\,\frac{C_{mt}}{P_{mt}}.
+\end{equation}
+Se $P_{mt}>0$, conhecer a população e a taxa permite recuperar a contagem. A contagem só admite inteiros, enquanto a taxa pode assumir valores fracionários. Mesmo a contagem \emph{esperada} pode ser fracionária. Uma média de 0,4 internação ao mês corresponde, por exemplo, a quatro internações ao longo de dez meses.
+
+\begin{exemplo}{O tamanho do município.}
+Em um mês, A registra duas internações e B registra vinte. Suponha uma internação adicional em cada local e mantenha fixa a população.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & População & $C$ inicial & $Y$ inicial & $Y$ final & $\Delta Y$\\\midrule
+A & 10.000 & 2 & 20 & 30 & 10\\
+B & 100.000 & 20 & 20 & 21 & 1\\\bottomrule
+\end{tabular}
+\end{center}
+A média simples dos acréscimos nas taxas é $(10+1)/2=5{,}5$. A taxa conjunta cresceu $100\,000(2/110\,000)=1{,}82$. A segunda conta dá mais peso a B. As duas descrevem os mesmos registros e respondem a perguntas diferentes.
+\end{exemplo}
+
+\section{Qual é a unidade de observação?}
+Entre janeiro de 2009 e dezembro de 2025 há $17\times12=204$ meses. O painel principal contém $760\times204=155.040$ linhas. Ao calcular a média das taxas, cada linha entra uma vez. A média de 14,300 é, portanto, uma taxa mensal média municipal. Uma taxa regional construída com a soma das internações e das populações pode ser diferente.
+
+Para entender por que as taxas oscilam mais em municípios pequenos, suponha provisoriamente que $\E(C\mid P)=Pr$ e $\Var(C\mid P)=Pr$, com $r$ constante. Então
+\[
+ \Var(Y\mid P)=\left(\frac{100\,000}{P}\right)^2Pr
+ =\frac{100\,000^2r}{P}.
+\]
+Essa conta ilustra a heterocedasticidade. A igualdade entre a média e a variância é uma hipótese do exemplo. Voltaremos a ela no capítulo \ref{ppml}.
+
+\begin{caixa}\textbf{Zero ou ausência de informação?} No SIH, a taxa principal vale zero em 57,0\% das linhas. No SIVEP-DDA, 5.987 municípios-mês ficaram sem semana informada. Atribuir zero a esses meses equivaleria a declarar que houve vigilância e nenhum caso. A análise de casos semanais usa $155.040-5.987=149.053$ observações.\end{caixa}
+\origem{Capítulo 3, especialmente as Tabelas 4 e 5 e a discussão da vigilância sentinela.}
+
+
+\section{Como ler o SPEI de seis meses}
+A precipitação isolada não mede toda a disponibilidade hídrica. Para evitar confusão com a população, denote a chuva por $B_t$ e a evapotranspiração potencial por $\mathrm{PET}_t$. Omitindo o município, o balanço acumulado e o índice são
+\begin{equation}
+ D_t^{(6)}=\sum_{j=0}^{5}(B_{t-j}-\mathrm{PET}_{t-j}),
+ \qquad X_t=\mathrm{SPEI}^{(6)}_t=\Phi^{-1}\!\left[F(D_t^{(6)})\right].
+\end{equation}
+Primeiro somamos seis saldos mensais. Depois, a distribuição acumulada ajustada $F$ situa esse saldo na história climática local. Finalmente, a inversa da distribuição acumulada normal padrão $\Phi$ traduz a posição em uma escala comum. Se $F(D)=0{,}0668$, então $X\simeq-1{,}50$. Um saldo negativo em milímetros, sozinho, não determina o sinal do índice. Importa quão incomum foi o saldo para o local.
+
+A monografia ajusta uma distribuição log-logística de três parâmetros por L-momentos. São combinações lineares de estatísticas de ordem, isto é, de valores ordenados. Por exemplo, o primeiro L-momento é a média e o segundo é metade da diferença absoluta esperada entre duas observações independentes da mesma distribuição. Essas medidas ajudam a ajustar localização, dispersão e forma antes da transformação em quantil normal.
+\grafico{.83}{F3_4_histograma_spei.pdf}{Histograma da monografia. As barras vermelhas representam a cauda seca.}
+\begin{exemplo}{Por que a cauda tem 11,6\% se $\Phi(-1{,}5)\simeq6{,}68\%$?}
+A referência do ajuste cobre 1981-2025. Já o painel começa em 2009 e tem média $-0{,}268$ e desvio-padrão $1{,}022$. A transformação usa uma distribuição ajustada, sem impor frequência exata à subamostra. Na Tabela 2, a frequência é $(5.413+12.565)/155.040=11{,}60\%$.\end{exemplo}
+\noindent\textbf{Duas ponderações.} O índice principal pondera o clima dentro do município pela localização da população. Isso define a exposição. Dar peso populacional a cada linha da regressão é outra operação e muda a influência relativa dos municípios na estimação.
+\origem{Seção 3.2 e Tabela 2. O indicador de cauda seca é $S_{mt}=\indic\{X_{mt}\leq-1{,}5\}$.}
+
+
+\section{Qual é a fonte de cada medida?}\label{lig3}
+O evento climático, o local atingido e o total de pessoas afetadas possuem unidades próprias e provêm de fontes distintas.
+
+\subsection*{Da seca regional ao registro de uma comunidade}
+\noindent\textbf{2015-2016.} \fonte{24}{Jiménez-Muñoz et al.} registram contrastes entre o leste e o oeste da Amazônia. A ocorrência de El Niño não determina mecanicamente o SPEI de todo município. Essa heterogeneidade é justamente o que permite comparar localidades em um mesmo estado e mês.
+
+\medskip\noindent\textbf{2023-2024.} \fonte{16}{Espinoza et al.} documentam 12,70 m no porto de Manaus em outubro de 2023. \fonte{50}{Marengo et al.} documentam a interrupção da navegação. O \fonte{44}{relatório estadual} registra 12,11 m em outubro de 2024. A queda entre as duas marcas é de 59 cm. É uma medida de nível em uma estação, não uma medida padronizada de seca para todos os municípios.
+
+
+\subsection*{Como se passa da grade à população?}
+\fonte{0}{Abatzoglou et al.} descrevem o produto climático. \fonte{12}{Dell, Jones e Olken} discutem a exposição vivida pela população. \fonte{35}{Vicente-Serrano et al.} explicam a acumulação e a padronização. Para duas células de mesma área, com saldos de $-20$ e $-80$ mm e 90\% dos moradores na primeira, obtemos
+\[
+ D_{\text{área}}=(-20-80)/2=-50,\qquad D_{\rm pop}=0{,}9(-20)+0{,}1(-80)=-26.
+\]
+A padronização depende da série de referência de cada agregado. Os $24$ mm de diferença não se convertem em uma quantidade fixa de pontos de SPEI. A monografia emprega a grade populacional de 2015 do WorldPop e as atualizações do TerraClimate posteriores à publicação original.
+
+\subsection*{Como se passa de uma doença a um código?}
+O \fonte{49}{grupo da CID} delimita A00-A09 e o \fonte{48}{Ministério da Saúde} define o campo de diagnóstico principal. \fonte{47}{Chuaykaew et al.} ilustram esse recorte em outra base. A monografia cita \fonte{38}{Yu et al.} para motivar o mecanismo, enquanto o filtro empregado no SIH segue a classificação da CID-10. A identificação do agente e da via de transmissão é uma pergunta adicional.
+

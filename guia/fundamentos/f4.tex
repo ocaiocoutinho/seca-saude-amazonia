@@ -1,0 +1,55 @@
+\aula{Modelos não lineares e verossimilhança}\label{fmv}
+\section{Por que sair da reta}
+Contagens não podem ser negativas e proporções estão entre zero e um. Uma reta pode prever valores impossíveis e impõe o mesmo efeito absoluto a municípios com níveis muito diferentes. Um modelo não linear transforma a combinação linear das explicativas por meio de uma função $m$,
+\[
+ \E(y\mid x)=m(x'\beta) ,
+\]
+o que se lê como a média de $y$, para um dado conjunto de características $x$, ser obtida ao se aplicar $m$ ao índice $x'\beta$. O efeito de uma variável passa a ser $m'(x'\beta)\beta_j$ e depende, portanto, do ponto em que é avaliado.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Modelo & $m(x'\beta)$ & Efeito marginal & Uso\\\midrule
+Linear & $x'\beta$ & $\beta_j$ & qualquer resposta\\
+Poisson & $e^{x'\beta}$ & $e^{x'\beta}\beta_j$ & contagens e variáveis não negativas\\
+Logit & $1/(1+e^{-x'\beta})$ & $m(1-m)\beta_j$ & respostas binárias\\
+Probit & $\Phi(x'\beta)$ & $\varphi(x'\beta)\beta_j$ & respostas binárias\\
+\bottomrule
+\end{tabular}
+\end{center}
+Para uma variável binária, como a cauda seca, o mais transparente é comparar as duas previsões, com $S=1$ e com $S=0$. Pode-se calcular essa diferença para cada município e tirar a média, o efeito marginal médio, ou avaliá-la em um município de referência, e os dois números não precisam coincidir.
+\begin{exemplo}{O mesmo coeficiente em dois municípios.}
+Com o coeficiente de Poisson da monografia, 0,040, um mês seco multiplica a taxa esperada por $e^{0{,}040}\simeq1{,}041$. Em um município cuja taxa é de 5 por 100 mil, isso representa 0,20 internação adicional por 100 mil. Em outro, com taxa de 30, representa 1,22. O modelo linear, por outro lado, atribui aos dois o mesmo acréscimo de 1,528.
+\end{exemplo}
+
+\section{Quase-verossimilhança}\label{quasemv}
+No modelo de Poisson, supõe-se que
+\[
+ \E(y_i\mid x_i)=e^{x_i'\beta} ,
+\]
+isto é, que a média da contagem, entre as observações que possuem as características $x_i$, seja a exponencial de uma soma ponderada dessas características. A exponencial garante que a média prevista seja sempre positiva e faz com que cada variável atue de forma multiplicativa. Na monografia, $x_i'\beta$ corresponde a $\beta S_{mt}+\gamma_m+\delta_{s(m)t}$, somado ao logaritmo da população, de modo que a hipótese afirma que o número esperado de internações de um município em um mês depende de seu tamanho, de seu nível habitual, do que ocorre em seu estado naquele mês e de estar ou não em seca.
+
+A log-verossimilhança da Poisson, exceto pelos termos que não dependem de $\beta$, é $\sum_i[y_i x_i'\beta-e^{x_i'\beta}]$, e a sua condição de primeira ordem é
+\[
+ \sum_i x_i\big(y_i-e^{x_i'\beta}\big)=0 .
+\]
+O termo entre parênteses é a diferença entre o observado e o previsto. A equação exige, portanto, que os erros de previsão não possuam relação com nenhuma das explicativas, a mesma lógica dos mínimos quadrados. Para o indicador de seca, por exemplo, ela impõe que o total de internações previsto nos meses secos seja igual ao total observado neles.
+
+Essa equação identifica $\beta$ sempre que a média estiver corretamente especificada, ainda que $y$ não siga uma Poisson, não seja inteiro ou possua variância diferente da média. Isso ocorre porque ela só emprega a média condicional e não as demais características da distribuição. O que deixa de valer é a variância calculada pela informação de Fisher, $I^{-1}$, e é necessário empregar a fórmula sanduíche,
+\[
+ \widehat V=\widehat A^{-1}\widehat B\widehat A^{-1},\qquad \widehat A=\sum_i e^{x_i'\widehat\beta}x_ix_i',
+\]
+em que $\widehat A$ mede a curvatura da função e $\widehat B$ é a variância estimada da condição de primeira ordem, calculada, na monografia, com agrupamento por município. O método se denomina, por isso, Poisson por \textbf{pseudo-máxima verossimilhança}, ou PPML, visto que utiliza a função da Poisson sem supor que ela seja a distribuição verdadeira.
+
+\section{O problema de tirar o logaritmo}
+Uma alternativa seria aplicar o logaritmo à taxa e estimar por mínimos quadrados. Há duas dificuldades. A primeira é que $\ln0$ não existe e 57,0\% dos municípios-mês não registram internações. A segunda é que a média do logaritmo não é o logaritmo da média. Se $y=e^{x'\beta}\eta$, com $\E(\eta\mid x)=1$, então $\E(\ln y\mid x)=x'\beta+\E(\ln\eta\mid x)$. Pela desigualdade de Jensen, o último termo é negativo e, se a dispersão de $\eta$ mudar com $x$, ele também muda com $x$, de modo que a regressão não recupera $\beta$.
+
+Somar uma constante, como em $\ln(1+y)$, produz um coeficiente que varia com a unidade de medida de $y$. Dessa forma, medir a taxa por mil ou por 100 mil habitantes alteraria a resposta, que não pode ser lida como uma porcentagem quando há muitos zeros. O PPML acomoda os zeros sem transformar a variável.
+
+\section{Efeitos fixos em modelos não lineares}
+Estimar milhares de interceptos com poucas observações para cada um costuma contaminar os demais coeficientes, o denominado problema dos parâmetros incidentais. A Poisson é uma exceção importante, pois o efeito fixo pode ser eliminado algebricamente. Em $\lambda_{mt}=\exp(\gamma_m+\beta S_{mt})$, a condição de primeira ordem para $\gamma_m$ resulta em
+\[
+ e^{\widehat\gamma_m}=\frac{\sum_t y_{mt}}{\sum_t e^{\beta S_{mt}}},
+\]
+ou seja, o nível de cada município é o total de internações observado dividido pelo que a seca, sozinha, levaria a prever. Substituída essa expressão, resta uma função apenas de $\beta$.
+
+Um município sem nenhuma internação em todo o período teria $\widehat\gamma_m\to-\infty$ e não informa $\beta$, visto que não há variação a explicar. Trata-se de um caso de \textbf{separação} e essas observações são retiradas. Com dois ou mais conjuntos de efeitos fixos, como os de município e os de estado por mês, os programas para alta dimensão alternam projeções ponderadas até que os resultados convirjam.

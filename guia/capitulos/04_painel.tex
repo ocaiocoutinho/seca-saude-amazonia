@@ -1,0 +1,121 @@
+\aula{Efeitos fixos e identificação}\label{painel}
+\section{Quem é comparado com quem?}
+Suponha que A registre mais internações que B mesmo em meses normais. Compará-los apenas no mês de seca de A atribuiria ao clima parte dessa diferença permanente. Comparar A consigo mesmo já elimina esse problema, mas permite que uma epidemia estadual coincidente com a seca explique a variação. O modelo combina as duas comparações.
+\begin{equation}\label{linear}
+ Y_{mt}=\phi S_{mt}+\gamma_m+\delta_{s(m)t}+\varepsilon_{mt}.
+\end{equation}
+O efeito fixo $\gamma_m$ representa um intercepto para cada município. O termo $\delta_{s(m)t}$ permite um intercepto para cada combinação de UF e mês datado. Janeiro de 2023 e janeiro de 2024 no Pará têm interceptos distintos. O Amazonas pode seguir outra trajetória nos mesmos meses.
+
+\begin{exemplo}{Uma diferença em diferenças.}
+A e B ficam no mesmo estado. Só A entra na cauda seca no segundo mês. Anote as taxas por 100 mil habitantes.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Município & Antes & Depois & Variação\\\midrule
+A & 18 & 24 & $+6$\\
+B & 10 & 12 & $+2$\\\bottomrule
+\end{tabular}
+\end{center}
+A diferença entre municípios no segundo mês é 12. A mudança em A é 6. Se, sem a seca, A tivesse acompanhado a variação de B, sua taxa seria $18+2=20$. O efeito estimado é $24-20=4$, ou $(24-18)-(12-10)=4$.
+\end{exemplo}
+
+\section{O que precisa ser verdadeiro?}
+Uma campanha local de busca ativa iniciada apenas em A no segundo mês poderia elevar seus registros. Se ela coincidir sistematicamente com as secas por uma razão externa ao mecanismo, nem $\gamma_m$ nem $\delta_{s(m)t}$ a removerão. Um fator que seja consequência da própria seca, por sua vez, pode ser um canal do efeito total.
+
+Na versão estática com efeito comum, uma condição suficiente forte é a exogeneidade estrita, que pode ser escrita, abreviadamente, como
+\[
+ \E(\varepsilon_{mt}\mid S_{m1},\ldots,S_{mT},\gamma_m,\{\delta_{s(m)t}\}_{t=1}^{T})=0.
+\]
+Na linguagem dos resultados potenciais, precisamos que, descontados os efeitos fixos, a localização e o momento do choque sejam alheios às trajetórias contrafactuais relevantes. A origem meteorológica da seca ajuda a sustentar a premissa. Persistência, choques locais e transbordamentos entre municípios ainda requerem exame.
+
+\banca{Por que não basta dizer que a chuva é exógena?}{É improvável que internações provoquem uma seca. Isso afasta uma direção de causalidade reversa. Ainda é necessário discutir o que acompanha a seca e poderia afetar as internações, além de como a exposição e os registros foram medidos.}
+\origem{Seções 4.1 e 4.2. A diferença em diferenças está no capítulo \ref{fcausal}.}
+
+\section{Demonstração por resíduos}
+No modelo de regressão múltipla, o efeito parcial de $S$ usa a parte de $S$ que as demais variáveis não explicam. Empilhe as observações, represente as colunas independentes dos efeitos fixos por $F$ e agrupe os interceptos em $a$. O problema de mínimos quadrados é
+\[
+ \min_{\phi,a}(Y-S\phi-Fa)'(Y-S\phi-Fa).
+\]
+Mantendo $\phi$ fixo, a condição de primeira ordem para $a$ dá $F'(Y-S\phi-F\widehat a)=0$. Portanto,
+\[
+ \widehat a(\phi)=(F'F)^{-1}F'(Y-S\phi).
+\]
+Ao substituir, o resíduo passa a ser $M_F(Y-S\phi)$, com $M_F=I-F(F'F)^{-1}F'$. Como $M_F$ é simétrica e idempotente, o problema se reduz a regredir $\widetilde Y=M_FY$ em $\widetilde S=M_FS$. A condição $\widetilde S'(\widetilde Y-\widetilde S\widehat\phi)=0$ fornece o resultado de Frisch-Waugh-Lovell,
+\begin{equation}\label{fwl}
+ \widehat\phi=\frac{\sum_{mt}\widetilde S_{mt}\widetilde Y_{mt}}
+ {\sum_{mt}\widetilde S_{mt}^{\,2}}.
+\end{equation}
+Isso explica o verbo \emph{absorver}. É possível eliminar o componente ajustado pelos efeitos fixos sem imprimir milhares de interceptos. No painel balanceado, com cada município pertencendo sempre à mesma UF e pesos iguais, para $Z=Y$ ou $S$ podemos calcular
+\[
+ \widetilde Z_{mt}=Z_{mt}-\overline Z_{m\cdot}-\overline Z_{s(m)t}
+                         +\overline Z_{s(m)\cdot}.
+\]
+Subtraímos a média do município e a da UF naquela data. Somamos de volta a média geral da UF, descontada duas vezes. Em subamostras desbalanceadas, a projeção continua válida, mas essa receita de uma única passagem pode falhar.
+
+\begin{exemplo}{Refazendo o exemplo anterior por MQO.}
+A média das quatro taxas é 16 e a de $S$ é 0,25. Para A no segundo mês, $\widetilde Y=24-21-18+16=1$ e $\widetilde S=1-0{,}5-0{,}5+0{,}25=0{,}25$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Linha & $S$ & $\widetilde S$ & $\widetilde Y$ & $\widetilde S\widetilde Y$ & $\widetilde S^2$\\\midrule
+A, antes  &0&$-0{,}25$&$-1$&0,25&0,0625\\
+A, depois &1&$0{,}25$&$1$&0,25&0,0625\\
+B, antes  &0&$0{,}25$&$1$&0,25&0,0625\\
+B, depois &0&$-0{,}25$&$-1$&0,25&0,0625\\\bottomrule
+\end{tabular}
+\end{center}
+Aplicando \eqref{fwl}, obtemos $1/0{,}25=4$. Se ambos entrassem juntos na seca, teríamos $\widetilde S=0$ nas quatro linhas. Nesse pequeno painel, nenhuma variação distinguiria a seca do efeito da data.
+\end{exemplo}
+\noindent\textbf{No painel real.} A seca pode começar, terminar e voltar. Com impactos heterogêneos, o coeficiente pode combinar comparações com pesos diferentes, inclusive negativos. A conta de duas datas ensina a projeção, sem garantir que todo contraste do painel seja um efeito causal simples.
+\ler{\fonte{23}{Hsiang (2016)} fundamenta o uso de flutuações meteorológicas. \fonte{41}{Hsiang (2010)} é um exemplo sobre produção econômica.}
+
+
+\section{Oito faixas, sete coeficientes e duas referências}
+Agora substitua a variável binária por indicadores para as faixas do SPEI. A soma dos oito indicadores é sempre um. Com interceptos, manter todos produziria multicolinearidade perfeita. Omitindo a faixa neutra $(-0{,}5\,;\,0{,}5)$, obtém-se
+\begin{equation}
+ Y_{mt}=\sum_{k\ne0}\beta_k\indic\{X_{mt}\in b_k\}+\gamma_m+\delta_{s(m)t}+\varepsilon_{mt}.
+\end{equation}
+\grafico{.73}{F5_1_escada_diarreia.pdf}{Figura 11 da monografia. O círculo vazio marca o zero imposto à categoria de referência.}
+Leia primeiro o eixo horizontal. Mover-se para a esquerda significa maior déficit. Depois leia a altura em relação a zero. As barras verticais mostram a incerteza individual de cada comparação com a faixa neutra. Para comparar dois pontos entre si, precisamos de outro teste.
+
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Exposição & Referência & Acréscimo por 100 mil & \% da média\\\midrule
+Extrema, $X\leq-2$ & Neutra & 2,651 & 18,5\\
+Severa, $-2<X\leq-1{,}5$ & Neutra & 1,948 & 13,6\\
+Cauda, $X\leq-1{,}5$ & Todos os demais meses & 1,528 & 10,7\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{exemplo}{De onde vêm os 10,7\%?}
+A Tabela 8 divide $1{,}528$ pela média geral $14{,}300$ e multiplica por 100. O denominador inclui também os meses secos. O resultado exprime o tamanho do coeficiente em relação à média da amostra. Para calcular uma variação percentual em relação ao contrafactual, seria preciso conhecer a taxa prevista sem a seca para a comparação desejada.
+\end{exemplo}
+A média simples de 2,651 e 1,948 seria 2,2995. Nem mesmo ponderar esses coeficientes pelas frequências resolve o problema. Ao condensar as faixas, mudamos a referência e reestimamos a regressão. Os meses de seca leve e moderada passam a fazer parte do grupo com $S=0$.
+
+\banca{Como ler o coeficiente de 1,528?}{Na especificação binária, um mês na cauda seca está associado a 1,528 internação adicional pelo SUS por infecções intestinais por 100 mil habitantes, em relação aos demais meses, descontados os efeitos fixos municipais e de UF por mês.}
+\origem{Tabelas 7 e 8. A classificação exata nos limites segue a Tabela 2.}
+
+
+\section{Quando dois choques entram na mesma regressão}\label{lig4}
+\noindent\fonte{23}{Hsiang} e \fonte{12}{Dell, Jones e Olken} explicam a utilidade de observar o mesmo lugar em diferentes condições meteorológicas. \fonte{29}{Sá et al.} perguntam quanto o clima ajuda a prever doenças. A pergunta causal exige ir além da previsão. Para interpretá-la, identifique de onde vem a variação que resta depois dos controles.
+
+\subsection*{Uma extensão da demonstração por resíduos}
+Sejam $S_i$ a cauda seca, $B_i$ a cota muito baixa e $Z$ os efeitos fixos. A letra $i$ representa um município-mês. Retire de $S$ sua projeção sobre $Z$ e $B$, chamando o resíduo de $r$. Pela ortogonalidade, $\sum r_i B_i=0$. Se a resposta à cota variar entre observações, escreva
+\[
+ Y_i=\beta S_i+\eta_i B_i+Z_i'\delta+\varepsilon_i.
+\]
+Como $\sum r_i S_i=\sum r_i^2$, a aplicação de \eqref{fwl} dá, para qualquer constante $\bar\eta$,
+\[
+ \widehat\beta=\beta+
+ \frac{\sum_i r_i(\eta_i-\bar\eta)B_i}{\sum_i r_i^2}
+ +\frac{\sum_i r_i \varepsilon_i}{\sum_i r_i^2}.
+\]
+Se a resposta à cota for constante, o termo central desaparece. A ortogonalidade a $B$ não implica ortogonalidade a $(\eta_i-\bar\eta)B_i$. Essa conta simplificada ilustra o problema examinado por \fonte{53}{de Chaisemartin e D'Haultf{\oe}uille no NBER 30564}.
+
+\begin{exemplo}{Como um produto pode sobreviver?}
+Olhe apenas duas observações com $B=1$ em uma ilustração de resíduos. Se $r_1=0{,}2$ e $r_2=-0{,}2$, a contribuição a $\sum r_i B_i$ é zero. Com $\eta_1=3$ e $\eta_2=1$, a contribuição a $\sum r_i\eta_i B_i$ vale $0{,}6-0{,}2=0{,}4$. O sinal se inverte se trocarmos as respostas. O exemplo ilustra uma possibilidade, sem medir seu tamanho no painel.
+\end{exemplo}
+
+\noindent\textbf{Tabela 17.} O ajuste simultâneo dá 1,731 para a seca e 0,371 para a cota. As duas associações são condicionais. Se a cota também responder à seca, mantê-la fixa pode retirar uma parte do canal causal. O problema de controlar um mediador é distinto da heterogeneidade demonstrada acima.
+
+
