@@ -334,7 +334,7 @@ def monta():
         h1=f'<span class="hn">{p["num"]}</span> {html.escape(p["titulo"])}' if p['num'] else html.escape(p['titulo'])
         lat=lateral(p['slug'])
         topo=(f'<h1>{h1}</h1>' if g!='ini' else '')+('<p class="autor">Caio Gabriel Viana Coutinho. Monografia em Ciências Econômicas, Universidade Federal de Pernambuco, 2026</p>'+MODO if g=='mono' else '')
-        d={'TITULO':html.escape(p['titulo']),'TOPO':topo,'MIG':mig,'ABAS':abas(g),'LATERAL':lat,'CONTEUDO':p['html'],'INDICE':extra,'NAV':nav,'SLUG':p['slug'][:-5],'V':v,'BASE':hashlib.sha1(p['html'].encode()).hexdigest()[:10],'TIPO':p['tipo'],'ABA':ab,'EDITA':'0' if ab in('ini','dados','cod') else '1','LAT':'com' if lat else 'sem'}
+        d={'TITULO':html.escape('Início' if g=='ini' else 'Monografia' if g=='mono' else p['titulo']),'TOPO':topo,'MIG':mig,'ABAS':abas(g),'LATERAL':lat,'CONTEUDO':p['html'],'INDICE':extra,'NAV':nav,'SLUG':p['slug'][:-5],'V':v,'BASE':hashlib.sha1(p['html'].encode()).hexdigest()[:10],'TIPO':p['tipo'],'ABA':ab,'EDITA':'0' if ab in('ini','dados','cod') else '1','LAT':'com' if lat else 'sem'}
         s=re.sub(r'\{\{(\w+)\}\}',lambda m:d[m[1]],mod)
         (OUT/p['slug']).write_text(s,encoding='utf-8')
         if g=='mono':
