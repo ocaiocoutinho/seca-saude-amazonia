@@ -316,9 +316,8 @@ def lateral(atual):
     return h
 MODO='<div class="modo"><div class="seg" role="group" aria-label="Forma de leitura"><button type="button" data-modo="site" aria-pressed="true">Ler no site</button><button type="button" data-modo="pdf" aria-pressed="false">Ver em PDF</button></div><a class="b" href="pdf/monografia.pdf" download="Monografia Caio Coutinho.pdf">Baixar o PDF</a></div><iframe id="visor" title="Monografia em PDF" hidden></iframe>'
 def monta():
-    mod=le(AQUI/'modelo.html'); busca=[]
+    mod=le(AQUI/'modelo.html')
     v=hashlib.sha1((le(OUT/'assets/app.js')+le(OUT/'assets/graficos.js')+le(OUT/'assets/style.css')).encode()).hexdigest()[:8]
-    limpa_tx=lambda h:re.sub(r'\s+',' ',tira(re.sub(r'<span class="m"[^>]*data-tex="([^"]*)"[^>]*></span>',' ',h))).strip()
     for i,p in enumerate(PAG):
         g=p['grupo']; ab=aba(g); fs=[x for x in PAG if x['pai']==p['slug']] if p['tipo']=='cap' and g!='obras' else []
         extra='<nav class="indice" aria-label="Seções do capítulo">'+''.join(f'<a href="{x["slug"]}"><span>{x["num"]}</span>{html.escape(x["titulo"])}</a>' for x in fs)+'</nav>' if fs else ''
@@ -337,10 +336,6 @@ def monta():
         d={'TITULO':html.escape('Início' if g=='ini' else 'Monografia' if g=='mono' else p['titulo']),'TOPO':topo,'MIG':mig,'ABAS':abas(g),'LATERAL':lat,'CONTEUDO':p['html'],'INDICE':extra,'NAV':nav,'SLUG':p['slug'][:-5],'V':v,'BASE':hashlib.sha1(p['html'].encode()).hexdigest()[:10],'TIPO':p['tipo'],'ABA':ab,'MARCA':'0' if ab in('ini','dados','cod','sobre') else '1','LAT':'com' if lat else 'sem'}
         s=re.sub(r'\{\{(\w+)\}\}',lambda m:d[m[1]],mod)
         (OUT/p['slug']).write_text(s,encoding='utf-8')
-        if g=='mono':
-            for a,num,tt,nv,x in SEC: busca.append(dict(s='monografia.html#'+a,t=((num+' ') if num else '')+tt,g='Monografia',x=limpa_tx(x)))
-        else: busca.append(dict(s=p['slug'],t=((p['num']+' ') if p['num'] else '')+p['titulo'],g=gn or 'Início',x=limpa_tx(p['html'])))
-    (OUT/'assets/busca.json').write_text(json.dumps(busca,ensure_ascii=False),encoding='utf-8')
     # endereços da versão anterior do site
     velhos={'mono-resumo':'monografia.html#resumo','pdf':'monografia.html#pdf'}
     velhos.update({'mono-'+a[1:]:'monografia.html#'+a for a,*_ in SEC if re.match(r's\d',a)})

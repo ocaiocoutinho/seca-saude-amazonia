@@ -1,5 +1,5 @@
 'use strict';
-/* Fórmulas, marcação de trechos, navegação e busca. O texto é gerado por site/build.py. */
+/* Fórmulas, marcação de trechos, navegação. O texto é gerado por site/build.py. */
 (function(){
 const $=s=>document.querySelector(s),B=document.body,slug=B.dataset.slug,base=B.dataset.base,art=$('#texto');
 const marcavel=B.dataset.marca==='1',KM='marcas:'+slug;
@@ -56,16 +56,12 @@ art.addEventListener('mousemove',mostra);art.addEventListener('mouseleave',()=>d
 /* ---------- endereço com âncora ---------- */
 if(location.hash){const a=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(a){const x=a.closest('details');if(x)x.open=true;a.scrollIntoView()}}
 
-/* ---------- navegação, busca e tema ---------- */
+/* ---------- navegação e tema ---------- */
 $('#b-tema').onclick=()=>{const t=document.documentElement.dataset.tema==='escuro'?'claro':'escuro';document.documentElement.dataset.tema=t;guarda.por('tema',t,localStorage)};
 const menu=v=>{B.classList.toggle('aberto',v);$('#b-menu').setAttribute('aria-expanded',v);if(v)$('#lateral').querySelector('.on')?.scrollIntoView({block:'center'})};
-$('#b-menu').onclick=()=>menu(!B.classList.contains('aberto'));$('#veu').onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);ach.hidden=true;fl.hidden=true}});
+$('#b-menu').onclick=()=>menu(!B.classList.contains('aberto'));$('#veu').onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);fl.hidden=true}});
 {const l=$('#lateral'),o=l.querySelector('.on');if(o){const r=o.offsetTop-l.clientHeight/2;if(r>0)l.scrollTop=r}}
-const bus=$('#busca'),ach=$('#achados');let ind;const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-bus.addEventListener('input',async()=>{const q=nz(bus.value.trim());if(q.length<2){ach.hidden=true;return}ind=ind||fetch('assets/busca.json').then(r=>r.json()).then(l=>l.map(p=>({...p,n:nz(p.x),m:nz(p.t)})));const l=await ind,ps=q.split(/\s+/);const r=l.map(p=>{if(!ps.every(w=>p.m.includes(w)||p.n.includes(w)))return null;return{p,v:ps.filter(w=>p.m.includes(w)).length*20+(p.n.includes(q)?8:0)+Math.min(6,p.n.split(ps[0]).length)}}).filter(Boolean).sort((a,b)=>b.v-a.v).slice(0,14);
- ach.innerHTML=r.map(({p})=>{let i=p.n.indexOf(q);if(i<0)i=p.n.indexOf(ps[0]);const t=i<0?p.x.slice(0,110):(i>45?'…':'')+p.x.slice(Math.max(0,i-45),i+75)+'…';return`<a href="${p.s}"><b>${esc(p.t)}</b>${esc(p.g)}. ${esc(t)}</a>`}).join('')||'<p>Nenhuma página encontrada.</p>';ach.hidden=false});
-bus.addEventListener('keydown',e=>{const l=[...ach.querySelectorAll('a')];let i=l.findIndex(a=>a.matches('.on'));if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();l[i]?.classList.remove('on');i=(i+(e.key==='ArrowDown'?1:-1)+l.length)%l.length;l[i]?.classList.add('on');l[i]?.scrollIntoView({block:'nearest'})}else if(e.key==='Enter'&&l.length)location.href=(l[i]||l[0]).href});
-document.addEventListener('click',e=>{if(!e.target.closest('.busca'))ach.hidden=true});
+const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 /* ---------- monografia: site ou PDF e sumário que acompanha a leitura ---------- */
 if(B.dataset.aba==='mono'){
  const v=$('#visor'),modo=m=>{const p=m==='pdf';B.classList.toggle('pdf',p);v.hidden=!p;if(p&&!v.src)v.src='pdf/monografia.pdf';document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===m));dispatchEvent(new Event('scroll'))};
