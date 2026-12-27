@@ -1,0 +1,761 @@
+id_municipio_6,id_municipio_7,meso_id,meso_nome,uf
+110001,1100015,1102,Leste Rondoniense,RO
+110002,1100023,1102,Leste Rondoniense,RO
+110003,1100031,1102,Leste Rondoniense,RO
+110004,1100049,1102,Leste Rondoniense,RO
+110005,1100056,1102,Leste Rondoniense,RO
+110006,1100064,1102,Leste Rondoniense,RO
+110007,1100072,1102,Leste Rondoniense,RO
+110008,1100080,1101,Madeira-Guaporé,RO
+110009,1100098,1102,Leste Rondoniense,RO
+110010,1100106,1101,Madeira-Guaporé,RO
+110011,1100114,1102,Leste Rondoniense,RO
+110012,1100122,1102,Leste Rondoniense,RO
+110013,1100130,1102,Leste Rondoniense,RO
+110014,1100148,1102,Leste Rondoniense,RO
+110015,1100155,1102,Leste Rondoniense,RO
+110018,1100189,1102,Leste Rondoniense,RO
+110020,1100205,1101,Madeira-Guaporé,RO
+110025,1100254,1102,Leste Rondoniense,RO
+110026,1100262,1102,Leste Rondoniense,RO
+110028,1100288,1102,Leste Rondoniense,RO
+110029,1100296,1102,Leste Rondoniense,RO
+110030,1100304,1102,Leste Rondoniense,RO
+110032,1100320,1102,Leste Rondoniense,RO
+110033,1100338,1101,Madeira-Guaporé,RO
+110034,1100346,1102,Leste Rondoniense,RO
+110037,1100379,1102,Leste Rondoniense,RO
+110040,1100403,1102,Leste Rondoniense,RO
+110045,1100452,1101,Madeira-Guaporé,RO
+110050,1100502,1102,Leste Rondoniense,RO
+110060,1100601,1102,Leste Rondoniense,RO
+110070,1100700,1101,Madeira-Guaporé,RO
+110080,1100809,1101,Madeira-Guaporé,RO
+110090,1100908,1102,Leste Rondoniense,RO
+110092,1100924,1102,Leste Rondoniense,RO
+110094,1100940,1101,Madeira-Guaporé,RO
+110100,1101005,1102,Leste Rondoniense,RO
+110110,1101104,1101,Madeira-Guaporé,RO
+110120,1101203,1102,Leste Rondoniense,RO
+110130,1101302,1102,Leste Rondoniense,RO
+110140,1101401,1102,Leste Rondoniense,RO
+110143,1101435,1102,Leste Rondoniense,RO
+110145,1101450,1102,Leste Rondoniense,RO
+110146,1101468,1102,Leste Rondoniense,RO
+110147,1101476,1102,Leste Rondoniense,RO
+110148,1101484,1102,Leste Rondoniense,RO
+110149,1101492,1101,Madeira-Guaporé,RO
+110150,1101500,1102,Leste Rondoniense,RO
+110155,1101559,1102,Leste Rondoniense,RO
+110160,1101609,1102,Leste Rondoniense,RO
+110170,1101708,1102,Leste Rondoniense,RO
+110175,1101757,1102,Leste Rondoniense,RO
+110180,1101807,1102,Leste Rondoniense,RO
+120001,1200013,1202,Vale do Acre,AC
+120005,1200054,1202,Vale do Acre,AC
+120010,1200104,1202,Vale do Acre,AC
+120013,1200138,1202,Vale do Acre,AC
+120017,1200179,1202,Vale do Acre,AC
+120020,1200203,1201,Vale do Juruá,AC
+120025,1200252,1202,Vale do Acre,AC
+120030,1200302,1201,Vale do Juruá,AC
+120032,1200328,1201,Vale do Juruá,AC
+120033,1200336,1201,Vale do Juruá,AC
+120034,1200344,1202,Vale do Acre,AC
+120035,1200351,1201,Vale do Juruá,AC
+120038,1200385,1202,Vale do Acre,AC
+120039,1200393,1201,Vale do Juruá,AC
+120040,1200401,1202,Vale do Acre,AC
+120042,1200427,1201,Vale do Juruá,AC
+120043,1200435,1202,Vale do Acre,AC
+120045,1200450,1202,Vale do Acre,AC
+120050,1200500,1202,Vale do Acre,AC
+120060,1200609,1201,Vale do Juruá,AC
+120070,1200708,1202,Vale do Acre,AC
+120080,1200807,1202,Vale do Acre,AC
+130002,1300029,1303,Centro Amazonense,AM
+130006,1300060,1302,Sudoeste Amazonense,AM
+130008,1300086,1303,Centro Amazonense,AM
+130010,1300102,1303,Centro Amazonense,AM
+130014,1300144,1304,Sul Amazonense,AM
+130020,1300201,1302,Sudoeste Amazonense,AM
+130030,1300300,1303,Centro Amazonense,AM
+130040,1300409,1301,Norte Amazonense,AM
+130050,1300508,1303,Centro Amazonense,AM
+130060,1300607,1302,Sudoeste Amazonense,AM
+130063,1300631,1303,Centro Amazonense,AM
+130068,1300680,1303,Centro Amazonense,AM
+130070,1300706,1304,Sul Amazonense,AM
+130080,1300805,1304,Sul Amazonense,AM
+130083,1300839,1303,Centro Amazonense,AM
+130090,1300904,1304,Sul Amazonense,AM
+130100,1301001,1302,Sudoeste Amazonense,AM
+130110,1301100,1303,Centro Amazonense,AM
+130115,1301159,1303,Centro Amazonense,AM
+130120,1301209,1303,Centro Amazonense,AM
+130130,1301308,1303,Centro Amazonense,AM
+130140,1301407,1302,Sudoeste Amazonense,AM
+130150,1301506,1302,Sudoeste Amazonense,AM
+130160,1301605,1302,Sudoeste Amazonense,AM
+130165,1301654,1302,Sudoeste Amazonense,AM
+130170,1301704,1304,Sul Amazonense,AM
+130180,1301803,1302,Sudoeste Amazonense,AM
+130185,1301852,1303,Centro Amazonense,AM
+130190,1301902,1303,Centro Amazonense,AM
+130195,1301951,1302,Sudoeste Amazonense,AM
+130200,1302009,1303,Centro Amazonense,AM
+130210,1302108,1301,Norte Amazonense,AM
+130220,1302207,1302,Sudoeste Amazonense,AM
+130230,1302306,1302,Sudoeste Amazonense,AM
+130240,1302405,1304,Sul Amazonense,AM
+130250,1302504,1303,Centro Amazonense,AM
+130255,1302553,1303,Centro Amazonense,AM
+130260,1302603,1303,Centro Amazonense,AM
+130270,1302702,1304,Sul Amazonense,AM
+130280,1302801,1301,Norte Amazonense,AM
+130290,1302900,1303,Centro Amazonense,AM
+130300,1303007,1303,Centro Amazonense,AM
+130310,1303106,1303,Centro Amazonense,AM
+130320,1303205,1301,Norte Amazonense,AM
+130330,1303304,1304,Sul Amazonense,AM
+130340,1303403,1303,Centro Amazonense,AM
+130350,1303502,1304,Sul Amazonense,AM
+130353,1303536,1303,Centro Amazonense,AM
+130356,1303569,1303,Centro Amazonense,AM
+130360,1303601,1301,Norte Amazonense,AM
+130370,1303700,1302,Sudoeste Amazonense,AM
+130380,1303809,1301,Norte Amazonense,AM
+130390,1303908,1302,Sudoeste Amazonense,AM
+130395,1303957,1303,Centro Amazonense,AM
+130400,1304005,1303,Centro Amazonense,AM
+130406,1304062,1302,Sudoeste Amazonense,AM
+130410,1304104,1304,Sul Amazonense,AM
+130420,1304203,1303,Centro Amazonense,AM
+130423,1304237,1302,Sudoeste Amazonense,AM
+130426,1304260,1303,Centro Amazonense,AM
+130430,1304302,1303,Centro Amazonense,AM
+130440,1304401,1303,Centro Amazonense,AM
+140002,1400027,1401,Norte de Roraima,RR
+140005,1400050,1401,Norte de Roraima,RR
+140010,1400100,1401,Norte de Roraima,RR
+140015,1400159,1401,Norte de Roraima,RR
+140017,1400175,1401,Norte de Roraima,RR
+140020,1400209,1402,Sul de Roraima,RR
+140023,1400233,1402,Sul de Roraima,RR
+140028,1400282,1402,Sul de Roraima,RR
+140030,1400308,1402,Sul de Roraima,RR
+140040,1400407,1401,Norte de Roraima,RR
+140045,1400456,1401,Norte de Roraima,RR
+140047,1400472,1402,Sul de Roraima,RR
+140050,1400506,1402,Sul de Roraima,RR
+140060,1400605,1402,Sul de Roraima,RR
+140070,1400704,1401,Norte de Roraima,RR
+150010,1500107,1504,Nordeste Paraense,PA
+150013,1500131,1506,Sudeste Paraense,PA
+150020,1500206,1504,Nordeste Paraense,PA
+150030,1500305,1502,Marajó,PA
+150034,1500347,1506,Sudeste Paraense,PA
+150040,1500404,1501,Baixo Amazonas,PA
+150050,1500503,1501,Baixo Amazonas,PA
+150060,1500602,1505,Sudoeste Paraense,PA
+150070,1500701,1502,Marajó,PA
+150080,1500800,1503,Metropolitana de Belém,PA
+150085,1500859,1505,Sudoeste Paraense,PA
+150090,1500909,1504,Nordeste Paraense,PA
+150095,1500958,1504,Nordeste Paraense,PA
+150100,1501006,1505,Sudoeste Paraense,PA
+150110,1501105,1502,Marajó,PA
+150120,1501204,1504,Nordeste Paraense,PA
+150125,1501253,1506,Sudeste Paraense,PA
+150130,1501303,1503,Metropolitana de Belém,PA
+150140,1501402,1503,Metropolitana de Belém,PA
+150145,1501451,1501,Baixo Amazonas,PA
+150150,1501501,1503,Metropolitana de Belém,PA
+150157,1501576,1506,Sudeste Paraense,PA
+150160,1501600,1504,Nordeste Paraense,PA
+150170,1501709,1504,Nordeste Paraense,PA
+150172,1501725,1505,Sudoeste Paraense,PA
+150175,1501758,1506,Sudeste Paraense,PA
+150178,1501782,1506,Sudeste Paraense,PA
+150180,1501808,1502,Marajó,PA
+150190,1501907,1503,Metropolitana de Belém,PA
+150195,1501956,1504,Nordeste Paraense,PA
+150200,1502004,1502,Marajó,PA
+150210,1502103,1504,Nordeste Paraense,PA
+150215,1502152,1506,Sudeste Paraense,PA
+150220,1502202,1504,Nordeste Paraense,PA
+150230,1502301,1504,Nordeste Paraense,PA
+150240,1502400,1503,Metropolitana de Belém,PA
+150250,1502509,1502,Marajó,PA
+150260,1502608,1504,Nordeste Paraense,PA
+150270,1502707,1506,Sudeste Paraense,PA
+150275,1502756,1504,Nordeste Paraense,PA
+150276,1502764,1506,Sudeste Paraense,PA
+150277,1502772,1506,Sudeste Paraense,PA
+150280,1502806,1502,Marajó,PA
+150285,1502855,1501,Baixo Amazonas,PA
+150290,1502905,1504,Nordeste Paraense,PA
+150293,1502939,1506,Sudeste Paraense,PA
+150295,1502954,1506,Sudeste Paraense,PA
+150300,1503002,1501,Baixo Amazonas,PA
+150304,1503044,1506,Sudeste Paraense,PA
+150307,1503077,1504,Nordeste Paraense,PA
+150309,1503093,1506,Sudeste Paraense,PA
+150310,1503101,1502,Marajó,PA
+150320,1503200,1504,Nordeste Paraense,PA
+150330,1503309,1504,Nordeste Paraense,PA
+150340,1503408,1503,Metropolitana de Belém,PA
+150345,1503457,1504,Nordeste Paraense,PA
+150350,1503507,1504,Nordeste Paraense,PA
+150360,1503606,1505,Sudoeste Paraense,PA
+150370,1503705,1506,Sudeste Paraense,PA
+150375,1503754,1505,Sudoeste Paraense,PA
+150380,1503804,1506,Sudeste Paraense,PA
+150390,1503903,1501,Baixo Amazonas,PA
+150400,1504000,1504,Nordeste Paraense,PA
+150405,1504059,1504,Nordeste Paraense,PA
+150410,1504109,1504,Nordeste Paraense,PA
+150420,1504208,1506,Sudeste Paraense,PA
+150430,1504307,1504,Nordeste Paraense,PA
+150440,1504406,1504,Nordeste Paraense,PA
+150442,1504422,1503,Metropolitana de Belém,PA
+150445,1504455,1505,Sudoeste Paraense,PA
+150450,1504505,1502,Marajó,PA
+150460,1504604,1504,Nordeste Paraense,PA
+150470,1504703,1504,Nordeste Paraense,PA
+150475,1504752,1501,Baixo Amazonas,PA
+150480,1504802,1501,Baixo Amazonas,PA
+150490,1504901,1502,Marajó,PA
+150495,1504950,1504,Nordeste Paraense,PA
+150497,1504976,1506,Sudeste Paraense,PA
+150500,1505007,1504,Nordeste Paraense,PA
+150503,1505031,1505,Sudoeste Paraense,PA
+150506,1505064,1506,Sudeste Paraense,PA
+150510,1505106,1501,Baixo Amazonas,PA
+150520,1505205,1504,Nordeste Paraense,PA
+150530,1505304,1501,Baixo Amazonas,PA
+150540,1505403,1504,Nordeste Paraense,PA
+150543,1505437,1506,Sudeste Paraense,PA
+150548,1505486,1505,Sudoeste Paraense,PA
+150549,1505494,1506,Sudeste Paraense,PA
+150550,1505502,1506,Sudeste Paraense,PA
+150553,1505536,1506,Sudeste Paraense,PA
+150555,1505551,1506,Sudeste Paraense,PA
+150560,1505601,1504,Nordeste Paraense,PA
+150563,1505635,1506,Sudeste Paraense,PA
+150565,1505650,1501,Baixo Amazonas,PA
+150570,1505700,1502,Marajó,PA
+150580,1505809,1502,Marajó,PA
+150590,1505908,1501,Baixo Amazonas,PA
+150600,1506005,1501,Baixo Amazonas,PA
+150610,1506104,1504,Nordeste Paraense,PA
+150611,1506112,1504,Nordeste Paraense,PA
+150613,1506138,1506,Sudeste Paraense,PA
+150616,1506161,1506,Sudeste Paraense,PA
+150618,1506187,1506,Sudeste Paraense,PA
+150619,1506195,1505,Sudoeste Paraense,PA
+150620,1506203,1504,Nordeste Paraense,PA
+150630,1506302,1502,Marajó,PA
+150635,1506351,1503,Metropolitana de Belém,PA
+150640,1506401,1502,Marajó,PA
+150650,1506500,1503,Metropolitana de Belém,PA
+150655,1506559,1504,Nordeste Paraense,PA
+150658,1506583,1506,Sudeste Paraense,PA
+150660,1506609,1504,Nordeste Paraense,PA
+150670,1506708,1506,Sudeste Paraense,PA
+150680,1506807,1501,Baixo Amazonas,PA
+150690,1506906,1504,Nordeste Paraense,PA
+150700,1507003,1503,Metropolitana de Belém,PA
+150710,1507102,1504,Nordeste Paraense,PA
+150715,1507151,1506,Sudeste Paraense,PA
+150720,1507201,1504,Nordeste Paraense,PA
+150730,1507300,1506,Sudeste Paraense,PA
+150740,1507409,1504,Nordeste Paraense,PA
+150745,1507458,1506,Sudeste Paraense,PA
+150746,1507466,1504,Nordeste Paraense,PA
+150747,1507474,1504,Nordeste Paraense,PA
+150750,1507508,1506,Sudeste Paraense,PA
+150760,1507607,1504,Nordeste Paraense,PA
+150770,1507706,1502,Marajó,PA
+150775,1507755,1506,Sudeste Paraense,PA
+150780,1507805,1505,Sudoeste Paraense,PA
+150790,1507904,1502,Marajó,PA
+150795,1507953,1504,Nordeste Paraense,PA
+150796,1507961,1504,Nordeste Paraense,PA
+150797,1507979,1501,Baixo Amazonas,PA
+150800,1508001,1504,Nordeste Paraense,PA
+150803,1508035,1504,Nordeste Paraense,PA
+150805,1508050,1505,Sudoeste Paraense,PA
+150808,1508084,1506,Sudeste Paraense,PA
+150810,1508100,1506,Sudeste Paraense,PA
+150812,1508126,1506,Sudeste Paraense,PA
+150815,1508159,1505,Sudoeste Paraense,PA
+150820,1508209,1504,Nordeste Paraense,PA
+150830,1508308,1504,Nordeste Paraense,PA
+150835,1508357,1505,Sudoeste Paraense,PA
+150840,1508407,1506,Sudeste Paraense,PA
+160005,1600055,1602,Sul do Amapá,AP
+160010,1600105,1601,Norte do Amapá,AP
+160015,1600154,1602,Sul do Amapá,AP
+160020,1600204,1601,Norte do Amapá,AP
+160021,1600212,1602,Sul do Amapá,AP
+160023,1600238,1602,Sul do Amapá,AP
+160025,1600253,1602,Sul do Amapá,AP
+160027,1600279,1602,Sul do Amapá,AP
+160030,1600303,1602,Sul do Amapá,AP
+160040,1600402,1602,Sul do Amapá,AP
+160050,1600501,1601,Norte do Amapá,AP
+160053,1600535,1602,Sul do Amapá,AP
+160055,1600550,1601,Norte do Amapá,AP
+160060,1600600,1602,Sul do Amapá,AP
+160070,1600709,1601,Norte do Amapá,AP
+160080,1600808,1602,Sul do Amapá,AP
+170025,1700251,1701,Ocidental do Tocantins,TO
+170030,1700301,1701,Ocidental do Tocantins,TO
+170035,1700350,1701,Ocidental do Tocantins,TO
+170040,1700400,1702,Oriental do Tocantins,TO
+170070,1700707,1701,Ocidental do Tocantins,TO
+170100,1701002,1701,Ocidental do Tocantins,TO
+170105,1701051,1701,Ocidental do Tocantins,TO
+170110,1701101,1702,Oriental do Tocantins,TO
+170130,1701309,1701,Ocidental do Tocantins,TO
+170190,1701903,1701,Ocidental do Tocantins,TO
+170200,1702000,1701,Ocidental do Tocantins,TO
+170210,1702109,1701,Ocidental do Tocantins,TO
+170215,1702158,1701,Ocidental do Tocantins,TO
+170220,1702208,1701,Ocidental do Tocantins,TO
+170230,1702307,1701,Ocidental do Tocantins,TO
+170240,1702406,1702,Oriental do Tocantins,TO
+170255,1702554,1701,Ocidental do Tocantins,TO
+170270,1702703,1702,Oriental do Tocantins,TO
+170290,1702901,1701,Ocidental do Tocantins,TO
+170300,1703008,1701,Ocidental do Tocantins,TO
+170305,1703057,1701,Ocidental do Tocantins,TO
+170307,1703073,1702,Oriental do Tocantins,TO
+170310,1703107,1701,Ocidental do Tocantins,TO
+170320,1703206,1701,Ocidental do Tocantins,TO
+170330,1703305,1702,Oriental do Tocantins,TO
+170360,1703602,1701,Ocidental do Tocantins,TO
+170370,1703701,1701,Ocidental do Tocantins,TO
+170380,1703800,1701,Ocidental do Tocantins,TO
+170382,1703826,1701,Ocidental do Tocantins,TO
+170384,1703842,1702,Oriental do Tocantins,TO
+170386,1703867,1701,Ocidental do Tocantins,TO
+170388,1703883,1701,Ocidental do Tocantins,TO
+170389,1703891,1701,Ocidental do Tocantins,TO
+170390,1703909,1701,Ocidental do Tocantins,TO
+170410,1704105,1702,Oriental do Tocantins,TO
+170460,1704600,1701,Ocidental do Tocantins,TO
+170510,1705102,1702,Oriental do Tocantins,TO
+170550,1705508,1701,Ocidental do Tocantins,TO
+170555,1705557,1702,Oriental do Tocantins,TO
+170560,1705607,1702,Oriental do Tocantins,TO
+170600,1706001,1701,Ocidental do Tocantins,TO
+170610,1706100,1701,Ocidental do Tocantins,TO
+170625,1706258,1701,Ocidental do Tocantins,TO
+170650,1706506,1701,Ocidental do Tocantins,TO
+170700,1707009,1702,Oriental do Tocantins,TO
+170710,1707108,1701,Ocidental do Tocantins,TO
+170720,1707207,1701,Ocidental do Tocantins,TO
+170730,1707306,1701,Ocidental do Tocantins,TO
+170740,1707405,1701,Ocidental do Tocantins,TO
+170755,1707553,1701,Ocidental do Tocantins,TO
+170765,1707652,1701,Ocidental do Tocantins,TO
+170770,1707702,1701,Ocidental do Tocantins,TO
+170820,1708205,1701,Ocidental do Tocantins,TO
+170825,1708254,1701,Ocidental do Tocantins,TO
+170830,1708304,1701,Ocidental do Tocantins,TO
+170900,1709005,1702,Oriental do Tocantins,TO
+170930,1709302,1701,Ocidental do Tocantins,TO
+170950,1709500,1701,Ocidental do Tocantins,TO
+170980,1709807,1702,Oriental do Tocantins,TO
+171050,1710508,1702,Oriental do Tocantins,TO
+171070,1710706,1701,Ocidental do Tocantins,TO
+171090,1710904,1702,Oriental do Tocantins,TO
+171110,1711100,1701,Ocidental do Tocantins,TO
+171150,1711506,1701,Ocidental do Tocantins,TO
+171180,1711803,1701,Ocidental do Tocantins,TO
+171190,1711902,1701,Ocidental do Tocantins,TO
+171195,1711951,1702,Oriental do Tocantins,TO
+171200,1712009,1702,Oriental do Tocantins,TO
+171215,1712157,1702,Oriental do Tocantins,TO
+171240,1712405,1702,Oriental do Tocantins,TO
+171245,1712454,1701,Ocidental do Tocantins,TO
+171250,1712504,1701,Ocidental do Tocantins,TO
+171270,1712702,1702,Oriental do Tocantins,TO
+171280,1712801,1701,Ocidental do Tocantins,TO
+171320,1713205,1701,Ocidental do Tocantins,TO
+171330,1713304,1701,Ocidental do Tocantins,TO
+171360,1713601,1702,Oriental do Tocantins,TO
+171370,1713700,1701,Ocidental do Tocantins,TO
+171380,1713809,1701,Ocidental do Tocantins,TO
+171395,1713957,1701,Ocidental do Tocantins,TO
+171420,1714203,1702,Oriental do Tocantins,TO
+171430,1714302,1701,Ocidental do Tocantins,TO
+171488,1714880,1701,Ocidental do Tocantins,TO
+171500,1715002,1701,Ocidental do Tocantins,TO
+171510,1715101,1702,Oriental do Tocantins,TO
+171515,1715150,1702,Oriental do Tocantins,TO
+171525,1715259,1702,Oriental do Tocantins,TO
+171550,1715507,1701,Ocidental do Tocantins,TO
+171570,1715705,1701,Ocidental do Tocantins,TO
+171575,1715754,1701,Ocidental do Tocantins,TO
+171610,1716109,1701,Ocidental do Tocantins,TO
+171620,1716208,1702,Oriental do Tocantins,TO
+171630,1716307,1701,Ocidental do Tocantins,TO
+171650,1716505,1702,Oriental do Tocantins,TO
+171660,1716604,1701,Ocidental do Tocantins,TO
+171665,1716653,1701,Ocidental do Tocantins,TO
+171670,1716703,1701,Ocidental do Tocantins,TO
+171700,1717008,1702,Oriental do Tocantins,TO
+171720,1717206,1701,Ocidental do Tocantins,TO
+171750,1717503,1701,Ocidental do Tocantins,TO
+171780,1717800,1702,Oriental do Tocantins,TO
+171790,1717909,1702,Oriental do Tocantins,TO
+171800,1718006,1702,Oriental do Tocantins,TO
+171820,1718204,1702,Oriental do Tocantins,TO
+171830,1718303,1701,Ocidental do Tocantins,TO
+171840,1718402,1701,Ocidental do Tocantins,TO
+171845,1718451,1701,Ocidental do Tocantins,TO
+171850,1718501,1702,Oriental do Tocantins,TO
+171855,1718550,1701,Ocidental do Tocantins,TO
+171865,1718659,1702,Oriental do Tocantins,TO
+171870,1718709,1701,Ocidental do Tocantins,TO
+171875,1718758,1702,Oriental do Tocantins,TO
+171880,1718808,1701,Ocidental do Tocantins,TO
+171884,1718840,1701,Ocidental do Tocantins,TO
+171886,1718865,1701,Ocidental do Tocantins,TO
+171888,1718881,1702,Oriental do Tocantins,TO
+171889,1718899,1701,Ocidental do Tocantins,TO
+171890,1718907,1702,Oriental do Tocantins,TO
+171900,1719004,1702,Oriental do Tocantins,TO
+172000,1720002,1701,Ocidental do Tocantins,TO
+172010,1720101,1701,Ocidental do Tocantins,TO
+172015,1720150,1702,Oriental do Tocantins,TO
+172020,1720200,1701,Ocidental do Tocantins,TO
+172025,1720259,1701,Ocidental do Tocantins,TO
+172030,1720309,1701,Ocidental do Tocantins,TO
+172049,1720499,1702,Oriental do Tocantins,TO
+172065,1720655,1702,Oriental do Tocantins,TO
+172080,1720804,1701,Ocidental do Tocantins,TO
+172085,1720853,1701,Ocidental do Tocantins,TO
+172090,1720903,1702,Oriental do Tocantins,TO
+172093,1720937,1702,Oriental do Tocantins,TO
+172097,1720978,1701,Ocidental do Tocantins,TO
+172100,1721000,1702,Oriental do Tocantins,TO
+172110,1721109,1702,Oriental do Tocantins,TO
+172120,1721208,1701,Ocidental do Tocantins,TO
+172125,1721257,1701,Ocidental do Tocantins,TO
+172130,1721307,1701,Ocidental do Tocantins,TO
+172208,1722081,1701,Ocidental do Tocantins,TO
+172210,1722107,1701,Ocidental do Tocantins,TO
+210005,2100055,2102,Oeste Maranhense,MA
+210020,2100204,2101,Norte Maranhense,MA
+210040,2100402,2102,Oeste Maranhense,MA
+210043,2100436,2104,Leste Maranhense,MA
+210047,2100477,2102,Oeste Maranhense,MA
+210050,2100501,2105,Sul Maranhense,MA
+210055,2100550,2102,Oeste Maranhense,MA
+210060,2100600,2102,Oeste Maranhense,MA
+210070,2100709,2101,Norte Maranhense,MA
+210083,2100832,2101,Norte Maranhense,MA
+210087,2100873,2102,Oeste Maranhense,MA
+210095,2100956,2103,Centro Maranhense,MA
+210100,2101004,2101,Norte Maranhense,MA
+210110,2101103,2101,Norte Maranhense,MA
+210120,2101202,2103,Centro Maranhense,MA
+210125,2101251,2101,Norte Maranhense,MA
+210130,2101301,2101,Norte Maranhense,MA
+210135,2101350,2101,Norte Maranhense,MA
+210140,2101400,2105,Sul Maranhense,MA
+210160,2101608,2103,Centro Maranhense,MA
+210177,2101772,2101,Norte Maranhense,MA
+210180,2101806,2105,Sul Maranhense,MA
+210190,2101905,2101,Norte Maranhense,MA
+210193,2101939,2103,Centro Maranhense,MA
+210197,2101970,2102,Oeste Maranhense,MA
+210200,2102002,2102,Oeste Maranhense,MA
+210203,2102036,2102,Oeste Maranhense,MA
+210207,2102077,2103,Centro Maranhense,MA
+210215,2102150,2102,Oeste Maranhense,MA
+210232,2102325,2102,Oeste Maranhense,MA
+210235,2102358,2102,Oeste Maranhense,MA
+210240,2102408,2101,Norte Maranhense,MA
+210250,2102507,2101,Norte Maranhense,MA
+210255,2102556,2105,Sul Maranhense,MA
+210260,2102606,2102,Oeste Maranhense,MA
+210270,2102705,2101,Norte Maranhense,MA
+210275,2102754,2104,Leste Maranhense,MA
+210280,2102804,2105,Sul Maranhense,MA
+210290,2102903,2102,Oeste Maranhense,MA
+210310,2103109,2101,Norte Maranhense,MA
+210312,2103125,2101,Norte Maranhense,MA
+210315,2103158,2102,Oeste Maranhense,MA
+210317,2103174,2102,Oeste Maranhense,MA
+210325,2103257,2102,Oeste Maranhense,MA
+210350,2103505,2104,Leste Maranhense,MA
+210355,2103554,2101,Norte Maranhense,MA
+210360,2103604,2104,Leste Maranhense,MA
+210370,2103703,2101,Norte Maranhense,MA
+210375,2103752,2102,Oeste Maranhense,MA
+210380,2103802,2103,Centro Maranhense,MA
+210400,2104008,2103,Centro Maranhense,MA
+210405,2104057,2105,Sul Maranhense,MA
+210407,2104073,2105,Sul Maranhense,MA
+210408,2104081,2103,Centro Maranhense,MA
+210409,2104099,2103,Centro Maranhense,MA
+210410,2104107,2105,Sul Maranhense,MA
+210430,2104305,2102,Oeste Maranhense,MA
+210440,2104404,2103,Centro Maranhense,MA
+210450,2104503,2103,Centro Maranhense,MA
+210455,2104552,2102,Oeste Maranhense,MA
+210460,2104602,2103,Centro Maranhense,MA
+210462,2104628,2103,Centro Maranhense,MA
+210465,2104651,2102,Oeste Maranhense,MA
+210467,2104677,2102,Oeste Maranhense,MA
+210470,2104701,2103,Centro Maranhense,MA
+210480,2104800,2103,Centro Maranhense,MA
+210490,2104909,2101,Norte Maranhense,MA
+210515,2105153,2101,Norte Maranhense,MA
+210520,2105203,2103,Centro Maranhense,MA
+210530,2105302,2102,Oeste Maranhense,MA
+210535,2105351,2103,Centro Maranhense,MA
+210540,2105401,2101,Norte Maranhense,MA
+210542,2105427,2102,Oeste Maranhense,MA
+210545,2105450,2104,Leste Maranhense,MA
+210547,2105476,2103,Centro Maranhense,MA
+210550,2105500,2102,Oeste Maranhense,MA
+210560,2105609,2103,Centro Maranhense,MA
+210565,2105658,2102,Oeste Maranhense,MA
+210570,2105708,2102,Oeste Maranhense,MA
+210580,2105807,2103,Centro Maranhense,MA
+210590,2105906,2103,Centro Maranhense,MA
+210594,2105948,2103,Centro Maranhense,MA
+210596,2105963,2102,Oeste Maranhense,MA
+210598,2105989,2102,Oeste Maranhense,MA
+210600,2106003,2103,Centro Maranhense,MA
+210610,2106102,2105,Sul Maranhense,MA
+210620,2106201,2102,Oeste Maranhense,MA
+210632,2106326,2102,Oeste Maranhense,MA
+210635,2106359,2102,Oeste Maranhense,MA
+210637,2106375,2102,Oeste Maranhense,MA
+210650,2106508,2101,Norte Maranhense,MA
+210663,2106631,2101,Norte Maranhense,MA
+210670,2106706,2104,Leste Maranhense,MA
+210675,2106755,2101,Norte Maranhense,MA
+210680,2106805,2101,Norte Maranhense,MA
+210690,2106904,2101,Norte Maranhense,MA
+210700,2107001,2102,Oeste Maranhense,MA
+210725,2107258,2105,Sul Maranhense,MA
+210730,2107308,2104,Leste Maranhense,MA
+210735,2107357,2102,Oeste Maranhense,MA
+210740,2107407,2103,Centro Maranhense,MA
+210745,2107456,2101,Norte Maranhense,MA
+210750,2107506,2101,Norte Maranhense,MA
+210760,2107605,2101,Norte Maranhense,MA
+210800,2108009,2104,Leste Maranhense,MA
+210810,2108108,2102,Oeste Maranhense,MA
+210820,2108207,2103,Centro Maranhense,MA
+210825,2108256,2101,Norte Maranhense,MA
+210830,2108306,2101,Norte Maranhense,MA
+210840,2108405,2101,Norte Maranhense,MA
+210845,2108454,2104,Leste Maranhense,MA
+210850,2108504,2102,Oeste Maranhense,MA
+210860,2108603,2101,Norte Maranhense,MA
+210870,2108702,2103,Centro Maranhense,MA
+210880,2108801,2101,Norte Maranhense,MA
+210890,2108900,2103,Centro Maranhense,MA
+210900,2109007,2105,Sul Maranhense,MA
+210905,2109056,2101,Norte Maranhense,MA
+210910,2109106,2103,Centro Maranhense,MA
+210920,2109205,2101,Norte Maranhense,MA
+210923,2109239,2102,Oeste Maranhense,MA
+210927,2109270,2101,Norte Maranhense,MA
+210945,2109452,2101,Norte Maranhense,MA
+210950,2109502,2105,Sul Maranhense,MA
+210955,2109551,2102,Oeste Maranhense,MA
+210960,2109601,2101,Norte Maranhense,MA
+210970,2109700,2105,Sul Maranhense,MA
+210975,2109759,2103,Centro Maranhense,MA
+210980,2109809,2101,Norte Maranhense,MA
+210990,2109908,2102,Oeste Maranhense,MA
+211000,2110005,2102,Oeste Maranhense,MA
+211003,2110039,2102,Oeste Maranhense,MA
+211020,2110203,2101,Norte Maranhense,MA
+211030,2110302,2103,Centro Maranhense,MA
+211050,2110500,2101,Norte Maranhense,MA
+211065,2110658,2105,Sul Maranhense,MA
+211070,2110708,2103,Centro Maranhense,MA
+211080,2110807,2105,Sul Maranhense,MA
+211085,2110856,2102,Oeste Maranhense,MA
+211100,2111003,2101,Norte Maranhense,MA
+211102,2111029,2102,Oeste Maranhense,MA
+211105,2111052,2105,Sul Maranhense,MA
+211120,2111201,2101,Norte Maranhense,MA
+211125,2111250,2103,Centro Maranhense,MA
+211130,2111300,2101,Norte Maranhense,MA
+211140,2111409,2103,Centro Maranhense,MA
+211150,2111508,2103,Centro Maranhense,MA
+211153,2111532,2102,Oeste Maranhense,MA
+211157,2111573,2105,Sul Maranhense,MA
+211160,2111607,2105,Sul Maranhense,MA
+211163,2111631,2103,Centro Maranhense,MA
+211167,2111672,2103,Centro Maranhense,MA
+211170,2111706,2101,Norte Maranhense,MA
+211172,2111722,2103,Centro Maranhense,MA
+211176,2111763,2102,Oeste Maranhense,MA
+211178,2111789,2101,Norte Maranhense,MA
+211180,2111805,2103,Centro Maranhense,MA
+211190,2111904,2104,Leste Maranhense,MA
+211200,2112001,2105,Sul Maranhense,MA
+211223,2112233,2103,Centro Maranhense,MA
+211227,2112274,2102,Oeste Maranhense,MA
+211230,2112308,2103,Centro Maranhense,MA
+211240,2112407,2102,Oeste Maranhense,MA
+211245,2112456,2102,Oeste Maranhense,MA
+211280,2112803,2101,Norte Maranhense,MA
+211285,2112852,2102,Oeste Maranhense,MA
+211290,2112902,2101,Norte Maranhense,MA
+211300,2113009,2102,Oeste Maranhense,MA
+211400,2114007,2102,Oeste Maranhense,MA
+510010,5100102,5104,Centro-Sul Mato-grossense,MT
+510020,5100201,5102,Nordeste Mato-grossense,MT
+510025,5100250,5101,Norte Mato-grossense,MT
+510030,5100300,5105,Sudeste Mato-grossense,MT
+510035,5100359,5102,Nordeste Mato-grossense,MT
+510040,5100409,5105,Sudeste Mato-grossense,MT
+510050,5100508,5104,Centro-Sul Mato-grossense,MT
+510060,5100607,5105,Sudeste Mato-grossense,MT
+510080,5100805,5101,Norte Mato-grossense,MT
+510100,5101001,5102,Nordeste Mato-grossense,MT
+510120,5101209,5105,Sudeste Mato-grossense,MT
+510125,5101258,5103,Sudoeste Mato-grossense,MT
+510130,5101308,5104,Centro-Sul Mato-grossense,MT
+510140,5101407,5101,Norte Mato-grossense,MT
+510160,5101605,5104,Centro-Sul Mato-grossense,MT
+510170,5101704,5103,Sudoeste Mato-grossense,MT
+510180,5101803,5102,Nordeste Mato-grossense,MT
+510185,5101852,5102,Nordeste Mato-grossense,MT
+510190,5101902,5101,Norte Mato-grossense,MT
+510250,5102504,5104,Centro-Sul Mato-grossense,MT
+510260,5102603,5102,Nordeste Mato-grossense,MT
+510263,5102637,5101,Norte Mato-grossense,MT
+510267,5102678,5105,Sudeste Mato-grossense,MT
+510268,5102686,5101,Norte Mato-grossense,MT
+510269,5102694,5102,Nordeste Mato-grossense,MT
+510270,5102702,5102,Nordeste Mato-grossense,MT
+510279,5102793,5101,Norte Mato-grossense,MT
+510285,5102850,5101,Norte Mato-grossense,MT
+510300,5103007,5104,Centro-Sul Mato-grossense,MT
+510305,5103056,5101,Norte Mato-grossense,MT
+510310,5103106,5102,Nordeste Mato-grossense,MT
+510320,5103205,5101,Norte Mato-grossense,MT
+510325,5103254,5101,Norte Mato-grossense,MT
+510330,5103304,5101,Norte Mato-grossense,MT
+510335,5103353,5102,Nordeste Mato-grossense,MT
+510336,5103361,5103,Sudoeste Mato-grossense,MT
+510337,5103379,5101,Norte Mato-grossense,MT
+510340,5103403,5104,Centro-Sul Mato-grossense,MT
+510343,5103437,5104,Centro-Sul Mato-grossense,MT
+510345,5103452,5103,Sudoeste Mato-grossense,MT
+510350,5103502,5101,Norte Mato-grossense,MT
+510360,5103601,5105,Sudeste Mato-grossense,MT
+510370,5103700,5101,Norte Mato-grossense,MT
+510380,5103809,5103,Sudoeste Mato-grossense,MT
+510385,5103858,5101,Norte Mato-grossense,MT
+510390,5103908,5105,Sudeste Mato-grossense,MT
+510395,5103957,5103,Sudoeste Mato-grossense,MT
+510410,5104104,5101,Norte Mato-grossense,MT
+510420,5104203,5105,Sudeste Mato-grossense,MT
+510450,5104500,5103,Sudoeste Mato-grossense,MT
+510452,5104526,5101,Norte Mato-grossense,MT
+510454,5104542,5101,Norte Mato-grossense,MT
+510455,5104559,5101,Norte Mato-grossense,MT
+510460,5104609,5105,Sudeste Mato-grossense,MT
+510480,5104807,5105,Sudeste Mato-grossense,MT
+510490,5104906,5104,Centro-Sul Mato-grossense,MT
+510500,5105002,5103,Sudoeste Mato-grossense,MT
+510510,5105101,5101,Norte Mato-grossense,MT
+510515,5105150,5101,Norte Mato-grossense,MT
+510517,5105176,5101,Norte Mato-grossense,MT
+510520,5105200,5105,Sudeste Mato-grossense,MT
+510523,5105234,5103,Sudoeste Mato-grossense,MT
+510525,5105259,5101,Norte Mato-grossense,MT
+510530,5105309,5102,Nordeste Mato-grossense,MT
+510550,5105507,5103,Sudoeste Mato-grossense,MT
+510558,5105580,5101,Norte Mato-grossense,MT
+510560,5105606,5101,Norte Mato-grossense,MT
+510562,5105622,5103,Sudoeste Mato-grossense,MT
+510590,5105903,5101,Norte Mato-grossense,MT
+510600,5106000,5104,Centro-Sul Mato-grossense,MT
+510610,5106109,5104,Centro-Sul Mato-grossense,MT
+510615,5106158,5101,Norte Mato-grossense,MT
+510617,5106174,5102,Nordeste Mato-grossense,MT
+510618,5106182,5103,Sudoeste Mato-grossense,MT
+510619,5106190,5101,Norte Mato-grossense,MT
+510620,5106208,5101,Norte Mato-grossense,MT
+510621,5106216,5101,Norte Mato-grossense,MT
+510622,5106224,5101,Norte Mato-grossense,MT
+510623,5106232,5103,Sudoeste Mato-grossense,MT
+510624,5106240,5101,Norte Mato-grossense,MT
+510625,5106257,5102,Nordeste Mato-grossense,MT
+510626,5106265,5101,Norte Mato-grossense,MT
+510627,5106273,5101,Norte Mato-grossense,MT
+510628,5106281,5102,Nordeste Mato-grossense,MT
+510629,5106299,5101,Norte Mato-grossense,MT
+510630,5106307,5101,Norte Mato-grossense,MT
+510631,5106315,5102,Nordeste Mato-grossense,MT
+510637,5106372,5105,Sudeste Mato-grossense,MT
+510642,5106422,5101,Norte Mato-grossense,MT
+510645,5106455,5101,Norte Mato-grossense,MT
+510650,5106505,5104,Centro-Sul Mato-grossense,MT
+510665,5106653,5105,Sudeste Mato-grossense,MT
+510670,5106703,5105,Sudeste Mato-grossense,MT
+510675,5106752,5103,Sudoeste Mato-grossense,MT
+510677,5106778,5102,Nordeste Mato-grossense,MT
+510680,5106802,5101,Norte Mato-grossense,MT
+510682,5106828,5103,Sudoeste Mato-grossense,MT
+510685,5106851,5103,Sudoeste Mato-grossense,MT
+510700,5107008,5105,Sudeste Mato-grossense,MT
+510704,5107040,5105,Sudeste Mato-grossense,MT
+510706,5107065,5102,Nordeste Mato-grossense,MT
+510710,5107107,5103,Sudoeste Mato-grossense,MT
+510715,5107156,5103,Sudoeste Mato-grossense,MT
+510718,5107180,5102,Nordeste Mato-grossense,MT
+510719,5107198,5105,Sudeste Mato-grossense,MT
+510720,5107206,5103,Sudoeste Mato-grossense,MT
+510724,5107248,5101,Norte Mato-grossense,MT
+510726,5107263,5104,Centro-Sul Mato-grossense,MT
+510729,5107297,5105,Sudeste Mato-grossense,MT
+510730,5107305,5101,Norte Mato-grossense,MT
+510735,5107354,5102,Nordeste Mato-grossense,MT
+510740,5107404,5105,Sudeste Mato-grossense,MT
+510757,5107578,5101,Norte Mato-grossense,MT
+510760,5107602,5105,Sudeste Mato-grossense,MT
+510770,5107701,5104,Centro-Sul Mato-grossense,MT
+510774,5107743,5102,Nordeste Mato-grossense,MT
+510775,5107750,5103,Sudoeste Mato-grossense,MT
+510776,5107768,5101,Norte Mato-grossense,MT
+510777,5107776,5102,Nordeste Mato-grossense,MT
+510779,5107792,5102,Nordeste Mato-grossense,MT
+510780,5107800,5104,Centro-Sul Mato-grossense,MT
+510785,5107859,5102,Nordeste Mato-grossense,MT
+510787,5107875,5101,Norte Mato-grossense,MT
+510788,5107883,5102,Nordeste Mato-grossense,MT
+510790,5107909,5101,Norte Mato-grossense,MT
+510792,5107925,5101,Norte Mato-grossense,MT
+510794,5107941,5101,Norte Mato-grossense,MT
+510795,5107958,5103,Sudoeste Mato-grossense,MT
+510800,5108006,5101,Norte Mato-grossense,MT
+510805,5108055,5101,Norte Mato-grossense,MT
+510810,5108105,5105,Sudeste Mato-grossense,MT
+510820,5108204,5105,Sudeste Mato-grossense,MT
+510830,5108303,5101,Norte Mato-grossense,MT
+510835,5108352,5103,Sudoeste Mato-grossense,MT
+510840,5108402,5104,Centro-Sul Mato-grossense,MT
+510850,5108501,5101,Norte Mato-grossense,MT
+510860,5108600,5102,Nordeste Mato-grossense,MT
+510880,5108808,5101,Norte Mato-grossense,MT
+510885,5108857,5104,Centro-Sul Mato-grossense,MT
+510890,5108907,5101,Norte Mato-grossense,MT
+510895,5108956,5101,Norte Mato-grossense,MT

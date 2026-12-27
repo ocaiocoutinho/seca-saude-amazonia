@@ -48,7 +48,7 @@ S_{mt} \;=\; \mathbf{1}\!\left\{ \mathrm{SPEI}_{mt} \leq -1{,}5 \right\},
 
 \noindent o qual agrupa as faixas de seca severa e extrema. Esse agrupamento é justificável caso as duas faixas não sejam estatisticamente distinguíveis, uma hipótese que é testada no Capítulo \ref{chap:resultados}. O coeficiente associado a $S_{mt}$ representa o efeito médio de um mês situado na cauda seca em relação a todos os outros meses e é, portanto, menor do que os coeficientes obtidos para as faixas de seca severa e extrema, que são comparadas à faixa neutra.
 
-Devido ao efeito de um mês seco poder não apenas ser compensado nos meses subsequentes caso a seca apenas antecipe ocorrências que, de todo modo, ocorreriam, como também se estender para além do mês em que ocorreu o choque, \citeonline{Dell2014} recomendam agregar o período de análise para distinguir essas possibilidades. Dessa forma, a equação \eqref{eq:principal} também foi estimada utilizando um painel anual:
+Devido ao efeito de um mês seco não apenas poder ser compensado nos meses subsequentes, caso a seca apenas antecipe ocorrências que, de todo modo, ocorreriam, como também ser capaz de se estender para além do mês em que ocorreu o choque, é relevante agregar o período de análise, como nos estudos de mortalidade revisados por \citeonline{Dell2014}. Dessa forma, a equação \eqref{eq:principal} também foi estimada utilizando um painel anual:
 
 \begin{equation}
 Y_{my} \;=\; \beta^{A}\, N^{S}_{my} \;+\; \rho\, N^{S}_{m,y-1} \;+\; \gamma_m \;+\; \delta_{s(m)y} \;+\; \varepsilon_{my},
@@ -57,7 +57,7 @@ Y_{my} \;=\; \beta^{A}\, N^{S}_{my} \;+\; \rho\, N^{S}_{m,y-1} \;+\; \gamma_m \;
 
 \noindent em que $Y_{my}$ representa a soma das taxas mensais do município $m$ no ano $y$, $N^{S}_{my}$ é o número de meses do ano que se enquadram na cauda seca, $N^{S}_{m,y-1}$ refere-se à mesma contagem para o ano anterior e $\delta_{s(m)y}$ constitui um efeito fixo por estado-ano. Se o efeito de um mês seco se mantiver restrito apenas a ele, o coeficiente $\beta^{A}$ será igual ao mensal, enquanto um valor menor indicará uma compensação dentro do próprio ano, e um valor maior sugerirá um efeito que se prolonga pelos meses seguintes. Ainda, um valor negativo para $\rho$ indicaria uma compensação no ano subsequente, tal como ocorre no fenômeno de deslocamento temporal de óbitos documentado em estudos sobre ondas de calor \cite{Deschenes2009}.
 
-\citeonline{Dell2014} também ressaltam que o impacto de choques de curto prazo pode diferir do efeito de alterações climáticas persistentes, seja porque as famílias e os municípios desenvolvem adaptações, seja porque episódios sucessivos se acumulam. Dessa forma, estimou-se um modelo de longas diferenças, conforme \citeonline{Burke2016}, de modo a comparar as mudanças das médias plurianuais entre 2009-2013 e 2021-2025 com as estimativas do painel anual para avaliar a adaptação. Assim:
+\citeonline{Dell2014} também ressaltam que o impacto de choques de curto prazo pode diferir do efeito de alterações climáticas persistentes, seja porque as famílias e os municípios desenvolvem adaptações, seja porque episódios sucessivos se acumulam. Dessa forma, estimou-se um modelo de longas diferenças, conforme \citeonline{Burke2016} e \citeonline{Cavalcanti2024}, de modo a comparar as mudanças das médias plurianuais entre 2009-2013 e 2021-2025 com as estimativas do painel anual para avaliar a adaptação. Assim:
 
 \begin{equation}
 \Delta \bar{Y}_{m} \;=\; \beta^{L}\, \Delta \bar{N}^{S}_{m} \;+\; \delta_{s(m)} \;+\; \Delta \varepsilon_{m},

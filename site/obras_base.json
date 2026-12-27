@@ -468,7 +468,7 @@
   "perg": "Quais informações ajudam a prever doenças na Amazônia?",
   "res": [
    "O estudo combina indicadores epidemiológicos, climáticos, sanitários e socioeconômicos de sete estados amazônicos entre 2010 e 2022. Compara modelos estatísticos e algoritmos de previsão. Examina quanto cada variável contribui para as previsões, distinguindo grupos de doenças conforme a forma de transmissão.",
-   "Clima e variáveis defasadas de chuva e umidade tiveram importância preditiva expressiva para doenças fecal-orais, de contato e arboviroses. Para algumas infecções por protozoários transmitidas por vetores, a estrutura espacial teve papel maior. Os padrões sugerem que o clima atua sobre vulnerabilidades territoriais preexistentes."
+   "O estado e a temperatura tiveram o maior peso preditivo nas doenças fecal-orais, enquanto chuva e umidade defasadas pesaram sobretudo nas arboviroses. Para algumas infecções por protozoários transmitidas por vetores, a estrutura espacial teve papel maior. Os padrões sugerem que o clima atua sobre vulnerabilidades territoriais preexistentes."
   ]
  },
  "f3": {
@@ -700,7 +700,7 @@
   "perg": "O calor antecipa mortes ou aumenta o total acumulado?",
   "res": [
    "Deschênes e Moretti usam dados de alta frequência nos Estados Unidos para observar a mortalidade imediatamente após temperaturas extremas e nos períodos seguintes. Comparam calor e frio e examinam as implicações de mudanças de residência para regiões com condições térmicas diferentes.",
-   "Os dois extremos se associam a aumentos imediatos. Para o calor, parte relevante do excesso inicial parece corresponder a mortes antecipadas em pouco tempo. Para o frio, o aumento persiste por mais tempo. A conclusão sobre perda de longevidade depende de acompanhar o saldo após o episódio, além de observar o pico."
+   "Os dois extremos se associam a aumentos imediatos. Para o calor, quase todo o excesso inicial parece corresponder a mortes antecipadas em poucos dias ou semanas. Para o frio, o aumento persiste por mais tempo. A conclusão sobre perda de longevidade depende de acompanhar o saldo após o episódio, além de observar o pico."
   ]
  },
  "f30": {

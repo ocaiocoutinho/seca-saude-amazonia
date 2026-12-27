@@ -1,14 +1,54 @@
-<p>Os programas estão no <a href="https://github.com/ocaiocoutinho/seca-saude-amazonia/tree/main/codigos">repositório</a>, em pastas numeradas pela ordem de execução. A coleta e a montagem do painel foram feitas em Python e as estimações, em Stata.</p>
-<div class="tab"><table><thead><tr><th class="l">Informação</th><th class="l">Fonte</th><th class="l">Detalhe</th></tr></thead><tbody>
-<tr><td class="l">Internações e gastos hospitalares</td><td class="l">SIH/SUS, Base dos Dados</td><td class="l">Município de residência e mês, pelo diagnóstico principal (A00 a A09)</td></tr>
-<tr><td class="l">Internações por idade</td><td class="l">SIH/SUS, Base dos Dados</td><td class="l">Quatro faixas, de 0 a 4, 5 a 14, 15 a 64 e 65 anos ou mais, sem estimação própria na monografia</td></tr>
-<tr><td class="l">Casos de diarreia aguda</td><td class="l">SIVEP-DDA, Ministério da Saúde</td><td class="l">Casos notificados por semana epidemiológica</td></tr>
-<tr><td class="l">Leptospirose e óbitos</td><td class="l">SINAN e SIM, Ministério da Saúde</td><td class="l">Desfechos de comparação</td></tr>
-<tr><td class="l">Balanço hídrico</td><td class="l">TerraClimate</td><td class="l">Precipitação e evapotranspiração em grade de cerca de 4 km, base do SPEI-6</td></tr>
-<tr><td class="l">Cota dos rios</td><td class="l">ANA</td><td class="l">Leituras das estações fluviométricas</td></tr>
-<tr><td class="l">População, renda, água e saneamento</td><td class="l">IBGE</td><td class="l">Censos de 2010 e 2022</td></tr>
-<tr><td class="l">Planos privados de saúde</td><td class="l">ANS</td><td class="l">Beneficiários em dezembro de 2010</td></tr>
+<p>O painel final reúne 760 municípios da Amazônia Legal e 204 meses, de janeiro de 2009 a dezembro de 2025, ou 155.040 observações. Cada linha corresponde a um município em um mês. O arquivo contém as {{NVAR}} variáveis utilizadas nas estimações e permite reproduzi-las sem repetir a coleta.</p>
+<div class="baixa"><a class="cartao pri" href="dados/painel_final_v6.zip" download><strong>Painel em Stata</strong><span>painel_final_v6.dta, com rótulos nas variáveis</span><small>{{Z1}} compactado, 142 MB extraído</small></a><a class="cartao" href="dados/painel_final_v6_csv.zip" download><strong>Painel em CSV</strong><span>Separado por vírgulas, com ponto decimal</span><small>{{Z2}} compactado, 153 MB extraído</small></a><a class="cartao" href="dados/dicionario_painel.csv" download><strong>Dicionário</strong><span>Descrição, fonte e estatísticas de cada variável</span><small>CSV</small></a></div>
+<h2 id="uso">Como utilizar</h2>
+<p>Os programas em Stata baixam o painel desta página quando ele não está no computador. Basta executar um deles, por exemplo, o que estima os resultados principais, disponível em <a href="codigos.html">Códigos</a>. A estimativa central, de 1,528 internação por 100 mil habitantes, com erro-padrão de 0,512, também pode ser obtida com as linhas abaixo.</p>
+<div class="abasc"><button type="button" class="b" data-aba="stata" aria-pressed="true">Stata</button><button type="button" class="b" data-aba="py" aria-pressed="false">Python</button></div>
+<pre data-painel="stata"><code>* requer o pacote reghdfe: ssc install reghdfe
+copy "https://ocaiocoutinho.github.io/seca-saude-amazonia/dados/painel_final_v6.zip" "painel_final_v6.zip", replace
+unzipfile "painel_final_v6.zip", replace
+use "painel_final_v6.dta", clear
+
+* seca severa ou extrema: SPEI-6 menor ou igual a -1,5
+gen byte seca = (spei_6_pw &lt;= -1.5)
+reghdfe int_infecciosas_intestinais_r seca, ///
+    absorb(id_municipio_6 uf_num#time_m) vce(cluster id_municipio_6)</code></pre>
+<pre data-painel="py" hidden><code># requer pandas e pyfixest: pip install pandas pyfixest
+import io, urllib.request, zipfile
+import pandas as pd, pyfixest as pf
+
+url = "https://ocaiocoutinho.github.io/seca-saude-amazonia/dados/painel_final_v6.zip"
+with zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(url).read())) as z:
+    z.extractall()
+df = pd.read_stata("painel_final_v6.dta")
+
+# seca severa ou extrema: SPEI-6 menor ou igual a -1,5
+df["seca"] = (df["spei_6_pw"] &lt;= -1.5).astype(int)
+df["uf_mes"] = df["uf_sigla"] + "_" + df["time_m"].astype(str)
+m = pf.feols("int_infecciosas_intestinais_r ~ seca | id_municipio_6 + uf_mes",
+             data=df, vcov={"CRV1": "id_municipio_6"})
+m.summary()</code></pre>
+<h2 id="variaveis">Variáveis</h2>
+<p>A busca abaixo procura pelo nome, pela descrição ou pela fonte.</p>
+<input id="f-var" class="filtro" type="search" placeholder="Filtrar variáveis" aria-label="Filtrar variáveis">
+<div class="tab rol"><table id="t-var"><thead><tr><th class="l">Variável</th><th class="l">Descrição</th><th class="l">Fonte</th><th>Observações</th><th>Média</th></tr></thead><tbody>{{VARS}}</tbody></table></div>
+<h2 id="auxiliares">Arquivos auxiliares</h2>
+<p>Três arquivos menores completam os dados exigidos por alguns dos programas, que também os baixam automaticamente.</p>
+<div class="tab"><table><thead><tr><th class="l">Arquivo</th><th class="l">Conteúdo</th><th class="l">Fonte</th></tr></thead><tbody>
+<tr><td class="l"><a href="dados/moderadores_sus_municipio.csv" download>moderadores_sus_municipio.csv</a></td><td class="l">Renda domiciliar em 2010 e 2022 e cobertura de planos privados de saúde, por município</td><td class="l">IBGE, ANS</td></tr>
+<tr><td class="l"><a href="dados/municipio_mesorregiao.csv" download>municipio_mesorregiao.csv</a></td><td class="l">Mesorregião de cada município</td><td class="l">IBGE</td></tr>
+<tr><td class="l"><a href="dados/centroides_municipio.csv" download>centroides_municipio.csv</a></td><td class="l">Nome, área e centroides de cada município, por área e por população</td><td class="l">IBGE, WorldPop</td></tr>
 </tbody></table></div>
-<p>As bases são públicas e não foram copiadas para o repositório em razão do tamanho. A pasta <a href="https://github.com/ocaiocoutinho/seca-saude-amazonia/tree/main/dados">dados</a> descreve os arquivos esperados e a <a href="mono-3.html">apresentação do capítulo 3</a> detalha a construção das variáveis.</p>
-<h3>Reprodução</h3>
-<p>O painel reúne 760 municípios e 204 meses, de janeiro de 2009 a dezembro de 2025, ou 155.040 observações. As estimações utilizam os pacotes reghdfe e ppmlhdfe, do Stata. A leitura das bases no BigQuery exige um projeto próprio do Google Cloud.</p>
+<h2 id="fontes">Fontes</h2>
+<div class="tab"><table><thead><tr><th class="l">Informação</th><th class="l">Fonte</th><th class="l">Detalhe</th></tr></thead><tbody>
+<tr><td class="l">Internações e gastos hospitalares</td><td class="l">SIH/SUS, Base dos Dados</td><td class="l">Município de residência e mês, pelo diagnóstico principal. A00 a A09 definem as doenças infecciosas intestinais</td></tr>
+<tr><td class="l">Casos de diarreia aguda</td><td class="l">SIVEP-DDA, Ministério da Saúde</td><td class="l">Base organizada por Raphael Saldanha (Fiocruz), sob licença CC BY 4.0, <a href="https://doi.org/10.5281/zenodo.20752238" rel="noopener">Zenodo</a></td></tr>
+<tr><td class="l">Leptospirose e óbitos</td><td class="l">SINAN e SIM, Ministério da Saúde</td><td class="l">Os óbitos do SIM vão até 2024</td></tr>
+<tr><td class="l">Balanço hídrico</td><td class="l">TerraClimate</td><td class="l">Precipitação e evapotranspiração em grade de cerca de 4 km, base do SPEI</td></tr>
+<tr><td class="l">Cota dos rios</td><td class="l">ANA</td><td class="l">Leituras das estações fluviométricas</td></tr>
+<tr><td class="l">População, renda, água e saneamento</td><td class="l">IBGE, SNIS</td><td class="l">Censos de 2010 e 2022 e informações dos prestadores entre 2006 e 2008</td></tr>
+<tr><td class="l">Uso da terra e queimadas</td><td class="l">MapBiomas, INPE</td><td class="l">Floresta, área urbanizada e focos de calor</td></tr>
+<tr><td class="l">Planos privados de saúde</td><td class="l">ANS</td><td class="l">Beneficiários em dezembro</td></tr>
+</tbody></table></div>
+<p>O painel completo da pesquisa possui outras 330 variáveis que não entram nas estimações, e as bases originais ocupam vários gigabytes, por isso não estão na página. As bases são públicas e os programas de coleta, em <a href="codigos.html">Códigos</a>, permitem reconstruí-las. A leitura do SIH/SUS no BigQuery exige um projeto próprio do Google Cloud. O <a href="monografia.html#s3">capítulo 3</a> descreve a construção de cada variável.</p>
+<h2 id="citar">Como citar</h2>
+<p>COUTINHO, Caio G. V. <strong>Seca, abastecimento de água e internações por doenças infecciosas intestinais na Amazônia Legal</strong>. Monografia (Bacharelado em Ciências Econômicas), Universidade Federal de Pernambuco, Recife, 2026. Dados disponíveis em https://ocaiocoutinho.github.io/seca-saude-amazonia/dados.html.</p>

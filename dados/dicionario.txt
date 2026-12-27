@@ -1,0 +1,141 @@
+# grupo | variável | descrição | fonte
+id_municipio_6|Código do município, com 6 dígitos|IBGE
+ano|Ano|-
+mes|Mês|-
+time_m|Mês em sequência, com 12 em janeiro de 2009|-
+uf_sigla|Sigla do estado|IBGE
+uf_num|Código numérico do estado, usado no efeito fixo de estado por mês|IBGE
+populacao|População interpolada entre os Censos e as estimativas, mensal|IBGE
+populacao_ibge|População anual original|IBGE
+lon_pw|Longitude do centroide ponderado pela população|WorldPop, IBGE
+lat_pw|Latitude do centroide ponderado pela população|WorldPop, IBGE
+ppt_pw|Precipitação do mês, em mm, ponderada pela população|TerraClimate
+pet_pw|Evapotranspiração potencial do mês, em mm, ponderada pela população|TerraClimate
+def_pw|Déficit hídrico do mês, em mm, ponderado pela população|TerraClimate
+spei_6_pw|SPEI de 6 meses, ponderado pela população (índice principal)|TerraClimate
+spei_12_pw|SPEI de 12 meses, ponderado pela população|TerraClimate
+spei_24_pw|SPEI de 24 meses, ponderado pela população|TerraClimate
+spei_6_aw|SPEI de 6 meses, ponderado pela área|TerraClimate
+drought|Indicador de SPEI-12 menor ou igual a -1,5|TerraClimate
+onset|Primeiro mês de um episódio de seca pelo SPEI-12, após 12 meses sem seca|TerraClimate
+oni|Índice Oceânico Niño|NOAA
+enso_phase|Fase do El Niño Oscilação Sul|NOAA
+elnino_strength|Intensidade do El Niño|NOAA
+z_mcwdpet_norm_pw|Déficit hídrico máximo acumulado médio, padronizado|TerraClimate
+z_secura_base|Secura climática média do município antes de 2008, padronizada|TerraClimate
+internacoes_total|Internações totais de residentes|SIH/SUS
+int_infecciosas_intestinais|Internações por doenças infecciosas intestinais (A00 a A09)|SIH/SUS
+int_vetoriais|Internações por doenças transmitidas por vetores|SIH/SUS
+int_respiratorias|Internações por doenças respiratórias|SIH/SUS
+int_desidr_nutric|Internações por desidratação e desnutrição|SIH/SUS
+int_placebo_eletivas|Internações eletivas|SIH/SUS
+int_urgencia|Internações de urgência|SIH/SUS
+int_causas_externas|Internações por lesões e outras causas externas (S00 a T98)|SIH/SUS
+obitos_hospitalares|Óbitos ocorridos em internações, por todas as causas|SIH/SUS
+int_0a4|Internações totais de crianças de 0 a 4 anos|SIH/SUS
+int_5a14|Internações totais de 5 a 14 anos|SIH/SUS
+int_15a64|Internações totais de 15 a 64 anos|SIH/SUS
+int_65mais|Internações totais de 65 anos ou mais|SIH/SUS
+int_por_ocorrencia|Internações realizadas no município, independentemente da residência|SIH/SUS
+n_estab_reportando|Estabelecimentos com internações de residentes do município|SIH/SUS
+n_estab_no_municipio|Estabelecimentos no município que registraram internações|SIH/SUS
+sih_cobertura_parcial|Indicador de cobertura parcial do SIH/SUS (somente 2008, fora do painel)|SIH/SUS
+int_infecciosas_intestinais_r|Internações por doenças infecciosas intestinais por 100 mil habitantes|SIH/SUS, IBGE
+int_vetoriais_r|Internações por doenças transmitidas por vetores por 100 mil habitantes|SIH/SUS, IBGE
+int_respiratorias_r|Internações respiratórias por 100 mil habitantes|SIH/SUS, IBGE
+int_desidr_nutric_r|Internações por desidratação e desnutrição por 100 mil habitantes|SIH/SUS, IBGE
+int_placebo_eletivas_r|Internações eletivas por 100 mil habitantes|SIH/SUS, IBGE
+int_urgencia_r|Internações de urgência por 100 mil habitantes|SIH/SUS, IBGE
+int_causas_externas_r|Internações por causas externas por 100 mil habitantes|SIH/SUS, IBGE
+obitos_hospitalares_r|Óbitos hospitalares por 100 mil habitantes|SIH/SUS, IBGE
+int_0a4_r|Internações totais de 0 a 4 anos por 100 mil habitantes|SIH/SUS, IBGE
+int_5a14_r|Internações totais de 5 a 14 anos por 100 mil habitantes|SIH/SUS, IBGE
+int_15a64_r|Internações totais de 15 a 64 anos por 100 mil habitantes|SIH/SUS, IBGE
+int_65mais_r|Internações totais de 65 anos ou mais por 100 mil habitantes|SIH/SUS, IBGE
+fator_real|Fator de correção para preços de 2026|IBGE
+valor_real|Gasto hospitalar total, a preços de 2026|SIH/SUS, IBGE
+valor_real_r|Gasto hospitalar total por 100 mil habitantes, a preços de 2026|SIH/SUS, IBGE
+valor_infec_intest|Gasto com internações A00 a A09, em valores correntes|SIH/SUS
+valor_uti_infec_intest|Gasto com UTI nas internações A00 a A09, em valores correntes|SIH/SUS
+dias_infec_intest|Dias de permanência nas internações A00 a A09|SIH/SUS
+valor_real_infec_intest|Gasto com internações A00 a A09, a preços de 2026|SIH/SUS, IBGE
+valor_real_infec_intest_r|Gasto com internações A00 a A09 por 100 mil habitantes, preços de 2026|SIH/SUS, IBGE
+valor_real_respirat_r|Gasto com internações respiratórias por 100 mil hab., preços de 2026|SIH/SUS, IBGE
+valor_real_desidr_nutric_r|Gasto por desidratação e desnutrição por 100 mil hab., preços de 2026|SIH/SUS, IBGE
+valor_real_eletivas_r|Gasto com internações eletivas por 100 mil hab., preços de 2026|SIH/SUS, IBGE
+valor_real_urgencia_r|Gasto com internações de urgência por 100 mil hab., preços de 2026|SIH/SUS, IBGE
+obitos_sim_total|Óbitos totais|SIM
+obitos_infantis|Óbitos infantis|SIM
+obito_infecciosa_intestinal|Óbitos por doenças infecciosas intestinais|SIM
+obitos_sim_total_r|Óbitos totais por 100 mil habitantes|SIM, IBGE
+obitos_infantis_r|Óbitos infantis por 100 mil habitantes|SIM, IBGE
+obito_infecciosa_intestinal_r|Óbitos por doenças infecciosas intestinais por 100 mil habitantes|SIM, IBGE
+casos_lepto|Casos de leptospirose|SINAN
+casos_lepto_r|Casos de leptospirose por 100 mil habitantes|SINAN, IBGE
+dda_casos|Casos notificados de diarreia aguda|SIVEP-DDA
+dda_casos_menor5|Casos de diarreia aguda em menores de 5 anos|SIVEP-DDA
+dda_planoc|Casos de diarreia aguda tratados com hidratação venosa (plano C)|SIVEP-DDA
+dda_semanas_info|Semanas do mês com informação de diarreia aguda|SIVEP-DDA
+dda_unid_inf_media|Média semanal de unidades de saúde que informaram|SIVEP-DDA
+dda_info4|Indicador de mês com ao menos 4 semanas informadas|SIVEP-DDA
+dda_casos_r|Casos de diarreia aguda por 100 mil habitantes|SIVEP-DDA, IBGE
+dda_casos_sem_r|Casos de diarreia aguda por semana informada e 100 mil habitantes|SIVEP-DDA, IBGE
+dda_menor5_r|Casos em menores de 5 anos por 100 mil habitantes|SIVEP-DDA, IBGE
+dda_planoc_r|Casos em plano C por 100 mil habitantes|SIVEP-DDA, IBGE
+mal_pos_inf|Casos de malária por detecção passiva, por município de infecção|SIVEP-Malária
+mal_pos_vivax_inf|Casos de malária por P. vivax, por município de infecção|SIVEP-Malária
+mal_pos_falc_inf|Casos de malária por P. falciparum, por município de infecção|SIVEP-Malária
+mal_pos_inf_pa|Casos de malária por detecção passiva e ativa, por município de infecção|SIVEP-Malária
+mal_pos_inf_dtex|Casos de malária por município de infecção, no mês do exame|SIVEP-Malária
+mal_pos_res|Casos de malária, por município de residência|SIVEP-Malária
+mal_exames_noti|Exames de malária notificados no município|SIVEP-Malária
+mal_pos_inf_r|Casos de malária por 100 mil habitantes, por município de infecção|SIVEP-Malária, IBGE
+mal_pos_vivax_inf_r|Casos por P. vivax por 100 mil habitantes|SIVEP-Malária, IBGE
+mal_pos_falc_inf_r|Casos por P. falciparum por 100 mil habitantes|SIVEP-Malária, IBGE
+mal_pos_res_r|Casos de malária por 100 mil habitantes, por residência|SIVEP-Malária, IBGE
+estacao_nome_use|Nome da estação fluviométrica associada ao município|ANA
+estacao_rio_use|Rio da estação fluviométrica associada|ANA
+dist_estacao_km|Distância do município à estação fluviométrica, em km|ANA
+estacao_e_2a_opcao|Indicador de estação escolhida como segunda opção|ANA
+estacao_area_dren_use|Área de drenagem da estação, em km²|ANA
+cota_media_cm|Cota média do rio no mês, em cm|ANA
+cota_n_dias|Número de leituras da cota no mês|ANA
+z_cota|Cota média do mês, padronizada por estação e mês do ano|ANA
+z_cota_min6m|Menor cota padronizada nos últimos 6 meses|ANA
+z_cota_media6m|Média da cota padronizada nos últimos 6 meses|ANA
+cota_baixa|Indicador de cota padronizada menor ou igual a -1|ANA
+cota_muito_baixa|Indicador de cota padronizada menor ou igual a -1,5|ANA
+pct_agua_rede|População atendida por rede de água, em %|SNIS
+agua_rede_censo2010|Domicílios com rede geral de água em 2010, em %|IBGE
+agua_rede_interna_censo2010|Domicílios com rede e canalização interna em 2010, em %|IBGE
+agua_rede_censo2022|Domicílios com rede geral de água em 2022, em %|IBGE
+agua_superficial_censo2022|Domicílios abastecidos por água superficial em 2022, em %|IBGE
+agua_poco_raso_censo2022|Domicílios abastecidos por poço raso em 2022, em %|IBGE
+agua_rede_best|Cobertura de rede de água, combinação das fontes disponíveis, em %|IBGE, SNIS
+cad_agua_rede_pre|Famílias do Cadastro Único com rede de água, média inicial, em %|Cadastro Único
+pos2022|Indicador de meses a partir de 2022|-
+z_agua_rede_censo2010|Rede geral de água em 2010, padronizada|IBGE
+z_agua_rede_interna_censo2010|Rede com canalização interna em 2010, padronizada|IBGE
+z_agua_superficial_censo2022|Água superficial em 2022, padronizada|IBGE
+z_agua_poco_raso_censo2022|Poço raso em 2022, padronizado|IBGE
+z_agua_rede_best|Cobertura combinada de rede de água, padronizada|IBGE, SNIS
+z_cad_agua_rede_pre|Rede de água no Cadastro Único, padronizada|Cadastro Único
+z_cad_carga_bruta_pre|Esgoto lançado sem tratamento no Cadastro Único, padronizado|Cadastro Único
+z_cad_esg_inadequado_pre|Esgotamento inadequado no Cadastro Único, padronizado|Cadastro Único
+z_cad_lixo_rio_pre|Lixo lançado em rio no Cadastro Único, padronizado|Cadastro Único
+z_d_agua_rede_censo|Variação da rede de água entre 2010 e 2022, domicílios, padronizada|IBGE
+z_d_agua_rede_censo_mor|Variação da rede de água entre 2010 e 2022, moradores, padronizada|IBGE
+log_pib_pc_pre2008|Logaritmo do PIB per capita antes de 2008|IBGE
+pct_floresta|Área de floresta no município, em %|MapBiomas
+pct_urbano|Área urbanizada do município, em %|MapBiomas
+dist_rio_navegavel_km|Distância ao rio navegável mais próximo, em km|ANA
+ribeirinho|Indicador de município a até 25 km de rio navegável|ANA
+cobacia|Código da bacia hidrográfica (ottobacia)|ANA
+pct_area_ti_consolidada|Área em terras indígenas homologadas ou regularizadas, em %|FUNAI
+tem_ti|Indicador de presença de terra indígena|FUNAI
+focos_mun|Focos de queimada no município|INPE
+fumaca_idw250|Índice de fumaça, focos em até 250 km ponderados pela distância|INPE
+log1p_focos_mun|Logaritmo de 1 mais os focos de queimada|INPE
+log1p_fumaca_idw250|Logaritmo de 1 mais o índice de fumaça|INPE
+leitos_sus_100k|Leitos do SUS por 100 mil habitantes|CNES, IBGE
+cobertura_esf_pct|Cobertura da Estratégia Saúde da Família, em %|CNES, IBGE

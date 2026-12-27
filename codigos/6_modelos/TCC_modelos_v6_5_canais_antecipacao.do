@@ -36,15 +36,25 @@ version 17
 *==============================================================================
 * 1. CONFIGURACAO
 *==============================================================================
-global root   "~/seca_saude"
-global data   "$root\data\output\panel\dta"
-global res    "$root\data\output\model_results\v6"
+* Painel e codigos: https://ocaiocoutinho.github.io/seca-saude-amazonia/dados.html
+* Sem o painel no computador, o bloco abaixo baixa os arquivos do site para a pasta
+* seca_saude, criada no diretorio corrente do Stata. Para usar outra pasta, defina
+* antes: global root "C:/minha/pasta"
+if `"$root"' == "" global root "`c(pwd)'/seca_saude"
+capture confirm file "$root/data/output/panel/dta/painel_final_v6.dta"
+if _rc {
+    tempfile prep
+    copy "https://ocaiocoutinho.github.io/seca-saude-amazonia/codigos/6_modelos/00_preparar.do" `"`prep'"', replace
+    do `"`prep'"'
+}
+global data   "$root/data/output/panel/dta"
+global res    "$root/data/output/model_results/v6"
 * ensaio (DRY=1): grava numa pasta de teste, sem tocar nos resultados
 if "$DRY" == "1" global res "st\dry"
-global out    "$res\resultados"
-global TEX    "$res\tabelas"
-global FIG    "$res\figuras"
-global LOG    "$res\logs"
+global out    "$res/resultados"
+global TEX    "$res/tabelas"
+global FIG    "$res/figuras"
+global LOG    "$res/logs"
 cap mkdir "$res"
 cap mkdir "$out"
 cap mkdir "$TEX"
@@ -71,7 +81,7 @@ foreach pk in reghdfe estout ppmlhdfe {
 }
 
 capture log close
-log using "$LOG\log_modelos_v6_5.txt", replace text
+log using "$LOG/log_modelos_v6_5.txt", replace text
 
 *==============================================================================
 * 2. PROGRAMAS AUXILIARES (identicos ao v5_4, mais keyl)
@@ -155,7 +165,7 @@ end
 *==============================================================================
 * 3. PREPARO
 *==============================================================================
-use "$data\painel_final_v6.dta", clear
+use "$data/painel_final_v6.dta", clear
 
 foreach v in $SPEI id_municipio_6 uf_num time_m populacao ano mes enso_phase elnino_strength oni ///
              int_infecciosas_intestinais int_infecciosas_intestinais_r ///
@@ -246,7 +256,7 @@ drop _p1
 gen byte x_semhosp = seca_forte*sem_hosp
 
 postfile PF str12 bloco str40 spec str40 term double(b se p lo hi n nclust ymean) ///
-    using "$out\resultados_chave_v5_5$TAG.dta", replace
+    using "$out/resultados_chave_v5_5$TAG.dta", replace
 
 *==============================================================================
 * BLOCO L1. ANTECIPACAO: NIVEL ATUAL DO SPEI
@@ -304,7 +314,7 @@ foreach k of numlist 6/12 {
 qui testparm sf_f6-sf_f12
 keyv L1 lags_conjunto sf_f6_f12 . . `=r(p)' . . `=e(N)' `=e(N_clust)' .
 di as text "  (d) + 6 defasagens: conjunto p = " as result %6.3f r(p)
-esttab l1_a l1_b l1_c l1_d using "$TEX\T_L1_antecipacao_nivel.tex", replace tex ///
+esttab l1_a l1_b l1_c l1_d using "$TEX/T_L1_antecipacao_nivel.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte sf_f6 sf_f7 sf_f8 sf_f9 sf_f10 sf_f11 sf_f12) ///
     mtitles("Base" "+ SPEI" "Ladder" "+ 6 lags") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -372,7 +382,7 @@ foreach k of numlist 6/12 {
 qui testparm ru_f6-ru_f12
 keyv L2 inesp_conjunto ru_f6_ru_f12 . . `=r(p)' . . `=e(N)' `=e(N_clust)' .
 di as text "  seca futura inesperada (< -1 dp): conjunto p = " as result %6.3f r(p)
-esttab l2_a l2_c l2_b using "$TEX\T_L2_antecipacao_inesperada.tex", replace tex ///
+esttab l2_a l2_c l2_b using "$TEX/T_L2_antecipacao_inesperada.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte rz_f* rz_med ru_f*) ///
     mtitles("Unexpected SPEI, k=6,9,12 (z)" "Unexpected SPEI, mean (z)" "Unexpected dry shock (< -1 sd)") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -436,7 +446,7 @@ foreach thr in 1 05 {
         di as text "    k=+`j': " as result %7.3f _b[evp`j'] as text " (" as result %6.3f _se[evp`j'] as text ")"
     }
 }
-esttab l3_1 l3_05 using "$TEX\T_L3_evento_limpo.tex", replace tex ///
+esttab l3_1 l3_05 using "$TEX/T_L3_evento_limpo.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(evm* evp*) ///
     mtitles("Clean onset (SPEI > -1 in the prior 6 months)" "Clean onset (SPEI > -0.5)") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -472,7 +482,7 @@ qui reghdfe dda_casos_sem_r seca_forte if amostra, absorb($ABSORB) vce(cluster $
 addst
 eststo m1_d
 keyres M1 dda_casos seca_forte
-esttab m1_a m1_b m1_c m1_d using "$TEX\T_M1_internacao_por_caso.tex", replace tex ///
+esttab m1_a m1_b m1_c m1_d using "$TEX/T_M1_internacao_por_caso.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte dda_casos_sem_r) ///
     mtitles("Adm. per 100 DDA cases" "A00-A09 (DDA sample)" "A00-A09 + DDA control" "DDA cases") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -502,7 +512,7 @@ qui reghdfe share_local seca_forte if amostra & sem_hosp == 0, absorb($ABSORB) v
 addst
 eststo m2_com
 keyres M2 share_local_com_hosp seca_forte
-esttab m2_fluxo_r m2_share_local m2_com using "$TEX\T_M2_local_internacao.tex", replace tex ///
+esttab m2_fluxo_r m2_share_local m2_com using "$TEX/T_M2_local_internacao.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     mtitles("Net inflow per 100k" "Local share" "Local share (own hospital)") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -529,7 +539,7 @@ foreach y in $Y_PRIN dda_casos_sem_r {
     keyres M3 "`y'_x_semhosp" x_semhosp
     di as text "  `y': seca = " as result %7.3f _b[seca_forte] as text "; x sem hospital = " as result %7.3f _b[x_semhosp] as text " (" as result %6.3f _se[x_semhosp] as text ")"
 }
-esttab m3_1 m3_2 using "$TEX\T_M3_sem_hospital.tex", replace tex ///
+esttab m3_1 m3_2 using "$TEX/T_M3_sem_hospital.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte x_semhosp) ///
     mtitles("A00-A09 admissions" "DDA cases") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -554,7 +564,7 @@ foreach y in perm_media valor_por_int uti_pos {
     keyres M4 "`y'" seca_forte
     di as text "  `y': b = " as result %9.4f _b[seca_forte] as text " (" as result %8.4f _se[seca_forte] as text ") N = " as result e(N)
 }
-esttab m4_* using "$TEX\T_M4_gravidade.tex", replace tex ///
+esttab m4_* using "$TEX/T_M4_gravidade.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     mtitles("Length of stay (days)" "Cost per admission" "Any ICU spending") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -589,7 +599,7 @@ addst
 local ++i
 eststo m5_`i'
 keyres M5 n_estab_com_hospital seca_forte
-esttab m5_* using "$TEX\T_M5_obitos_oferta.tex", replace tex ///
+esttab m5_* using "$TEX/T_M5_obitos_oferta.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     mtitles("SIM minus hospital deaths" "SIM intestinal deaths" "Reporting facilities" "Reporting fac. (own hospital)") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -648,7 +658,7 @@ addst
 local ++i
 eststo n1_`i'
 keyres N1 A00A09_x_oni x_oni
-esttab n1_* using "$TEX\T_N1_elnino_agravante.tex", replace tex ///
+esttab n1_* using "$TEX/T_N1_elnino_agravante.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte x_en x_enf x_oni) ///
     mtitles("A00-A09" "DDA" "A00-A09 (PPML)" "Malaria (PPML)" "A00-A09, strong" "A00-A09, ONI") ///
     title("Does El Nino aggravate the effect of drought?") ///
@@ -680,7 +690,7 @@ foreach y in $Y_PRIN dda_casos_sem_r {
         di as text "  `y', El Nino = `e': b = " as result %7.3f _b[seca_forte] as text " (" as result %6.3f _se[seca_forte] as text ") N = " as result e(N)
     }
 }
-esttab n2_* using "$TEX\T_N2_elnino_subamostras.tex", replace tex ///
+esttab n2_* using "$TEX/T_N2_elnino_subamostras.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     mtitles("A00-A09, El Nino" "A00-A09, other" "DDA, El Nino" "DDA, other") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -709,7 +719,7 @@ foreach y in $Y_PRIN int_placebo_eletivas_r int_respiratorias_r int_desidr_nutri
     keyres P1 "`y'_umida" umida_forte
     di as text "  `y': seca = " as result %8.3f _b[seca_forte] as text " (" as result %7.3f _se[seca_forte] as text "); umida = " as result %8.3f _b[umida_forte] as text " (" as result %7.3f _se[umida_forte] as text ")"
 }
-esttab p1_* using "$TEX\T_P1_falsificacao.tex", replace tex ///
+esttab p1_* using "$TEX/T_P1_falsificacao.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte umida_forte) ///
     mtitles("A00-A09" "Elective" "Respiratory" "Dehydration" "External causes" "Leptospirosis") ///
     scalars("N Observations" "n_mun Municipalities" "pct_media Dry-tail effect (\% of mean)" "media_dep Mean of dep. var.") sfmt(0 0 2 3) ///
@@ -727,7 +737,7 @@ foreach y in int_placebo_eletivas_r int_causas_externas_r casos_lepto_r {
         keyres P1 "`y'_faixa`f'" `f'.faixa
     }
 }
-esttab p1f_* using "$TEX\T_P1b_falsificacao_escada.tex", replace tex ///
+esttab p1f_* using "$TEX/T_P1b_falsificacao_escada.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(*.faixa) ///
     mtitles("Elective" "External causes" "Leptospirosis") ///
     title("SPEI-6 ladder for the falsification outcomes (reference: neutral band)")
@@ -747,9 +757,9 @@ postclose PF
 if strpos("$RUN", " TL ") {
 capture noisily {
 di _n as text "{hline 78}" _n "TL. Consolidacao" _n "{hline 78}"
-use "$out\resultados_chave_v5_5$TAG.dta", clear
+use "$out/resultados_chave_v5_5$TAG.dta", clear
 list bloco spec term b se p n nclust, noobs sepby(bloco)
-export delimited using "$out\resultados_chave_v5_5$TAG.csv", replace
+export delimited using "$out/resultados_chave_v5_5$TAG.csv", replace
 }
 }
 

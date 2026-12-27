@@ -5,7 +5,7 @@
 (function(){
 const REPO='ocaiocoutinho/seca-saude-amazonia',RAMO='main';
 const $=s=>document.querySelector(s),B=document.body,slug=B.dataset.slug,base=B.dataset.base,art=$('#texto');
-const editavel=slug!=='pdf',KD='rascunho:'+slug,TK='token-seca';
+const editavel=B.dataset.edita==='1',KD='rascunho:'+slug,TK='token-seca';
 const CORES=[['amarelo','Amarelo'],['azul','Azul'],['verde','Verde'],['rosa','Rosa']];
 const guarda={ler:(k,s=sessionStorage)=>{try{return s.getItem(k)}catch(e){return null}},por:(k,v,s=sessionStorage)=>{try{s.setItem(k,v)}catch(e){}},tirar:(k,s=sessionStorage)=>{try{s.removeItem(k)}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -95,7 +95,7 @@ async function exportaHTML(){const c=art.cloneNode(true);
  baixa(slug+'.html',`<!doctype html><html lang="pt-BR" data-tema="${document.documentElement.dataset.tema}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titulo())}</title><style>${css}math{font-size:1.08em}</style><body><main><h1>${esc(titulo())}</h1><article id="texto">${c.innerHTML}</article></main></body></html>`,'text/html')}
 function md(n,q=''){if(n.nodeType===3)return n.data.replace(/\s+/g,' ');if(n.nodeType!==1)return'';const f=()=>[...n.childNodes].map(x=>md(x,q)).join(''),t=n.tagName;
  if(n.matches('.m'))return n.dataset.d?`\n\n$$${n.dataset.tex}$$\n\n`:`$${n.dataset.tex}$`;if(n.matches('.chart,.wid,.eqn'))return'';
- switch(t){case'H3':return`\n\n### ${f().trim()}\n\n`;case'P':return`\n\n${f().trim()}\n\n`;case'STRONG':case'B':return`**${f().trim()}**`;case'EM':case'I':return`*${f().trim()}*`;case'CODE':return n.parentElement.tagName==='PRE'?n.textContent:'`'+n.textContent+'`';case'PRE':return`\n\n\`\`\`\n${n.textContent}\n\`\`\`\n\n`;case'BR':return' ';
+ switch(t){case'H2':case'H3':case'H4':return`\n\n${'#'.repeat(+t[1])} ${f().trim()}\n\n`;case'P':return`\n\n${f().trim()}\n\n`;case'STRONG':case'B':return`**${f().trim()}**`;case'EM':case'I':return`*${f().trim()}*`;case'CODE':return n.parentElement.tagName==='PRE'?n.textContent:'`'+n.textContent+'`';case'PRE':return`\n\n\`\`\`\n${n.textContent}\n\`\`\`\n\n`;case'BR':return' ';
  case'MARK':return`==${f()}==`+(n.dataset.nota?` [nota: ${n.dataset.nota}]`:'');case'A':{const h=n.getAttribute('href')||'';if(n.matches('.zoom'))return f();return h.startsWith('#')?f():`[${f().trim()}](${new URL(h,location.href)})`}
  case'IMG':return`\n\n![${n.alt}](${new URL(n.getAttribute('src'),location.href)})\n\n`;case'LI':return`\n${n.parentElement.tagName==='OL'?[...n.parentElement.children].indexOf(n)+1+'.':'-'} ${f().trim().replace(/\n+/g,' ')}`;case'UL':case'OL':return`\n${f()}\n\n`;case'BLOCKQUOTE':return'\n\n'+f().trim().split(/\n+/).map(l=>'> '+l).join('\n>\n')+'\n\n';
  case'TABLE':{const L=[...n.rows].map(r=>[...r.cells].flatMap(c=>[md(c).trim().replace(/\|/g,'\\|').replace(/\n+/g,' '),...Array(c.colSpan-1).fill('')])),w=Math.max(...L.map(l=>l.length));L.forEach(l=>{while(l.length<w)l.push('')});return`\n\n| ${L[0].join(' | ')} |\n|${' --- |'.repeat(w)}\n${L.slice(1).map(l=>'| '+l.join(' | ')+' |').join('\n')}\n\n`}
@@ -144,6 +144,20 @@ bus.addEventListener('input',async()=>{const q=nz(bus.value.trim());if(q.length<
  ach.innerHTML=r.map(({p})=>{let i=p.n.indexOf(q);if(i<0)i=p.n.indexOf(ps[0]);const t=i<0?p.x.slice(0,110):(i>45?'…':'')+p.x.slice(Math.max(0,i-45),i+75)+'…';return`<a href="${p.s}"><b>${esc(p.t)}</b>${esc(p.g)}. ${esc(t)}</a>`}).join('')||'<p>Nenhuma página encontrada.</p>';ach.hidden=false});
 bus.addEventListener('keydown',e=>{const l=[...ach.querySelectorAll('a')];let i=l.findIndex(a=>a.matches('.on'));if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();l[i]?.classList.remove('on');i=(i+(e.key==='ArrowDown'?1:-1)+l.length)%l.length;l[i]?.classList.add('on');l[i]?.scrollIntoView({block:'nearest'})}else if(e.key==='Enter'&&l.length)location.href=(l[i]||l[0]).href});
 document.addEventListener('click',e=>{if(!e.target.closest('.busca'))ach.hidden=true});
-document.querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>{$('#visor').src=b.dataset.pdf;$('#baixar-pdf').href=b.dataset.pdf;document.querySelectorAll('[data-pdf]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+/* ---------- monografia: site ou PDF e sumário que acompanha a leitura ---------- */
+if(B.dataset.aba==='mono'){
+ const v=$('#visor'),modo=m=>{const p=m==='pdf';if(edita&&p)$('#b-ed').click();B.classList.toggle('pdf',p);v.hidden=!p;if(p&&!v.src)v.src='pdf/monografia.pdf';document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===m))};
+ document.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{modo(b.dataset.modo);history.replaceState(null,'',b.dataset.modo==='pdf'?'#pdf':location.pathname)});
+ const h=()=>{if(location.hash==='#pdf')modo('pdf');else if(location.hash)modo('site')};h();addEventListener('hashchange',h);
+ const L=[...$('#lateral').querySelectorAll('a[href^="#"]')];L.forEach(l=>l.addEventListener('click',()=>{modo('site');menu(false)}));
+ let q=0;const segue=()=>{q=0;let at=L[0];for(const l of L){const e=document.getElementById(l.hash.slice(1));if(e&&e.getBoundingClientRect().top<190)at=l}if(!at.classList.contains('on')){L.forEach(l=>l.classList.toggle('on',l===at));const c=$('#lateral'),t=at.offsetTop;if(t<c.scrollTop+60||t>c.scrollTop+c.clientHeight-80)c.scrollTop=t-c.clientHeight/2}};
+ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(segue)},{passive:true});segue()}
+if(B.dataset.aba==='ini'){const r=()=>B.classList.toggle('rolou',scrollY>40);addEventListener('scroll',r,{passive:true});r()}
+/* ---------- dados e códigos ---------- */
+document.querySelectorAll('[data-aba].b').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-aba].b').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-painel]').forEach(p=>p.hidden=p.dataset.painel!==b.dataset.aba)});
+const fv=$('#f-var');if(fv){const T=[...document.querySelectorAll('#t-var tbody tr')].map(t=>[t,nz(t.textContent)]);fv.oninput=()=>{const q=nz(fv.value.trim()).split(/\s+/);T.forEach(([t,x])=>t.hidden=!q.every(w=>x.includes(w)))}}
+document.querySelectorAll('[data-codigo]').forEach(b=>b.onclick=async()=>{const u=b.dataset.codigo;try{const r=await fetch(u);if(!r.ok)throw 0;let t=await r.text();if(u.endsWith('.ipynb'))t=JSON.parse(t).cells.map(c=>{const s=[].concat(c.source).join('');return c.cell_type==='code'?s:s.split('\n').map(l=>'# '+l).join('\n')}).filter(s=>s.trim()).join('\n\n');
+ dlg.classList.add('cod');dialogo(`<h2>${esc(u.split('/').pop())}</h2><pre tabindex="0"><code>${esc(t)}</code></pre><div class="acoes"><button class="b" id="c-cp">Copiar</button><a class="b" href="${u}" download>Baixar</a><button class="b pri" data-fecha>Fechar</button></div>`,d=>{const c=d.querySelector('#c-cp');c.onclick=async()=>{try{await navigator.clipboard.writeText(t);c.textContent='Copiado'}catch(e){c.textContent='Não foi possível copiar'}}})}catch(e){location.href=u}});
+dlg.addEventListener('close',()=>dlg.classList.remove('cod'));
 let lg=innerWidth;addEventListener('resize',()=>{if((lg<700)!==(innerWidth<700)){lg=innerWidth;desenha(art)}});
 })();

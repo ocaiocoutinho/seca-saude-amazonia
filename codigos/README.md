@@ -1,6 +1,6 @@
 # Códigos
 
-As pastas seguem a ordem de execução. Os caminhos partem de `~/seca_saude`, a pasta em que os dados devem ser colocados, e o projeto de faturamento do BigQuery aparece como `seu-projeto-gcp`.
+As pastas seguem a ordem de execução. Para reproduzir as estimações, basta a pasta `6_modelos`. Os programas em Stata procuram o painel em `seca_saude`, no diretório corrente, e o baixam de https://ocaiocoutinho.github.io/seca-saude-amazonia/dados.html quando ele não está no computador. Os programas de coleta, em Python, utilizam `~/seca_saude`, e o projeto de faturamento do BigQuery aparece como `seu-projeto-gcp`.
 
 | Pasta | Conteúdo |
 |---|---|
@@ -17,6 +17,7 @@ O painel principal é `painel_final_v6.dta`, com 760 municípios e 204 meses, de
 
 | Arquivo | O que estima |
 |---|---|
+| `00_preparar.do` | Cria as pastas, baixa o painel e instala os pacotes. É chamado pelos demais |
 | `TCC_modelos_v6_1_principal.do` | Efeito por faixa do SPEI-6, cauda seca, falsificação, robustez e valores-q |
 | `TCC_modelos_v6_2_heterogeneidade.do` | Interações com água, floresta e características dos municípios |
 | `TCC_modelos_v6_3_cota_mecanismo.do` | Cota dos rios e efeitos por fase do El Niño |

@@ -4,7 +4,7 @@
 * [v6: populacao = serie interpolada entre os Censos 2010 e 2022; populacao_ibge = serie original; todas as taxas recalculadas]
 * PAINEL v5: painel_final_v6.dta = v4 restrito a 2009-2025 (760 municipios x 204 meses = 155.040 obs.)
 * mais as variaveis do SIVEP-DDA (dda_*) e do SIVEP-Malaria (mal_*). 2008 sai porque o SIH esta
-* truncado ate nov/2008. Resultados em $root\data\output\model_results\v6.
+* truncado ate nov/2008. Resultados em $root/data/output/model_results/v6.
 *
 * Arquivo NOVO. Nao substitui TCC_modelos_v3.do; reaproveita seus globals,
 * a funcao escada e a definicao de amostra. Le painel_final_v6.dta
@@ -36,15 +36,25 @@ version 17
 *==============================================================================
 * 1. CONFIGURACAO
 *==============================================================================
-global root  "~/seca_saude"
-global data  "$root\data\output\panel\dta"
-global others "$root\data\output\others"
-global res   "$root\data\output\model_results\v6"
-global out   "$res\resultados"
-global TEX   "$res\tabelas"
-global FIG   "$res\figuras"
-global LOG   "$res\logs"
-cap mkdir "$root\data\output\model_results"
+* Painel e codigos: https://ocaiocoutinho.github.io/seca-saude-amazonia/dados.html
+* Sem o painel no computador, o bloco abaixo baixa os arquivos do site para a pasta
+* seca_saude, criada no diretorio corrente do Stata. Para usar outra pasta, defina
+* antes: global root "C:/minha/pasta"
+if `"$root"' == "" global root "`c(pwd)'/seca_saude"
+capture confirm file "$root/data/output/panel/dta/painel_final_v6.dta"
+if _rc {
+    tempfile prep
+    copy "https://ocaiocoutinho.github.io/seca-saude-amazonia/codigos/6_modelos/00_preparar.do" `"`prep'"', replace
+    do `"`prep'"'
+}
+global data  "$root/data/output/panel/dta"
+global others "$root/data/output/others"
+global res   "$root/data/output/model_results/v6"
+global out   "$res/resultados"
+global TEX   "$res/tabelas"
+global FIG   "$res/figuras"
+global LOG   "$res/logs"
+cap mkdir "$root/data/output/model_results"
 cap mkdir "$res"
 cap mkdir "$out"
 cap mkdir "$TEX"
@@ -74,7 +84,7 @@ foreach pk in reghdfe estout {
 }
 
 capture log close
-log using "$out\log_modelos_v6.txt", replace text
+log using "$out/log_modelos_v6.txt", replace text
 
 *==============================================================================
 * 2. PROGRAMAS AUXILIARES (identicos ao v3)
@@ -176,7 +186,7 @@ end
 *==============================================================================
 * 3. PREPARO
 *==============================================================================
-use "$data\painel_final_v6.dta", clear
+use "$data/painel_final_v6.dta", clear
 
 foreach v in $SPEI id_municipio_6 uf_num time_m populacao ano mes cobacia ///
              z_cota z_cota_min6m z_cota_media6m cota_baixa cota_muito_baixa ///
@@ -191,7 +201,7 @@ foreach v in $SPEI id_municipio_6 uf_num time_m populacao ano mes cobacia ///
 
 * mesorregiao (IBGE), reaproveitada do v3
 preserve
-    import delimited "$others\municipio_mesorregiao.csv", clear
+    import delimited "$others/municipio_mesorregiao.csv", clear
     keep id_municipio_6 meso_id
     tempfile meso
     save `meso'
@@ -292,7 +302,7 @@ local pjoint = r(p)
 di as text "Teste conjunto (k=6..12): F=" as result %7.3f r(F) as text " p=" as result %6.4f `pjoint'
 keyv F1 joint_test sf_f6_f12 . . `pjoint' . . `=e(N)' `=e(N_clust)' .
 
-esttab f1_main using "$TEX\T_F1_placebo_disjunto.tex", replace tex ///
+esttab f1_main using "$TEX/T_F1_placebo_disjunto.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte sf_f6 sf_f7 sf_f8 sf_f9 sf_f10 sf_f11 sf_f12) ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
     title("Placebo de antecipacao com lideranças de janela disjunta (k=6 a 12)") ///
@@ -371,8 +381,8 @@ preserve
         xtitle("Defasagem k (meses)") ytitle("Autocorrelacao") ///
         legend(order(2 "corr(SPEI-6_t, SPEI-6_t+k)" 3 "corr(cauda seca_t, cauda seca_t+k)") size(small)) ///
         graphregion(color(white))
-    graph export "$FIG\F_autocorr_spei_v5.png", replace width(2000)
-    export delimited using "$out\F1_autocorr.csv", replace
+    graph export "$FIG/F_autocorr_spei_v5.png", replace width(2000)
+    export delimited using "$out/F1_autocorr.csv", replace
 restore
 }
 }
@@ -413,7 +423,7 @@ foreach spec in "time_m" "uf_num#time_m" "meso_id#time_m" "bacia2#time_m" "bacia
            as text " perda=" as result %5.1f `pctloss' as text "%"
     }
 }
-esttab f2_* using "$TEX\T_F2_estrutura_EF.tex", replace tex ///
+esttab f2_* using "$TEX/T_F2_estrutura_EF.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     mtitles("Mes" "UF x mes (baseline)" "Mesorregiao x mes" "Bacia2 x mes" "Bacia3 x mes") ///
     scalars("N Observations" "n_mun Municipalities" "pct_loss Sample loss vs. col.1 (\%)" "media_dep Mean of dep. var.") sfmt(0 0 1 3) ///
@@ -452,7 +462,7 @@ foreach s in spei_6_pw spei_12_pw spei_24_pw {
     keyres F3 "`s'" seca_forte_`s'
     di as text "  `s': b=" as result %7.3f _b[seca_forte_`s'] as text " (" as result %6.3f _se[seca_forte_`s'] as text ")"
 }
-esttab f3_1 f3_2 f3_3 using "$TEX\T_F3_horizonte.tex", replace tex ///
+esttab f3_1 f3_2 f3_3 using "$TEX/T_F3_horizonte.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte_spei_6_pw seca_forte_spei_12_pw seca_forte_spei_24_pw) ///
     mtitles("SPEI-6" "SPEI-12" "SPEI-24") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -493,8 +503,8 @@ preserve
     twoway (rarea chi clo k, color(navy%20) lwidth(none)) (line cb k, lcolor(navy)), ///
         yline(0, lcolor(gs10)) xtitle("Horizonte (meses)") ytitle("Efeito acumulado (def\_pw padronizado)") ///
         legend(off) graphregion(color(white))
-    graph export "$FIG\F_horizonte_spei_v5.png", replace width(2000)
-    export delimited using "$out\F3_def_pw_lags.csv", replace
+    graph export "$FIG/F_horizonte_spei_v5.png", replace width(2000)
+    export delimited using "$out/F3_def_pw_lags.csv", replace
 restore
 
 * medida alternativa: deficit climatologico maximo acumulado
@@ -505,7 +515,7 @@ keyres F3 mcwdpet z_mcwdpet_norm_pw
 di as text "  z_mcwdpet_norm_pw (junto com seca_forte): b=" as result %7.3f _b[z_mcwdpet_norm_pw] ///
    as text " (" as result %6.3f _se[z_mcwdpet_norm_pw] as text ")"
 
-esttab f3_def using "$TEX\T_F3_horizonte.tex", append tex ///
+esttab f3_def using "$TEX/T_F3_horizonte.tex", append tex ///
     b(3) se(3) $STAR label nonotes noobs ///
     keep(z_def_pw def_l1 def_l2 def_l3 def_l4 def_l5 def_l6 def_l7 def_l8 def_l9 def_l10 def_l11 def_l12) ///
     mtitles("Monthly deficit, lag profile") ///
@@ -569,14 +579,14 @@ local c_1a = r(rho)
 di as text "Municipios com 2a opcao de estacao: " as result `n_2a_mun' ///
    as text "; corr = " as result %6.3f `c_2a' as text " (1a opcao: " as result %6.3f `c_1a' as text ")"
 
-esttab matrix(G1DIST, fmt(0 0 3 0)) using "$TEX\T_G1_validacao_cota.tex", replace tex substitute(_ \_) ///
+esttab matrix(G1DIST, fmt(0 0 3 0)) using "$TEX/T_G1_validacao_cota.tex", replace tex substitute(_ \_) ///
     title("External validation: correlation between z\_cota and SPEI-6 by distance to gauge station") ///
     mlabels(none) nonumbers ///
     addnotes("Overall correlation (dist<100km, n\_dias>=15): " + string(`c_all',"%5.3f") + ///
              ". Riverine municipalities: " + string(`c_rib',"%5.3f") + ///
              ". Second-choice station (" + string(`n_2a_mun',"%3.0f") + " municipalities): " + string(`c_2a',"%5.3f") + ///
              " vs. first choice " + string(`c_1a',"%5.3f") + ".")
-esttab matrix(G1UF, fmt(0 3 0)) using "$TEX\T_G1_validacao_cota_uf.tex", replace tex substitute(_ \_) ///
+esttab matrix(G1UF, fmt(0 3 0)) using "$TEX/T_G1_validacao_cota_uf.tex", replace tex substitute(_ \_) ///
     title("External validation: correlation between z\_cota and SPEI-6 by state") ///
     mlabels(none) nonumbers
 
@@ -604,7 +614,7 @@ eststo g2_50
 foreach f in 1 2 3 4 6 7 8 {
     capture keyres G2 "faixa`f'_50km" `f'.faixa_cota
 }
-esttab g2_* using "$TEX\T_G2_escada_cota.tex", replace tex ///
+esttab g2_* using "$TEX/T_G2_escada_cota.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(*.faixa_cota) ///
     mtitles("Dist<100km" "Dist<50km") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -644,7 +654,7 @@ preserve
         xlabel(1 "<=-2" 2 "-2/-1.5" 3 "-1.5/-1" 4 "-1/-.5" 5 "ref" 6 ".5/1" 7 "1/1.5" 8 ">=1.5", labsize(small) angle(30)) ///
         xtitle("Band (SD)") ytitle("Effect vs. neutral band") ///
         legend(order(2 "SPEI-6" 4 "River gauge (z\_cota)") size(small)) graphregion(color(white))
-    graph export "$FIG\F_escada_cota_v5.png", replace width(2400)
+    graph export "$FIG/F_escada_cota_v5.png", replace width(2400)
 restore
 }
 }
@@ -668,7 +678,7 @@ foreach f in 1 2 3 4 6 7 8 {
     keyres G3 "cota_faixa`f'" `f'.faixa_cota
 }
 di as text "  SPEI faixa1 (so): " as result %7.3f _b[1.faixa]
-esttab g3_* using "$TEX\T_G3_corrida_spei_cota.tex", replace tex ///
+esttab g3_* using "$TEX/T_G3_corrida_spei_cota.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(*.faixa *.faixa_cota) ///
     mtitles("SPEI only" "River gauge only" "Both channels") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -696,7 +706,7 @@ qui reghdfe $Y_PRIN z_cota_media6m if amostra_cota, absorb($ABSORB) vce(cluster 
 addst
 eststo g4_3
 keyres G4 z_cota_media6m z_cota_media6m
-esttab g4_* using "$TEX\T_G4_isolamento_prolongado.tex", replace tex ///
+esttab g4_* using "$TEX/T_G4_isolamento_prolongado.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(z_cota z_cota_min6m z_cota_media6m) ///
     mtitles("Contemporaneous" "6-month minimum" "6-month mean") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -761,7 +771,7 @@ local ++i
 eststo g5_`i'
 keyres G5 area_drenagem xc_areadren
 
-esttab g5_* using "$TEX\T_G5_interacoes_isolamento.tex", replace tex ///
+esttab g5_* using "$TEX/T_G5_interacoes_isolamento.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs ///
     keep(cota_muito_baixa xc_ribeirinho xc_distrio xc_aguasup xc_areadren) ///
     mtitles("Riverine" "Dist. navigable river" "Surface water" "Drainage area") ///
@@ -778,7 +788,7 @@ addst
 eststo g5_joint
 keyres G5 joint_dilution seca_forte
 keyres G5 joint_isolation cota_muito_baixa
-esttab g5_joint using "$TEX\T_G5_interacoes_isolamento.tex", append tex ///
+esttab g5_joint using "$TEX/T_G5_interacoes_isolamento.tex", append tex ///
     b(3) se(3) $STAR label nonotes noobs ///
     mtitles("Both mechanisms jointly") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3)
@@ -804,7 +814,7 @@ foreach y in casos_lepto_r int_vetoriais_r mal_pos_inf_r int_placebo_eletivas_r 
     di as text "  `y': faixa 8 (cota alta) = " as result %7.3f _b[8.faixa_cota] ///
        as text "; faixa 1 (cota baixa) = " as result %7.3f _b[1.faixa_cota]
 }
-esttab g6_* using "$TEX\T_G6_falsificacao_cota.tex", replace tex ///
+esttab g6_* using "$TEX/T_G6_falsificacao_cota.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(*.faixa_cota) ///
     mtitles("Leptospirosis" "Vector-borne adm." "Malaria (SIVEP)" "Elective placebo") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -837,7 +847,7 @@ foreach m in z_agua_superficial_censo2022 z_cad_carga_bruta_pre z_cad_lixo_rio_p
     di as text "  `m': b(int)=" as result %7.3f _b[x_`m'] as text " (" as result %6.3f _se[x_`m'] ///
        as text ") N=" as result e(N)
 }
-esttab i1_* using "$TEX\T_I1_mecanismo_exposicao.tex", replace tex ///
+esttab i1_* using "$TEX/T_I1_mecanismo_exposicao.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte x_*) order(seca_forte x_*) ///
     mtitles("Surface water 2022" "Gross discharge" "Litter in river" "Riverine" "Network coverage 2010" "Shallow well 2022") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -866,7 +876,7 @@ preserve
         xline(0, lcolor(gs10)) ylabel(1/6, valuelabel angle(0)) ///
         ytitle("") xtitle("Dry tail x moderator interaction coefficient") ///
         legend(off) graphregion(color(white))
-    graph export "$FIG\F_mecanismo_exposicao_v5.png", replace width(2200)
+    graph export "$FIG/F_mecanismo_exposicao_v5.png", replace width(2200)
 restore
 }
 }
@@ -885,7 +895,7 @@ addst
 eststo i2_joint
 keyres I2 carga c.seca_forte#c.z_cad_carga_bruta_pre
 keyres I2 fonte c.seca_forte#c.z_agua_superficial_censo2022
-esttab i2_joint using "$TEX\T_I2_carga_e_fonte.tex", replace tex ///
+esttab i2_joint using "$TEX/T_I2_carga_e_fonte.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
     title("The two halves of c = L/V(s) jointly: pollutant load and source exposure") ///
@@ -922,7 +932,7 @@ addst
 eststo i3_3
 keyres I3 tripla_rede_cota c.seca_forte#c.z_agua_rede_censo2010#c.cota_muito_baixa
 
-esttab i3_1 i3_2 i3_3 using "$TEX\T_I3_qualidade_conexao.tex", replace tex ///
+esttab i3_1 i3_2 i3_3 using "$TEX/T_I3_qualidade_conexao.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs ///
     mtitles("Internal connection (strict)" "General network (loose, same sample)" "x low gauge (triple)") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -931,10 +941,10 @@ esttab i3_1 i3_2 i3_3 using "$TEX\T_I3_qualidade_conexao.tex", replace tex ///
              " quality. The triple interaction tests whether coverage stops protecting when the source gauge is low.")
 
 * item 3: checar se o SNIS bruto 2006-2010 tem intermitencia/perdas
-capture confirm file "$root\data\raw_moderadores\snis_bruto_2006_2010.csv"
+capture confirm file "$root/data/raw_moderadores/snis_bruto_2006_2010.csv"
 if !_rc {
     preserve
-        import delimited "$root\data\input\heterogeneity\water\sinisa_infrastructure\snis_bruto_2006_2010.csv", clear varnames(1) case(preserve)
+        import delimited "$root/data/input/heterogeneity/water/sinisa_infrastructure/snis_bruto_2006_2010.csv", clear varnames(1) case(preserve)
         di as text "Colunas do SNIS bruto 2006-2010:"
         describe, varlist
         unab todas : *
@@ -980,19 +990,19 @@ capture noisily {
 di _n as text "{hline 78}" _n "TJ. Consolidacao" _n "{hline 78}"
 
 capture file close fh
-file open fh using "$LOG\cota_resumo.md", write replace
+file open fh using "$LOG/cota_resumo.md", write replace
 file write fh "# Resumo (v5)" _n _n
 file write fh "Gerado por TCC_modelos_v5_3_cota_mecanismo.do. Ver $out/resultados_chave_v5.dta para os numeros completos." _n _n
 file write fh "| Bloco | Especificacao | Numero principal | N | Amostra | Leitura |" _n
 file write fh "|---|---|---|---|---|---|" _n
 file close fh
 
-di as text "Log de resumo iniciado em $LOG\cota_resumo.md -- preencha as linhas apos revisar" ///
-   as text " $out\resultados_chave_v5.dta (bloco, spec, termo, b, ep, p, IC, N, municipios, media)."
+di as text "Log de resumo iniciado em $LOG/cota_resumo.md -- preencha as linhas apos revisar" ///
+   as text " $out/resultados_chave_v5.dta (bloco, spec, termo, b, ep, p, IC, N, municipios, media)."
 di as text "TJ concluido: preencher manualmente a coluna 'confirma/refuta/inconclusivo' apos inspecao dos coeficientes."
 
 * checagem rapida do dataset de resultados-chave
-use "$out\resultados_chave_v5.dta", clear
+use "$out/resultados_chave_v5.dta", clear
 list bloco spec term b se p n nclust, noobs sepby(bloco)
 }
 }

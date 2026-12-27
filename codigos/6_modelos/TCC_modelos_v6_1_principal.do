@@ -4,7 +4,7 @@
 * [v6: populacao = serie interpolada entre os Censos 2010 e 2022; populacao_ibge = serie original; todas as taxas recalculadas]
 * PAINEL v5: painel_final_v6.dta = v4 restrito a 2009-2025 (760 municipios x 204 meses = 155.040 obs.)
 * mais as variaveis do SIVEP-DDA (dda_*) e do SIVEP-Malaria (mal_*). 2008 sai porque o SIH esta
-* truncado ate nov/2008. Resultados em $root\data\output\model_results\v6.
+* truncado ate nov/2008. Resultados em $root/data/output/model_results/v6.
 *
 * Arquivo NOVO. Nao substitui TCC_analise_final.do.
 * Le painel_final_v2.dta e nao reconstroi nada: toda a montagem esta nos
@@ -37,15 +37,25 @@ version 17
 * 1. CONFIGURACAO
 *==============================================================================
 
-global root  "~/seca_saude"
-global data  "$root\data\output\panel\dta"
-global others "$root\data\output\others"
-global res   "$root\data\output\model_results\v6"
-global out   "$res\resultados"
-global TEX   "$res\tabelas"
-global FIG   "$res\figuras"
-global LOG   "$res\logs"
-cap mkdir "$root\data\output\model_results"
+* Painel e codigos: https://ocaiocoutinho.github.io/seca-saude-amazonia/dados.html
+* Sem o painel no computador, o bloco abaixo baixa os arquivos do site para a pasta
+* seca_saude, criada no diretorio corrente do Stata. Para usar outra pasta, defina
+* antes: global root "C:/minha/pasta"
+if `"$root"' == "" global root "`c(pwd)'/seca_saude"
+capture confirm file "$root/data/output/panel/dta/painel_final_v6.dta"
+if _rc {
+    tempfile prep
+    copy "https://ocaiocoutinho.github.io/seca-saude-amazonia/codigos/6_modelos/00_preparar.do" `"`prep'"', replace
+    do `"`prep'"'
+}
+global data  "$root/data/output/panel/dta"
+global others "$root/data/output/others"
+global res   "$root/data/output/model_results/v6"
+global out   "$res/resultados"
+global TEX   "$res/tabelas"
+global FIG   "$res/figuras"
+global LOG   "$res/logs"
+cap mkdir "$root/data/output/model_results"
 cap mkdir "$res"
 cap mkdir "$out"
 cap mkdir "$TEX"
@@ -88,7 +98,7 @@ global BASE1 2012
 global ANO_BASE 2026
 
 capture log close
-log using "$out\log_modelos_v2.txt", replace text
+log using "$out/log_modelos_v2.txt", replace text
 
 * --- pacotes ------------------------------------------------------------------
 * reghdfe e estout sao obrigatorios; os demais degradam com aviso.
@@ -116,7 +126,7 @@ di as text "  (ausentes nao quebram nada; para instalar: ssc install <nome>)"
 * 2. PREPARO
 *==============================================================================
 
-use "$data\painel_final_v6.dta", clear
+use "$data/painel_final_v6.dta", clear
 
 * --- guardas: falhar alto e cedo, nunca em silencio --------------------------
 foreach v in $SPEI id_municipio_6 uf_num time_m populacao ano mes {
@@ -251,7 +261,7 @@ di as text "T1. Descritivas"
 di as text "{hline 78}"
 
 estpost summarize $Y_TODOS $SPEI populacao if amostra, detail
-esttab using "$out\T1a_descritivas.rtf", replace ///
+esttab using "$out/T1a_descritivas.rtf", replace ///
     cells("mean(fmt(2)) sd(fmt(2)) p50(fmt(2)) min(fmt(2)) max(fmt(2)) count(fmt(0))") ///
     label nonumber title("Tabela 1a. Estatisticas descritivas")
 
@@ -267,7 +277,7 @@ di as text "{hline 78}"
 
 tempname sup
 postfile `sup' str32 moder tercil pct_extrema pct_severa n_munic_com_seca ///
-    using "$out\T1b_suporte_comum.dta", replace
+    using "$out/T1b_suporte_comum.dta", replace
 
 foreach m of global MODS {
     * Os tercis vem do MESMO valor de base usado nas interacoes (zb_`m'), nao
@@ -324,9 +334,9 @@ foreach m of global MODS {
 postclose `sup'
 
 preserve
-    use "$out\T1b_suporte_comum.dta", clear
+    use "$out/T1b_suporte_comum.dta", clear
     list, sepby(moder) noobs
-    export delimited using "$out\T1b_suporte_comum.csv", replace
+    export delimited using "$out/T1b_suporte_comum.csv", replace
 restore
 
 *==============================================================================
@@ -359,7 +369,7 @@ foreach y of global Y_TODOS {
     di as text "  `y': N = " as result e(N) as text ", media = " as result %6.2f r(mean)
 }
 
-esttab using "$out\T2_escada.rtf", replace ///
+esttab using "$out/T2_escada.rtf", replace ///
     b(3) se(3) star(* 0.10 ** 0.05 *** 0.01) ///
     keep(*.faixa) label mtitles(`titulos') ///
     scalars("media_dep Media do desfecho") ///
@@ -413,7 +423,7 @@ foreach y of global Y_TODOS {
        as text ", p = " as result %5.3f r(p)
 }
 
-esttab using "$out\T3_cauda_seca.rtf", replace ///
+esttab using "$out/T3_cauda_seca.rtf", replace ///
     b(3) se(3) star(* 0.10 ** 0.05 *** 0.01) keep(seca_forte) label mtitles(`titulos') ///
     scalars("media_dep Media do desfecho" "pct_media Efeito em % da media") ///
     title("Tabela 3. Efeito medio da cauda seca (SPEI <= -1,5)")
@@ -461,7 +471,7 @@ foreach m of global MODS {
        as text ", p = " as result %5.3f ///
        (2*ttail(e(df_r), abs(_b[x_`m']/_se[x_`m'])))
 }
-esttab using "$out\T4a_interacoes_isoladas.rtf", replace ///
+esttab using "$out/T4a_interacoes_isoladas.rtf", replace ///
     b(3) se(3) star(* 0.10 ** 0.05 *** 0.01) label ///
     keep(seca_forte `KP') mtitles($MODS) ///
     title("Tabela 4a. Heterogeneidade, um moderador por vez (amostra comum)") ///
@@ -481,7 +491,7 @@ foreach y of global Y_TODOS {
     eststo h`i'
     local titulos `"`titulos' "`y'""'
 }
-esttab using "$out\T4b_horse_race.rtf", replace ///
+esttab using "$out/T4b_horse_race.rtf", replace ///
     b(3) se(3) star(* 0.10 ** 0.05 *** 0.01) label ///
     keep(seca_forte `KP') mtitles(`titulos') ///
     title("Tabela 4b. Horse race - todas as interacoes simultaneas") ///
@@ -542,7 +552,7 @@ else {
         di as text "  seca -> `y': b(extrema) = " as result %8.3f _b[1.faixa] ///
            as text ", b(severa) = " as result %8.3f _b[2.faixa]
     }
-    esttab using "$out\T5a_seca_para_fogo.rtf", replace ///
+    esttab using "$out/T5a_seca_para_fogo.rtf", replace ///
         b(3) se(3) star(* 0.10 ** 0.05 *** 0.01) keep(*.faixa) label ///
         title("Tabela 5a. Da seca ao fogo e a fumaca")
 
@@ -565,7 +575,7 @@ else {
         c.log1p_focos_mun if amostra, absorb($ABSORB) vce(cluster $CLUST)
     eststo r_local
 
-    esttab r_base r_fumaca r_ambos r_local using "$out\T5b_fumaca_respiratorio.rtf", ///
+    esttab r_base r_fumaca r_ambos r_local using "$out/T5b_fumaca_respiratorio.rtf", ///
         replace b(3) se(3) star(* 0.10 ** 0.05 *** 0.01) label ///
         mtitles("So faixas" "So fumaca" "Faixas+fumaca" "+ fogo local") ///
         title("Tabela 5b. Internacoes respiratorias: seca, fumaca regional e fogo local") ///
@@ -643,7 +653,7 @@ foreach y in dda_casos_sem_r mal_pos_inf_r {
        (2*ttail(e(df_r), abs(_b[seca_forte]/_se[seca_forte])))
 }
 
-esttab using "$out\T6_oferta.rtf", replace ///
+esttab using "$out/T6_oferta.rtf", replace ///
     b(3) se(3) star(* 0.10 ** 0.05 *** 0.01) label ///
     title("Tabela 6. Oferta de servicos e o que ela faz com a estimativa")
 
@@ -704,7 +714,7 @@ foreach y of global Y_CUSTO {
        (2*ttail(e(df_r), abs(_b[seca_forte]/_se[seca_forte])))
 }
 
-esttab using "$out\T7_custo_por_causa.rtf", replace ///
+esttab using "$out/T7_custo_por_causa.rtf", replace ///
     b(2) se(2) star(* 0.10 ** 0.05 *** 0.01) keep(seca_forte) label ///
     mtitles(`titulos') scalars("media_dep Media do desfecho" "pct_media Efeito em % da media") ///
     title("Tabela 7. Gasto hospitalar por causa, R$ de $ANO_BASE por 100 mil habitantes") ///
@@ -720,7 +730,7 @@ if !_rc {
     qui reghdfe valor_real_infec_intest_r ib5.faixa if amostra & sih_ok, ///
         absorb($ABSORB) vce(cluster $CLUST)
     eststo esc_custo
-    esttab esc_custo using "$out\T7b_escada_custo.rtf", replace ///
+    esttab esc_custo using "$out/T7b_escada_custo.rtf", replace ///
         b(2) se(2) star(* 0.10 ** 0.05 *** 0.01) keep(*.faixa) label ///
         title("Tabela 7b. Gasto com diarreia por faixa de SPEI")
 }
@@ -899,7 +909,7 @@ if $TEM_BOOT {
 }
 else di as text "  boottest nao instalado: ssc install boottest"
 
-esttab using "$out\T8_robustez.rtf", replace ///
+esttab using "$out/T8_robustez.rtf", replace ///
     b(3) se(3) star(* 0.10 ** 0.05 *** 0.01) ///
     keep(seca_forte seca12 seca_aw) label nomtitle ///
     scalars("spec Especificacao") ///
@@ -956,7 +966,7 @@ preserve
         subtitle("Efeito por faixa de seca, referencia = faixa neutra") ///
         note("EF: municipio e UF x mes. IC de 95%, erros agrupados por municipio.") ///
         legend(off) graphregion(color(white)) plotregion(color(white))
-    graph export "$figs\F1_escada_diarreia.png", replace width(2000)
+    graph export "$figs/F1_escada_diarreia.png", replace width(2000)
 restore
 
 * F2 - a escada para a falsificacao (sinal deve inverter)
@@ -978,7 +988,7 @@ if !_rc {
             title("Leptospirose (falsificacao)") ///
             subtitle("Doenca de enchente: o sinal deve se inverter") ///
             legend(off) graphregion(color(white)) plotregion(color(white))
-        graph export "$figs\F2_escada_lepto.png", replace width(2000)
+        graph export "$figs/F2_escada_lepto.png", replace width(2000)
     restore
 }
 
@@ -1005,7 +1015,7 @@ preserve
         ytitle("Efeito da seca severa") ///
         title("O efeito da seca cai onde ha mais floresta?") ///
         legend(off) graphregion(color(white)) plotregion(color(white))
-    graph export "$figs\F3_heterogeneidade_floresta.png", replace width(2000)
+    graph export "$figs/F3_heterogeneidade_floresta.png", replace width(2000)
 restore
 
 * F4 - fumaca e seca ao longo do tempo
@@ -1022,7 +1032,7 @@ if !_rc {
             xtitle("") title("Seca e fumaca na Amazonia Legal") ///
             legend(order(1 "SPEI-6" 2 "Fumaca")) ///
             graphregion(color(white)) plotregion(color(white))
-        graph export "$figs\F4_seca_e_fumaca.png", replace width(2000)
+        graph export "$figs/F4_seca_e_fumaca.png", replace width(2000)
     restore
 }
 

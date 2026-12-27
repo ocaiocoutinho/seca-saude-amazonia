@@ -9,23 +9,35 @@
 clear all
 set more off
 version 17
-global root "~/seca_saude"
-global outv "$root\writing\finals\v1412"
+* Painel e codigos: https://ocaiocoutinho.github.io/seca-saude-amazonia/dados.html
+* Sem o painel no computador, o bloco abaixo baixa os arquivos do site para a pasta
+* seca_saude, criada no diretorio corrente do Stata. Para usar outra pasta, defina
+* antes: global root "C:/minha/pasta"
+if `"$root"' == "" global root "`c(pwd)'/seca_saude"
+capture confirm file "$root/data/output/panel/dta/painel_final_v6.dta"
+if _rc {
+    tempfile prep
+    copy "https://ocaiocoutinho.github.io/seca-saude-amazonia/codigos/6_modelos/00_preparar.do" `"`prep'"', replace
+    do `"`prep'"'
+}
+capture mkdir "$root/data/output/model_results"
+global outv "$root/data/output/model_results/robustez"
+capture mkdir "$outv"
 capture mkdir "$outv"
 capture log close
-log using "$outv\robustez_dcdh_stata.log", replace text
+log using "$outv/robustez_dcdh_stata.log", replace text
 
 capture which did_multiplegt_dyn
 if _rc ssc install did_multiplegt_dyn, replace
 
 use id_municipio_6 uf_num time_m ano int_infecciosas_intestinais_r spei_6_pw ///
-    using "$root\data\output\panel\dta\painel_final_v6.dta", clear
+    using "$root/data/output/panel/dta/painel_final_v6.dta", clear
 global Y "int_infecciosas_intestinais_r"
 gen byte seca_forte = (spei_6_pw <= -1.5) if !mi(spei_6_pw)
 gen long bid = id_municipio_6
 
 tempname P
-postfile `P' str48 spec double(b se p) long(N) using "$outv\robustez_dcdh_stata.dta", replace
+postfile `P' str48 spec double(b se p) long(N) using "$outv/robustez_dcdh_stata.dta", replace
 
 * ---- referencia: especificacao principal ----
 reghdfe $Y seca_forte, absorb(id_municipio_6 uf_num#time_m) vce(cluster id_municipio_6)
@@ -114,8 +126,8 @@ capture {
 }
 
 postclose `P'
-use "$outv\robustez_dcdh_stata.dta", clear
+use "$outv/robustez_dcdh_stata.dta", clear
 format b se p %12.4f
 list, clean noobs
-export delimited using "$outv\robustez_dcdh_stata.csv", replace
+export delimited using "$outv/robustez_dcdh_stata.csv", replace
 log close

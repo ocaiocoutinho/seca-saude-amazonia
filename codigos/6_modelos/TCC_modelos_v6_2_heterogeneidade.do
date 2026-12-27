@@ -4,7 +4,7 @@
 * [v6: populacao = serie interpolada entre os Censos 2010 e 2022; populacao_ibge = serie original; todas as taxas recalculadas]
 * PAINEL v5: painel_final_v6.dta = v4 restrito a 2009-2025 (760 municipios x 204 meses = 155.040 obs.)
 * mais as variaveis do SIVEP-DDA (dda_*) e do SIVEP-Malaria (mal_*). 2008 sai porque o SIH esta
-* truncado ate nov/2008. Resultados em $root\data\output\model_results\v6.
+* truncado ate nov/2008. Resultados em $root/data/output/model_results/v6.
 *
 * Arquivo NOVO. Nao substitui TCC_modelos_v2.do; reaproveita seus globals,
 * a funcao escada e a definicao de amostra. Le painel_final_v4.dta se existir
@@ -38,15 +38,25 @@ version 17
 *==============================================================================
 * 1. CONFIGURACAO
 *==============================================================================
-global root  "~/seca_saude"
-global data  "$root\data\output\panel\dta"
-global others "$root\data\output\others"
-global res   "$root\data\output\model_results\v6"
-global out   "$res\resultados"
-global TEX   "$res\tabelas"
-global FIG   "$res\figuras"
-global LOG   "$res\logs"
-cap mkdir "$root\data\output\model_results"
+* Painel e codigos: https://ocaiocoutinho.github.io/seca-saude-amazonia/dados.html
+* Sem o painel no computador, o bloco abaixo baixa os arquivos do site para a pasta
+* seca_saude, criada no diretorio corrente do Stata. Para usar outra pasta, defina
+* antes: global root "C:/minha/pasta"
+if `"$root"' == "" global root "`c(pwd)'/seca_saude"
+capture confirm file "$root/data/output/panel/dta/painel_final_v6.dta"
+if _rc {
+    tempfile prep
+    copy "https://ocaiocoutinho.github.io/seca-saude-amazonia/codigos/6_modelos/00_preparar.do" `"`prep'"', replace
+    do `"`prep'"'
+}
+global data  "$root/data/output/panel/dta"
+global others "$root/data/output/others"
+global res   "$root/data/output/model_results/v6"
+global out   "$res/resultados"
+global TEX   "$res/tabelas"
+global FIG   "$res/figuras"
+global LOG   "$res/logs"
+cap mkdir "$root/data/output/model_results"
 cap mkdir "$res"
 cap mkdir "$out"
 cap mkdir "$TEX"
@@ -72,8 +82,8 @@ global Y_TODOS "$Y_PRIN $Y_SEC $Y_FALS $Y_PLAC"
 global ANO_BASE 2026
 
 * --- valores de referencia do VSL (D13): PREENCHER antes de rodar D13c --------
-* Nao coloquei numeros aqui de proposito: sao insumos externos que voce precisa
-* conferir na fonte. Se ficarem em missing (.), a tabela de VSL e pulada.
+* Os valores sao insumos externos e devem ser conferidos na fonte. Se ficarem em
+* missing (.), a tabela de VSL e pulada.
 global VSL_US      .     // VSL dos EUA em US$ (Viscusi & Masterman 2017)
 global RENDA_RATIO .     // renda per capita Brasil / EUA (mesma base de US$)
 global ELAST_LO    .     // elasticidade-renda baixa (ex.: 1.0)
@@ -82,10 +92,10 @@ global CAMBIO      .     // R$ por US$ na base de precos escolhida
 global VSL_BR_DOM  .     // estimativa brasileira do VSL em R$, se houver referencia
 global ANOS_VIDA   .     // anos de vida perdidos por obito (capital humano)
 
-capture do "$root\coding\stata\_run_config.do"
+capture do "$root/coding/stata/_run_config.do"
 
 capture log close
-log using "$out\log_modelos_v3.txt", replace text
+log using "$out/log_modelos_v3.txt", replace text
 
 foreach pk in reghdfe estout ppmlhdfe did_multiplegt_dyn {
     capture which `pk'
@@ -201,7 +211,7 @@ end
 *==============================================================================
 * 3. PREPARO
 *==============================================================================
-use "$data\painel_final_v6.dta", clear
+use "$data/painel_final_v6.dta", clear
 
 foreach v in $SPEI id_municipio_6 uf_num time_m populacao ano mes {
     capture confirm variable `v'
@@ -213,7 +223,7 @@ foreach v in $SPEI id_municipio_6 uf_num time_m populacao ano mes {
 
 * mesorregiao (IBGE), para D6(c)
 preserve
-    import delimited "$others\municipio_mesorregiao.csv", clear
+    import delimited "$others/municipio_mesorregiao.csv", clear
     keep id_municipio_6 meso_id
     tempfile meso
     save `meso'
@@ -312,7 +322,7 @@ local ++i
 eststo d1_`i'
 keyres D1 "censo2010_amostra_SNIS" x_z_agua_rede_censo2010
 
-esttab d1_* using "$TEX\T_D1_moderadores_agua.tex", replace tex ///
+esttab d1_* using "$TEX/T_D1_moderadores_agua.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs ///
     mtitles("SNIS" "Census 2010" "Combined" "CadUnico" "Surface water 2022" "Census 2010 (SNIS sample)") ///
     keep(seca_forte x_*) order(seca_forte x_*) ///
@@ -355,7 +365,7 @@ foreach m in agua_rede_censo2010 agua_rede_best cad_agua_rede_pre {
 }
 matrix rownames D2 = `rn'
 matrix colnames D2 = EffAt0 SlopePerPP EffAt100 SE CIlow CIhigh Pvalue N
-esttab matrix(D2, fmt(3 5 3 3 3 3 3 0)) using "$TEX\T_D2_restricao_100pct.tex", replace tex substitute(_ \_) ///
+esttab matrix(D2, fmt(3 5 3 3 3 3 3 0)) using "$TEX/T_D2_restricao_100pct.tex", replace tex substitute(_ \_) ///
     title("Predicted zero at universal coverage: effect of the dry tail at 0\% and 100\% coverage") ///
     mlabels(none) nonumbers
 }
@@ -387,7 +397,7 @@ foreach spec in "x_z_cad_esg_inadequado_pre" "x_z_cad_carga_bruta_pre" "x_z_cad_
         di as text "     `t' = " as result %7.3f _b[`t'] as text " (" as result %6.3f _se[`t'] as text ")"
     }
 }
-esttab d3_* using "$TEX\T_D3_cobertura_e_carga.tex", replace tex ///
+esttab d3_* using "$TEX/T_D3_cobertura_e_carga.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs ///
     mtitles("Sewage inadequate" "Gross discharge" "Litter in river" "Coverage + sewage" "Coverage + discharge") ///
     keep(seca_forte x_*) order(seca_forte x_*) ///
@@ -435,7 +445,7 @@ foreach dv in z_d_agua_rede_censo z_d_agua_rede_censo_mor {
     di as text "  pre-teste `dv': " as result %7.3f _b[x_pre] as text " (" as result %6.3f _se[x_pre] ///
        as text ") p=" as result %5.3f 2*ttail(e(df_r), abs(_b[x_pre]/_se[x_pre]))
 }
-esttab d4_* using "$TEX\T_D4_tripla_diferenca.tex", replace tex ///
+esttab d4_* using "$TEX/T_D4_tripla_diferenca.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs ///
     mtitles("Triple diff. (Delta, households)" "Pre-test (households)" "Triple diff. (Delta, residents)" "Pre-test (residents)") ///
     keep(seca_forte x_a x_d x_p x_pre) order(seca_forte x_a x_d x_p x_pre) ///
@@ -466,7 +476,7 @@ eststo d5_2
 keyres D5 muni_x_mes seca_forte
 qui reghdfe $Y_PRIN ib5.faixa if amostra, absorb($ABSORB id_municipio_6#mes) vce(cluster $CLUST)
 eststo d5_3
-esttab d5_1 d5_2 using "$TEX\T_D5_sazonalidade_muni.tex", replace tex ///
+esttab d5_1 d5_2 using "$TEX/T_D5_sazonalidade_muni.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     scalars("N Observations" "n_mun Municipalities" "fe Fixed effects" "media_dep Mean of dep. var.") sfmt(0 0 0 3) ///
     title("Municipality-specific seasonality")
@@ -501,7 +511,7 @@ foreach a of local anos6 {
 matrix rownames A6 = `rn6'
 matrix colnames A6 = TailSharePct SDraw SDresid VarAbsorbedPct
 matrix list A6, format(%8.3f)
-esttab matrix(A6, fmt(2 3 3 1)) using "$TEX\T_D6a_variacao_residual_por_ano.tex", replace tex substitute(_ \_) ///
+esttab matrix(A6, fmt(2 3 3 1)) using "$TEX/T_D6a_variacao_residual_por_ano.tex", replace tex substitute(_ \_) ///
     title("Dry tail: raw vs residual variation after municipality and state x month effects") ///
     mlabels(none) nonumbers
 
@@ -519,7 +529,7 @@ foreach spec in "id_municipio_6 time_m" "id_municipio_6 cobacia#time_m" "id_muni
         di as text "  `spec': b = " as result %7.3f _b[seca_forte] as text " (" as result %6.3f _se[seca_forte] as text ") N=" as result e(N)
     }
 }
-esttab d6_* using "$TEX\T_D6b_estrutura_EF.tex", replace tex ///
+esttab d6_* using "$TEX/T_D6b_estrutura_EF.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     mtitles("Month" "Basin x month" "Mesoregion x month" "State x month (baseline)") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -593,8 +603,8 @@ preserve
         yline(0, lcolor(gs10)) xtitle("Horizon (months)") ///
         ytitle("Cumulative effect") legend(off) graphregion(color(white)) name(g_lag2, replace) nodraw
     graph combine g_lag1 g_lag2, cols(2) graphregion(color(white)) xsize(9) ysize(4)
-    graph export "$FIG\F_lags_distribuidas_v3.png", replace width(2400)
-    export delimited using "$out\D7_lags.csv", replace
+    graph export "$FIG/F_lags_distribuidas_v3.png", replace width(2400)
+    export delimited using "$out/D7_lags.csv", replace
 restore
 
 * --- D7.3 event study em onset ----------------------------------------------
@@ -654,8 +664,8 @@ preserve
         yline(0, lcolor(gs10)) xline(-0.5, lpattern(dash) lcolor(gs10)) ///
         xtitle("Months relative to episode onset") ytitle("Effect on admissions per 100,000") ///
         legend(off) graphregion(color(white))
-    graph export "$FIG\F_event_study_onset_v3.png", replace width(2000)
-    export delimited using "$out\D7_eventstudy.csv", replace
+    graph export "$FIG/F_event_study_onset_v3.png", replace width(2000)
+    export delimited using "$out/D7_eventstudy.csv", replace
 restore
 
 * --- robustez: de Chaisemartin & D'Haultfoeuille (tratamento liga/desliga) ---
@@ -732,7 +742,7 @@ estadd scalar pct_hi = 100*(_b[seca_forte]+1.96*_se[seca_forte])/r(mean)
 eststo d8_5
 keyres D8 conditional_positive seca_forte
 
-esttab d8_* using "$TEX\T_D8_poisson_ponderacao_margens.tex", replace tex ///
+esttab d8_* using "$TEX/T_D8_poisson_ponderacao_margens.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     mtitles("Linear" "Linear (pop.-weighted)" "PPML (exposure: pop.)" "Extensive margin" "Rate | positive") ///
     scalars("N Observations" "n_mun Municipalities" "pct_media Effect (\% of mean; PPML: \% change)" ///
@@ -778,14 +788,14 @@ capture noisily {
        as result %6.4f _se[seca_forte] as text ") => " as result %6.1f 100*(exp(_b[seca_forte])-1) as text "%"
     keyres D9 ppml_obito_infecc seca_forte
 }
-esttab l9_1 l9_2 l9_3 l9_4 using "$TEX\T_D9a_escada_desfechos_novos.tex", replace tex ///
+esttab l9_1 l9_2 l9_3 l9_4 using "$TEX/T_D9a_escada_desfechos_novos.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(*.faixa) ///
     mtitles("Vector-borne adm." "Malaria (SIVEP)" "Intestinal deaths (SIM)" "Infant deaths (SIM)") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
     title("SPEI-6 ladder for the new outcomes (reference: neutral band)") ///
     addnotes("Vector-borne admissions capture only hospitalized malaria; malaria cases come from SIVEP-Malaria (positive passive-detection exams by municipality of infection, per 100,000)." ///
              "SIM outcomes 2009-2024. DDA: SIVEP-DDA weekly mean per informed week. FE: municipality and state x month.")
-esttab t9_* using "$TEX\T_D9b_cauda_desfechos_novos.tex", replace tex ///
+esttab t9_* using "$TEX/T_D9b_cauda_desfechos_novos.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     mtitles("Vector adm." "Malaria (SIVEP)" "Intest. deaths" "Infant deaths" "SIM total" "DDA (SIVEP-DDA)" "SIM - hosp." "A00-A09 + E40-46/E86") ///
     scalars("N Observations" "n_mun Municipalities" "pct_media Effect (\% of mean)" "media_dep Mean of dep. var.") sfmt(0 0 2 3) ///
@@ -819,7 +829,7 @@ foreach y in int_vetoriais_r mal_pos_inf_r obito_infecciosa_intestinal_r obitos_
     restore
 }
 graph combine lad1 lad2 lad3 lad4, cols(2) graphregion(color(white)) xsize(9) ysize(7)
-graph export "$FIG\F_escada_desfechos_novos_v3.png", replace width(2400)
+graph export "$FIG/F_escada_desfechos_novos_v3.png", replace width(2400)
 }
 }
 
@@ -844,7 +854,7 @@ foreach spec in "x_ribeirinho" "x_z_dist_rio_navegavel_km" "x_ribeirinho x_z_dis
         keyres D10 "spec`i'" `t'
     }
 }
-esttab d10_* using "$TEX\T_D10_ribeirinhos.tex", replace tex ///
+esttab d10_* using "$TEX/T_D10_ribeirinhos.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte x_*) order(seca_forte x_*) ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
     title("Dilution vs isolation: dry tail x riverine dependence and x network coverage") ///
@@ -870,7 +880,7 @@ qui reghdfe $Y_PRIN seca_forte x_z_pct_area_ti_consolidada if amostra, absorb($A
 addst
 eststo d11_2
 keyres D11 pct_ti_cont x_z_pct_area_ti_consolidada
-esttab d11_* using "$TEX\T_D11_terra_indigena.tex", replace tex ///
+esttab d11_* using "$TEX/T_D11_terra_indigena.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte x_*) ///
     mtitles("Binary" "Continuous") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -911,7 +921,7 @@ preserve
     sharpq pval
     sort pval
     list hip b se pval qval, noobs
-    export delimited using "$out\D12_qvalues_desfechos.csv", replace
+    export delimited using "$out/D12_qvalues_desfechos.csv", replace
 restore
 qui reghdfe $Y_PRIN seca_forte if amostra, absorb($ABSORB) vce(cluster $CLUST)
 di as text "PREVISTA (sem correcao): diarreia, b=" as result %7.3f _b[seca_forte] ///
@@ -945,7 +955,7 @@ preserve
     merge 1:1 hip using `qx', keep(master match) nogenerate
     sort prevista pval
     list hip b se pval qval prevista, noobs
-    export delimited using "$out\D12_qvalues_moderadores.csv", replace
+    export delimited using "$out/D12_qvalues_moderadores.csv", replace
 restore
 
 * --- MDE dos nulos ---------------------------------------------------------
@@ -972,7 +982,7 @@ foreach y in int_respiratorias_r int_desidr_nutric_r dda_casos_sem_r mal_pos_inf
 }
 matrix rownames MDE = `rn'
 matrix colnames MDE = Mean Coef CIlowPct CIhighPct CIlowBasinPct CIhighBasinPct Basins
-esttab matrix(MDE, fmt(3 3 1 1 1 1 0)) using "$TEX\T_MDE_nulos.tex", replace tex substitute(_ \_) ///
+esttab matrix(MDE, fmt(3 3 1 1 1 1 0)) using "$TEX/T_MDE_nulos.tex", replace tex substitute(_ \_) ///
     title("Minimum detectable effects for the null results (95\% CI as \% of the outcome mean)") ///
     mlabels(none) nonumbers
 }
@@ -1078,7 +1088,7 @@ preserve
     }
     matrix rownames CMP = `rnc'
     matrix colnames CMP = N Mean SD CorrCensus2010 CorrTailFreq CorrDiarrhea
-    esttab matrix(CMP, fmt(0 2 2 3 3 3)) using "$TEX\T_comparacao_medidas_agua.tex", replace tex substitute(_ \_) ///
+    esttab matrix(CMP, fmt(0 2 2 3 3 3)) using "$TEX/T_comparacao_medidas_agua.tex", replace tex substitute(_ \_) ///
         title("Water-coverage measures: sample, moments and correlations (municipality level)") ///
         mlabels(none) nonumbers
     * figura: Censo 2010 x SNIS, marcando os sem SNIS
@@ -1090,7 +1100,7 @@ preserve
         xtitle("Piped-water coverage, Census 2010 (%)") ytitle("Piped-water coverage, SNIS (%)") ///
         legend(order(1 "With SNIS (605)" 2 "No SNIS (155), plotted at zero" 3 "45-degree line") size(small)) ///
         graphregion(color(white))
-    graph export "$FIG\F_scatter_censo2010_snis_v3.png", replace width(2000)
+    graph export "$FIG/F_scatter_censo2010_snis_v3.png", replace width(2000)
 restore
 
 * --- T_snis: atrito do SNIS -------------------------------------------------
@@ -1112,7 +1122,7 @@ preserve
     label var ribeirinho "Riverine"
     estpost ttest seca_freq y_diar y_resp leitos_sus_100k cobertura_esf_pct populacao ///
         agua_rede_censo2010 pct_floresta pct_urbano log_pib_pc_pre2008 ribeirinho, by(com_snis)
-    esttab . using "$TEX\T_atrito_SNIS.tex", replace tex label ///
+    esttab . using "$TEX/T_atrito_SNIS.tex", replace tex label ///
         cells("mu_1(fmt(2)) mu_2(fmt(2)) b(fmt(2) star) p(fmt(3))") ///
         collabels("No SNIS (155)" "With SNIS (605)" "Diff." "p-value") ///
         star(* 0.10 ** 0.05 *** 0.01) nonumbers mtitles("") noobs ///
@@ -1147,7 +1157,7 @@ xtset id_municipio_6 time_m
 matrix rownames SUP = `rns'
 matrix colnames SUP = Municipalities PctExtreme PctSevere MunicWithTail
 matrix list SUP, format(%8.2f)
-esttab matrix(SUP, fmt(0 2 2 0)) using "$TEX\T_suporte_comum_censo2010.tex", replace tex substitute(_ \_) ///
+esttab matrix(SUP, fmt(0 2 2 0)) using "$TEX/T_suporte_comum_censo2010.tex", replace tex substitute(_ \_) ///
     title("Common support: dry-tail incidence by tercile of Census-2010 coverage vs SNIS") ///
     mlabels(none) nonumbers
 
@@ -1182,7 +1192,7 @@ preserve
         ytitle("Dry-tail effect on admissions per 100,000") ///
         legend(order(2 "Decile estimate (95% CI)" 3 "Linear fit" 4 "Model-implied zero at 100%") size(small)) ///
         graphregion(color(white))
-    graph export "$FIG\F_efeito_por_decil_cobertura_v3.png", replace width(2000)
+    graph export "$FIG/F_efeito_por_decil_cobertura_v3.png", replace width(2000)
 restore
 
 * --- fracao de municipios-mes na cauda seca por ano, com fases do ENSO ------
@@ -1198,7 +1208,7 @@ preserve
         ytitle("Municipality-months in dry tail (%)", axis(1)) ytitle("Share of months in ENSO phase (%)", axis(2)) ///
         xtitle("Year") legend(order(1 "El Nino months" 2 "La Nina months" 3 "Dry-tail share") size(small)) ///
         graphregion(color(white))
-    graph export "$FIG\F_fracao_cauda_seca_por_ano_v3.png", replace width(2000)
+    graph export "$FIG/F_fracao_cauda_seca_por_ano_v3.png", replace width(2000)
     list ano frac, noobs
 restore
 }

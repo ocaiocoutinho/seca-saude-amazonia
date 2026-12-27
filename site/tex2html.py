@@ -1,6 +1,9 @@
 """Conversor de LaTeX para HTML restrito aos comandos usados na monografia e no guia."""
 import re, html
 
+def unicodedata_simples(s):
+    import unicodedata
+    return re.sub(r"<[^>]+>","",unicodedata.normalize("NFD",s)).encode("ascii","ignore").decode().lower()
 def arg(t,i):
     """lê {…} a partir de i (ignora espaços) e devolve (conteúdo, posição seguinte)"""
     while i<len(t) and t[i] in ' \n\t': i+=1

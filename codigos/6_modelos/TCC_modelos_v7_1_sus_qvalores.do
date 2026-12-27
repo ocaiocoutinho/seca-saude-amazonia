@@ -4,7 +4,7 @@
 *
 * PAINEL: painel_final_v6.dta (populacao interpolada) + moderadores_sus_municipio.csv
 *         (data\input\heterogeneity), unidos por id_municipio_6 (merge m:1).
-* RESULTADOS: $root\data\output\model_results\v7\resultados\
+* RESULTADOS: $root/data/output/model_results/v7/resultados/
 *
 * Hipotese (escrita antes de olhar o resultado): onde a populacao depende mais do SUS
 * (mais baixa renda, menos planos privados), a seca eleva mais as internacoes registradas
@@ -28,14 +28,24 @@ set more off
 set linesize 200
 version 17
 
-global root   "~/seca_saude"
-global data   "$root\data\output\panel\dta"
-global het    "$root\data\input\heterogeneity"
-global res    "$root\data\output\model_results\v7"
+* Painel e codigos: https://ocaiocoutinho.github.io/seca-saude-amazonia/dados.html
+* Sem o painel no computador, o bloco abaixo baixa os arquivos do site para a pasta
+* seca_saude, criada no diretorio corrente do Stata. Para usar outra pasta, defina
+* antes: global root "C:/minha/pasta"
+if `"$root"' == "" global root "`c(pwd)'/seca_saude"
+capture confirm file "$root/data/output/panel/dta/painel_final_v6.dta"
+if _rc {
+    tempfile prep
+    copy "https://ocaiocoutinho.github.io/seca-saude-amazonia/codigos/6_modelos/00_preparar.do" `"`prep'"', replace
+    do `"`prep'"'
+}
+global data   "$root/data/output/panel/dta"
+global het    "$root/data/input/heterogeneity"
+global res    "$root/data/output/model_results/v7"
 if "$DRY" == "1" global res "$DRYDIR"
-global out    "$res\resultados"
-global LOG    "$res\logs"
-cap mkdir "$root\data\output\model_results"
+global out    "$res/resultados"
+global LOG    "$res/logs"
+cap mkdir "$root/data/output/model_results"
 cap mkdir "$res"
 cap mkdir "$out"
 cap mkdir "$LOG"
@@ -54,7 +64,7 @@ global MODS  "pct_floresta z_secura_base log_pib_pc_pre2008 pct_agua_rede"
 global MODS  "$MODS pct_area_ti_consolidada cobertura_esf_pct"
 
 capture log close
-log using "$out\log_modelos_v7_1.txt", replace text
+log using "$out/log_modelos_v7_1.txt", replace text
 
 capture which reghdfe
 if _rc {
@@ -135,7 +145,7 @@ end
 *==============================================================================
 * --- moderadores novos (um registro por municipio) -----------------------------
 preserve
-    import delimited "$het\moderadores_sus_municipio.csv", clear varnames(1) encoding("utf-8")
+    import delimited "$het/moderadores_sus_municipio.csv", clear varnames(1) encoding("utf-8")
     keep id_municipio_6 pct_ate_meio_sm_2010 pct_ate_meio_sm_2022 media_2010 ///
          pct_plano_2008 pct_plano_2010 pct_plano_2010_w99 ln_plano_2010
     destring pct_ate_meio_sm_2010 pct_ate_meio_sm_2022 media_2010 pct_plano_2008 ///
@@ -144,7 +154,7 @@ preserve
     save `novos'
 restore
 
-use "$data\painel_final_v6.dta", clear
+use "$data/painel_final_v6.dta", clear
 merge m:1 id_municipio_6 using `novos', keep(master match) nogenerate
 
 foreach v in $SPEI id_municipio_6 uf_num time_m populacao ano mes {
@@ -245,7 +255,7 @@ di as text "Horse race ampliado: " as result r(N)
 corr z_pct_ate_meio_sm_2010 z_ln_plano_2010 zb_pct_agua_rede zb_log_pib_pc_pre2008 zb_cobertura_esf_pct if _prim
 
 postfile PF str12 bloco str40 spec str40 term double(b se p lo hi n nclust ymean) ///
-    using "$out\resultados_chave_v7.dta", replace
+    using "$out/resultados_chave_v7.dta", replace
 
 *==============================================================================
 * S1. UM MODERADOR NOVO POR VEZ
@@ -389,7 +399,7 @@ preserve
     sharpq pval
     sort pval
     list hip b se pval qval, noobs
-    export delimited using "$out\D12_qvalues_desfechos_v7.csv", replace
+    export delimited using "$out/D12_qvalues_desfechos_v7.csv", replace
 restore
 
 * --- familia (b): moderadores (uma interacao por vez), 13 do v6 + renda + planos ----
@@ -424,7 +434,7 @@ preserve
     merge 1:1 hip using `qx', keep(master match) nogenerate
     sort prevista pval
     list hip b se pval qval prevista, noobs
-    export delimited using "$out\D12_qvalues_moderadores_v7.csv", replace
+    export delimited using "$out/D12_qvalues_moderadores_v7.csv", replace
 restore
 }
 }

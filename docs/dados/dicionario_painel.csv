@@ -1,0 +1,141 @@
+﻿variavel,descricao,fonte,observacoes,media,minimo,maximo
+id_municipio_6,"Código do município, com 6 dígitos",IBGE,155040,229126.7368,110001.0,510895.0
+ano,Ano,-,155040,2017.0,2009.0,2025.0
+mes,Mês,-,155040,6.5,1.0,12.0
+time_m,"Mês em sequência, com 12 em janeiro de 2009",-,155040,113.5,12.0,215.0
+uf_sigla,Sigla do estado,IBGE,155040,,,
+uf_num,"Código numérico do estado, usado no efeito fixo de estado por mês",IBGE,155040,6.2526,1.0,9.0
+populacao,"População interpolada entre os Censos e as estimativas, mensal",IBGE,155040,33569.2074,992.902,2314837.688
+populacao_ibge,População anual original,IBGE,155040,34532.2253,909.0,2303732.0
+lon_pw,Longitude do centroide ponderado pela população,"WorldPop, IBGE",155040,-52.3818,-72.9878,-44.0102
+lat_pw,Latitude do centroide ponderado pela população,"WorldPop, IBGE",155040,-7.0327,-17.8358,4.5952
+ppt_pw,"Precipitação do mês, em mm, ponderada pela população",TerraClimate,155040,147.2616,0.0,1339.5955
+pet_pw,"Evapotranspiração potencial do mês, em mm, ponderada pela população",TerraClimate,155040,111.283,56.1868,202.5066
+def_pw,"Déficit hídrico do mês, em mm, ponderado pela população",TerraClimate,155040,28.2114,0.0,190.3346
+spei_6_pw,"SPEI de 6 meses, ponderado pela população (índice principal)",TerraClimate,155040,-0.2681,-3.2008,2.7704
+spei_12_pw,"SPEI de 12 meses, ponderado pela população",TerraClimate,155040,-0.3002,-3.6892,2.4769
+spei_24_pw,"SPEI de 24 meses, ponderado pela população",TerraClimate,155040,-0.336,-3.3326,2.6493
+spei_6_aw,"SPEI de 6 meses, ponderado pela área",TerraClimate,155040,-0.2671,-3.1981,2.5449
+drought,"Indicador de SPEI-12 menor ou igual a -1,5",TerraClimate,155040,0.1189,0.0,1.0
+onset,"Primeiro mês de um episódio de seca pelo SPEI-12, após 12 meses sem seca",TerraClimate,155040,0.0068,0.0,1.0
+oni,Índice Oceânico Niño,NOAA,155040,0.0565,-1.57,2.59
+enso_phase,Fase do El Niño Oscilação Sul,NOAA,155040,,,
+elnino_strength,Intensidade do El Niño,NOAA,155040,,,
+z_mcwdpet_norm_pw,"Déficit hídrico máximo acumulado médio, padronizado",TerraClimate,155040,0.0,-2.6583,1.6205
+z_secura_base,"Secura climática média do município antes de 2008, padronizada",TerraClimate,155040,0.0,-3.5616,1.9449
+internacoes_total,Internações totais de residentes,SIH/SUS,155040,168.8626,0.0,13464.0
+int_infecciosas_intestinais,Internações por doenças infecciosas intestinais (A00 a A09),SIH/SUS,155040,4.1083,0.0,596.0
+int_vetoriais,Internações por doenças transmitidas por vetores,SIH/SUS,155040,1.1077,0.0,786.0
+int_respiratorias,Internações por doenças respiratórias,SIH/SUS,155040,1.2988,0.0,1041.0
+int_desidr_nutric,Internações por desidratação e desnutrição,SIH/SUS,155040,0.4865,0.0,73.0
+int_placebo_eletivas,Internações eletivas,SIH/SUS,155040,29.2269,0.0,4711.0
+int_urgencia,Internações de urgência,SIH/SUS,155040,139.6357,0.0,9350.0
+int_causas_externas,Internações por lesões e outras causas externas (S00 a T98),SIH/SUS,155040,0.2312,0.0,61.0
+obitos_hospitalares,"Óbitos ocorridos em internações, por todas as causas",SIH/SUS,155040,4.7774,0.0,2092.0
+int_0a4,Internações totais de crianças de 0 a 4 anos,SIH/SUS,155040,20.3675,0.0,2070.0
+int_5a14,Internações totais de 5 a 14 anos,SIH/SUS,155040,12.1859,0.0,1141.0
+int_15a64,Internações totais de 15 a 64 anos,SIH/SUS,155040,114.1397,0.0,8542.0
+int_65mais,Internações totais de 65 anos ou mais,SIH/SUS,155040,22.055,0.0,2305.0
+int_por_ocorrencia,"Internações realizadas no município, independentemente da residência",SIH/SUS,155040,168.8725,0.0,24638.0
+n_estab_reportando,Estabelecimentos com internações de residentes do município,SIH/SUS,155040,9.6667,0.0,130.0
+n_estab_no_municipio,Estabelecimentos no município que registraram internações,SIH/SUS,155040,0.9061,0.0,36.0
+sih_cobertura_parcial,"Indicador de cobertura parcial do SIH/SUS (somente 2008, fora do painel)",SIH/SUS,155040,0.0,0.0,0.0
+int_infecciosas_intestinais_r,Internações por doenças infecciosas intestinais por 100 mil habitantes,"SIH/SUS, IBGE",155040,14.3,0.0,871.2417
+int_vetoriais_r,Internações por doenças transmitidas por vetores por 100 mil habitantes,"SIH/SUS, IBGE",155040,4.8691,0.0,1667.0227
+int_respiratorias_r,Internações respiratórias por 100 mil habitantes,"SIH/SUS, IBGE",155040,4.757,0.0,1259.1998
+int_desidr_nutric_r,Internações por desidratação e desnutrição por 100 mil habitantes,"SIH/SUS, IBGE",155040,1.6964,0.0,383.5787
+int_placebo_eletivas_r,Internações eletivas por 100 mil habitantes,"SIH/SUS, IBGE",155040,73.8399,0.0,2550.5621
+int_urgencia_r,Internações de urgência por 100 mil habitantes,"SIH/SUS, IBGE",155040,422.9953,0.0,3801.7982
+int_causas_externas_r,Internações por causas externas por 100 mil habitantes,"SIH/SUS, IBGE",155040,0.7944,0.0,132.0589
+obitos_hospitalares_r,Óbitos hospitalares por 100 mil habitantes,"SIH/SUS, IBGE",155040,11.7398,0.0,246.4411
+int_0a4_r,Internações totais de 0 a 4 anos por 100 mil habitantes,"SIH/SUS, IBGE",155040,57.3302,0.0,1459.5121
+int_5a14_r,Internações totais de 5 a 14 anos por 100 mil habitantes,"SIH/SUS, IBGE",155040,39.9023,0.0,1313.1866
+int_15a64_r,Internações totais de 15 a 64 anos por 100 mil habitantes,"SIH/SUS, IBGE",155040,326.9391,0.0,2712.394
+int_65mais_r,Internações totais de 65 anos ou mais por 100 mil habitantes,"SIH/SUS, IBGE",155040,72.2705,0.0,811.6786
+fator_real,Fator de correção para preços de 2026,IBGE,155040,1.6876,1.0426,2.5592
+valor_real,"Gasto hospitalar total, a preços de 2026","SIH/SUS, IBGE",155040,248474.5399,0.0,30877628.1761
+valor_real_r,"Gasto hospitalar total por 100 mil habitantes, a preços de 2026","SIH/SUS, IBGE",155040,631974.4797,0.0,12225719.2293
+valor_infec_intest,"Gasto com internações A00 a A09, em valores correntes",SIH/SUS,155040,1446.2468,0.0,227232.02
+valor_uti_infec_intest,"Gasto com UTI nas internações A00 a A09, em valores correntes",SIH/SUS,155040,27.5219,0.0,42989.03
+dias_infec_intest,Dias de permanência nas internações A00 a A09,SIH/SUS,155040,12.6847,0.0,2124.0
+valor_real_infec_intest,"Gasto com internações A00 a A09, a preços de 2026","SIH/SUS, IBGE",155040,2592.2693,0.0,469348.2884
+valor_real_infec_intest_r,"Gasto com internações A00 a A09 por 100 mil habitantes, preços de 2026","SIH/SUS, IBGE",155040,8516.5113,0.0,544926.9593
+valor_real_respirat_r,"Gasto com internações respiratórias por 100 mil hab., preços de 2026","SIH/SUS, IBGE",155040,5485.6567,0.0,3371000.9564
+valor_real_desidr_nutric_r,"Gasto por desidratação e desnutrição por 100 mil hab., preços de 2026","SIH/SUS, IBGE",155040,1645.3388,0.0,772611.2982
+valor_real_eletivas_r,"Gasto com internações eletivas por 100 mil hab., preços de 2026","SIH/SUS, IBGE",155040,120314.8807,0.0,10394545.9243
+valor_real_urgencia_r,"Gasto com internações de urgência por 100 mil hab., preços de 2026","SIH/SUS, IBGE",155040,511659.599,0.0,9890317.1796
+obitos_sim_total,Óbitos totais,SIM,145920,14.2166,0.0,4731.0
+obitos_infantis,Óbitos infantis,SIM,145920,0.4167,0.0,67.0
+obito_infecciosa_intestinal,Óbitos por doenças infecciosas intestinais,SIM,145920,0.0724,0.0,17.0
+obitos_sim_total_r,Óbitos totais por 100 mil habitantes,"SIM, IBGE",145920,40.5812,0.0,442.6703
+obitos_infantis_r,Óbitos infantis por 100 mil habitantes,"SIM, IBGE",145920,1.2146,0.0,97.7171
+obito_infecciosa_intestinal_r,Óbitos por doenças infecciosas intestinais por 100 mil habitantes,"SIM, IBGE",145920,0.2101,0.0,71.2493
+casos_lepto,Casos de leptospirose,SINAN,155040,0.3252,0.0,420.0
+casos_lepto_r,Casos de leptospirose por 100 mil habitantes,"SINAN, IBGE",155040,0.7045,0.0,787.6613
+dda_casos,Casos notificados de diarreia aguda,SIVEP-DDA,149053,88.7317,0.0,15281.0
+dda_casos_menor5,Casos de diarreia aguda em menores de 5 anos,SIVEP-DDA,149053,32.2526,0.0,7367.0
+dda_planoc,Casos de diarreia aguda tratados com hidratação venosa (plano C),SIVEP-DDA,149053,21.2308,0.0,4984.0
+dda_semanas_info,Semanas do mês com informação de diarreia aguda,SIVEP-DDA,155040,4.0797,0.0,5.0
+dda_unid_inf_media,Média semanal de unidades de saúde que informaram,SIVEP-DDA,149053,5.7373,0.0,13892.5
+dda_info4,Indicador de mês com ao menos 4 semanas informadas,SIVEP-DDA,155040,0.9115,0.0,1.0
+dda_casos_r,Casos de diarreia aguda por 100 mil habitantes,"SIVEP-DDA, IBGE",149053,286.4757,0.0,10693.283
+dda_casos_sem_r,Casos de diarreia aguda por semana informada e 100 mil habitantes,"SIVEP-DDA, IBGE",149053,67.3614,0.0,2331.8962
+dda_menor5_r,Casos em menores de 5 anos por 100 mil habitantes,"SIVEP-DDA, IBGE",149053,102.9097,0.0,5749.6966
+dda_planoc_r,Casos em plano C por 100 mil habitantes,"SIVEP-DDA, IBGE",149053,37.1258,0.0,4630.2428
+mal_pos_inf,"Casos de malária por detecção passiva, por município de infecção",SIVEP-Malária,155040,14.2663,0.0,3031.0
+mal_pos_vivax_inf,"Casos de malária por P. vivax, por município de infecção",SIVEP-Malária,155040,12.4193,0.0,2839.0
+mal_pos_falc_inf,"Casos de malária por P. falciparum, por município de infecção",SIVEP-Malária,155040,1.9248,0.0,847.0
+mal_pos_inf_pa,"Casos de malária por detecção passiva e ativa, por município de infecção",SIVEP-Malária,155040,19.523,0.0,3832.0
+mal_pos_inf_dtex,"Casos de malária por município de infecção, no mês do exame",SIVEP-Malária,155040,14.2699,0.0,3127.0
+mal_pos_res,"Casos de malária, por município de residência",SIVEP-Malária,155040,14.6405,0.0,2926.0
+mal_exames_noti,Exames de malária notificados no município,SIVEP-Malária,155040,84.026,0.0,16779.0
+mal_pos_inf_r,"Casos de malária por 100 mil habitantes, por município de infecção","SIVEP-Malária, IBGE",155040,52.1548,0.0,12352.6701
+mal_pos_vivax_inf_r,Casos por P. vivax por 100 mil habitantes,"SIVEP-Malária, IBGE",155040,44.8111,0.0,9210.5029
+mal_pos_falc_inf_r,Casos por P. falciparum por 100 mil habitantes,"SIVEP-Malária, IBGE",155040,7.6199,0.0,3451.9009
+mal_pos_res_r,"Casos de malária por 100 mil habitantes, por residência","SIVEP-Malária, IBGE",155040,48.4931,0.0,11924.7485
+estacao_nome_use,Nome da estação fluviométrica associada ao município,ANA,155040,,,
+estacao_rio_use,Rio da estação fluviométrica associada,ANA,155040,,,
+dist_estacao_km,"Distância do município à estação fluviométrica, em km",ANA,155040,47.5109,0.7,201.1
+estacao_e_2a_opcao,Indicador de estação escolhida como segunda opção,ANA,155040,0.0895,0.0,1.0
+estacao_area_dren_use,"Área de drenagem da estação, em km²",ANA,153408,198047.8858,21.2,4670000.0
+cota_media_cm,"Cota média do rio no mês, em cm",ANA,139464,596.7125,-240.9355,343597.2581
+cota_n_dias,Número de leituras da cota no mês,ANA,139464,87.2733,15.0,93.0
+z_cota,"Cota média do mês, padronizada por estação e mês do ano",ANA,139437,-0.0126,-3.8287,3.9523
+z_cota_min6m,Menor cota padronizada nos últimos 6 meses,ANA,139882,-0.7146,-3.8287,3.1336
+z_cota_media6m,Média da cota padronizada nos últimos 6 meses,ANA,139882,-0.0101,-2.999,3.4336
+cota_baixa,Indicador de cota padronizada menor ou igual a -1,ANA,139437,0.1572,0.0,1.0
+cota_muito_baixa,"Indicador de cota padronizada menor ou igual a -1,5",ANA,139437,0.0516,0.0,1.0
+pct_agua_rede,"População atendida por rede de água, em %",SNIS,123420,55.4337,2.0133,100.0
+agua_rede_censo2010,"Domicílios com rede geral de água em 2010, em %",IBGE,154836,54.2501,0.0844,96.0642
+agua_rede_interna_censo2010,"Domicílios com rede e canalização interna em 2010, em %",IBGE,154836,46.182,0.0844,93.3877
+agua_rede_censo2022,"Domicílios com rede geral de água em 2022, em %",IBGE,155040,58.4401,0.0,98.3468
+agua_superficial_censo2022,"Domicílios abastecidos por água superficial em 2022, em %",IBGE,155040,4.4425,0.0,76.8201
+agua_poco_raso_censo2022,"Domicílios abastecidos por poço raso em 2022, em %",IBGE,155040,13.621,0.0,83.0143
+agua_rede_best,"Cobertura de rede de água, combinação das fontes disponíveis, em %","IBGE, SNIS",155040,54.2356,0.0844,96.0642
+cad_agua_rede_pre,"Famílias do Cadastro Único com rede de água, média inicial, em %",Cadastro Único,155040,54.4929,0.3595,97.8578
+pos2022,Indicador de meses a partir de 2022,-,155040,0.2353,0.0,1.0
+z_agua_rede_censo2010,"Rede geral de água em 2010, padronizada",IBGE,154836,0.0,-2.352,1.8157
+z_agua_rede_interna_censo2010,"Rede com canalização interna em 2010, padronizada",IBGE,154836,-0.0,-2.0955,2.1459
+z_agua_superficial_censo2022,"Água superficial em 2022, padronizada",IBGE,155040,-0.0,-0.4912,8.0025
+z_agua_poco_raso_censo2022,"Poço raso em 2022, padronizado",IBGE,155040,-0.0,-0.8506,4.3336
+z_agua_rede_best,"Cobertura combinada de rede de água, padronizada","IBGE, SNIS",155040,-0.0,-2.3526,1.8173
+z_cad_agua_rede_pre,"Rede de água no Cadastro Único, padronizada",Cadastro Único,155040,-0.0,-2.2278,1.7847
+z_cad_carga_bruta_pre,"Esgoto lançado sem tratamento no Cadastro Único, padronizado",Cadastro Único,155040,0.0,-0.9177,5.143
+z_cad_esg_inadequado_pre,"Esgotamento inadequado no Cadastro Único, padronizado",Cadastro Único,155040,-0.0,-3.1999,1.5453
+z_cad_lixo_rio_pre,"Lixo lançado em rio no Cadastro Único, padronizado",Cadastro Único,155040,0.0,-0.1076,26.9289
+z_d_agua_rede_censo,"Variação da rede de água entre 2010 e 2022, domicílios, padronizada",IBGE,154836,-0.0,-5.0036,4.0161
+z_d_agua_rede_censo_mor,"Variação da rede de água entre 2010 e 2022, moradores, padronizada",IBGE,154836,0.0,-4.9206,3.9161
+log_pib_pc_pre2008,Logaritmo do PIB per capita antes de 2008,IBGE,154836,9.5084,8.3162,12.2807
+pct_floresta,"Área de floresta no município, em %",MapBiomas,155040,69.8537,4.2239,99.6657
+pct_urbano,"Área urbanizada do município, em %",MapBiomas,155040,0.3301,0.002,20.6187
+dist_rio_navegavel_km,"Distância ao rio navegável mais próximo, em km",ANA,155040,25.8291,0.15,114.92
+ribeirinho,Indicador de município a até 25 km de rio navegável,ANA,155040,0.5671,0.0,1.0
+cobacia,Código da bacia hidrográfica (ottobacia),ANA,155040,12582251.0711,22.0,899991515.0
+pct_area_ti_consolidada,"Área em terras indígenas homologadas ou regularizadas, em %",FUNAI,155040,7.6621,0.0,99.8274
+tem_ti,Indicador de presença de terra indígena,FUNAI,155040,0.3763,0.0,1.0
+focos_mun,Focos de queimada no município,INPE,155040,13.9923,0.0,6383.0
+fumaca_idw250,"Índice de fumaça, focos em até 250 km ponderados pela distância",INPE,155040,47.7937,0.0,1611.7515
+log1p_focos_mun,Logaritmo de 1 mais os focos de queimada,INPE,155040,1.1947,0.0,8.7616
+log1p_fumaca_idw250,Logaritmo de 1 mais o índice de fumaça,INPE,155040,2.631,0.0,7.3857
+leitos_sus_100k,Leitos do SUS por 100 mil habitantes,"CNES, IBGE",155040,144.6358,0.0,1238.9703
+cobertura_esf_pct,"Cobertura da Estratégia Saúde da Família, em %","CNES, IBGE",155040,88.3255,0.0,100.0

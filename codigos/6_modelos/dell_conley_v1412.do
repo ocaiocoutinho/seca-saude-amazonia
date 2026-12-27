@@ -13,10 +13,22 @@
 clear all
 set more off
 version 17
-global root "~/seca_saude"
-global outv "$root\writing\finals\v1412"
+* Painel e codigos: https://ocaiocoutinho.github.io/seca-saude-amazonia/dados.html
+* Sem o painel no computador, o bloco abaixo baixa os arquivos do site para a pasta
+* seca_saude, criada no diretorio corrente do Stata. Para usar outra pasta, defina
+* antes: global root "C:/minha/pasta"
+if `"$root"' == "" global root "`c(pwd)'/seca_saude"
+capture confirm file "$root/data/output/panel/dta/painel_final_v6.dta"
+if _rc {
+    tempfile prep
+    copy "https://ocaiocoutinho.github.io/seca-saude-amazonia/codigos/6_modelos/00_preparar.do" `"`prep'"', replace
+    do `"`prep'"'
+}
+capture mkdir "$root/data/output/model_results"
+global outv "$root/data/output/model_results/robustez"
+capture mkdir "$outv"
 capture log close
-log using "$outv\dell_conley_stata.log", replace text
+log using "$outv/dell_conley_stata.log", replace text
 
 *---------------- Mata: matriz de variancia de Conley ----------------
 capture mata: mata drop conley_mata()
@@ -114,13 +126,13 @@ program define conleyrun
 end
 
 *---------------- dados ----------------
-import delimited using "$root\data\input\heterogeneity\ibge_indicators\centroides_municipio.csv", clear varnames(1)
+import delimited using "$root/data/input/heterogeneity/ibge_indicators/centroides_municipio.csv", clear varnames(1)
 keep id_municipio_6 lon_pw lat_pw
 tempfile cent
 save `cent'
 
 use id_municipio_6 uf_num ano mes time_m int_infecciosas_intestinais_r spei_6_pw agua_rede_censo2010 ///
-    using "$root\data\output\panel\dta\painel_final_v6.dta", clear
+    using "$root/data/output/panel/dta/painel_final_v6.dta", clear
 merge m:1 id_municipio_6 using `cent', keep(master match)
 tab _merge
 drop _merge
@@ -137,7 +149,7 @@ gen byte f8  = (spei_6_pw >=  1.5)                      if !mi(spei_6_pw)
 tempname PH
 global PH `PH'
 postfile `PH' str40 spec str16 var double(b se_cl p_cl se_hc0 se_c100 se_c250 se_c500 p_c250) long(N) ///
-    using "$outv\dell_conley_stata.dta", replace
+    using "$outv/dell_conley_stata.dta", replace
 
 *---------------- M: painel mensal ----------------
 conleyrun $Y S, absorb(id_municipio_6 uf_num#time_m) id(id_municipio_6) time(time_m) ///
@@ -180,8 +192,8 @@ conleyrun dY dS dS_z z_rede, absorb(uf_num) id(id_municipio_6) time(um) ///
     lat(lat_pw) lon(lon_pw) lag(0) spec("L2 diferenca longa x rede")
 
 postclose `PH'
-use "$outv\dell_conley_stata.dta", clear
+use "$outv/dell_conley_stata.dta", clear
 format b se_* p_* %9.4f
 list, clean noobs
-export delimited using "$outv\dell_conley_stata.csv", replace
+export delimited using "$outv/dell_conley_stata.csv", replace
 log close

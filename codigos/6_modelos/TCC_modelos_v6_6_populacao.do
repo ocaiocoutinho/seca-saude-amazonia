@@ -17,12 +17,22 @@ set more off
 set linesize 200
 version 17
 
-global root   "~/seca_saude"
-global data   "$root\data\output\panel\dta"
-global res    "$root\data\output\model_results\v6"
+* Painel e codigos: https://ocaiocoutinho.github.io/seca-saude-amazonia/dados.html
+* Sem o painel no computador, o bloco abaixo baixa os arquivos do site para a pasta
+* seca_saude, criada no diretorio corrente do Stata. Para usar outra pasta, defina
+* antes: global root "C:/minha/pasta"
+if `"$root"' == "" global root "`c(pwd)'/seca_saude"
+capture confirm file "$root/data/output/panel/dta/painel_final_v6.dta"
+if _rc {
+    tempfile prep
+    copy "https://ocaiocoutinho.github.io/seca-saude-amazonia/codigos/6_modelos/00_preparar.do" `"`prep'"', replace
+    do `"`prep'"'
+}
+global data   "$root/data/output/panel/dta"
+global res    "$root/data/output/model_results/v6"
 if "$DRY" == "1" global res "st\dry"
-global out    "$res\resultados"
-global LOG    "$res\logs"
+global out    "$res/resultados"
+global LOG    "$res/logs"
 cap mkdir "$res"
 cap mkdir "$out"
 cap mkdir "$LOG"
@@ -41,7 +51,7 @@ foreach pk in reghdfe ppmlhdfe {
 }
 
 capture log close
-log using "$LOG\log_modelos_v6_6.txt", replace text
+log using "$LOG/log_modelos_v6_6.txt", replace text
 
 capture program drop keyres
 program define keyres
@@ -57,7 +67,7 @@ program define keyres
         (`b'-1.96*`se') (`b'+1.96*`se') (e(N)) (e(N_clust)) (`ym')
 end
 
-use "$data\painel_final_v6.dta", clear
+use "$data/painel_final_v6.dta", clear
 
 foreach v in $SPEI id_municipio_6 uf_num time_m populacao populacao_ibge ano mes ///
              int_infecciosas_intestinais int_infecciosas_intestinais_r mal_pos_inf {
@@ -105,7 +115,7 @@ gen double pop2010t = (pop2010/1e5)*tt
 gen double lpop2010t = ln(pop2010)*tt
 
 postfile PF str12 bloco str40 spec str40 term double(b se p lo hi n nclust ymean) ///
-    using "$out\resultados_chave_v6_6.dta", replace
+    using "$out/resultados_chave_v6_6.dta", replace
 
 di _n as text "{hline 78}" _n "Q1. Populacao: serie principal (interpolada) e alternativas" _n "{hline 78}"
 
@@ -168,9 +178,9 @@ keyres Q1 "escada_ibge_f1" 1.faixa
 keyres Q1 "escada_ibge_f2" 2.faixa
 
 postclose PF
-use "$out\resultados_chave_v6_6.dta", clear
+use "$out/resultados_chave_v6_6.dta", clear
 list spec term b se p n, noobs
-export delimited using "$out\resultados_chave_v6_6.csv", replace
+export delimited using "$out/resultados_chave_v6_6.csv", replace
 
 log close
 di as text "TCC_modelos_v6_6_populacao.do concluido. Resultados em $out"

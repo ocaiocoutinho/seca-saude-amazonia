@@ -5,7 +5,7 @@
 * [v6: populacao = serie interpolada entre os Censos 2010 e 2022; populacao_ibge = serie original; todas as taxas recalculadas]
 * PAINEL v5: painel_final_v6.dta = v4 restrito a 2009-2025 (760 municipios x 204 meses = 155.040 obs.)
 * mais as variaveis do SIVEP-DDA (dda_*) e do SIVEP-Malaria (mal_*). 2008 sai porque o SIH esta
-* truncado ate nov/2008. Resultados em $root\data\output\model_results\v6.
+* truncado ate nov/2008. Resultados em $root/data/output/model_results/v6.
 *
 * ARQUIVO NOVO (criado em 15/11/2026). Roda sozinho: le painel_final_v6.dta.
 *
@@ -40,15 +40,25 @@ version 17
 *==============================================================================
 * 1. CONFIGURACAO
 *==============================================================================
-global root  "~/seca_saude"
-global data  "$root\data\output\panel\dta"
-global others "$root\data\output\others"
-global res   "$root\data\output\model_results\v6"
-global out   "$res\resultados"
-global TEX   "$res\tabelas"
-global FIG   "$res\figuras"
-global LOG   "$res\logs"
-cap mkdir "$root\data\output\model_results"
+* Painel e codigos: https://ocaiocoutinho.github.io/seca-saude-amazonia/dados.html
+* Sem o painel no computador, o bloco abaixo baixa os arquivos do site para a pasta
+* seca_saude, criada no diretorio corrente do Stata. Para usar outra pasta, defina
+* antes: global root "C:/minha/pasta"
+if `"$root"' == "" global root "`c(pwd)'/seca_saude"
+capture confirm file "$root/data/output/panel/dta/painel_final_v6.dta"
+if _rc {
+    tempfile prep
+    copy "https://ocaiocoutinho.github.io/seca-saude-amazonia/codigos/6_modelos/00_preparar.do" `"`prep'"', replace
+    do `"`prep'"'
+}
+global data  "$root/data/output/panel/dta"
+global others "$root/data/output/others"
+global res   "$root/data/output/model_results/v6"
+global out   "$res/resultados"
+global TEX   "$res/tabelas"
+global FIG   "$res/figuras"
+global LOG   "$res/logs"
+cap mkdir "$root/data/output/model_results"
 cap mkdir "$res"
 cap mkdir "$out"
 cap mkdir "$TEX"
@@ -72,7 +82,7 @@ foreach pk in reghdfe estout ppmlhdfe {
 }
 
 capture log close
-log using "$LOG\log_modelos_v6_4.txt", replace text
+log using "$LOG/log_modelos_v6_4.txt", replace text
 
 *==============================================================================
 * 2. PROGRAMAS AUXILIARES (identicos ao v4)
@@ -144,7 +154,7 @@ end
 *==============================================================================
 * 3. PREPARO
 *==============================================================================
-use "$data\painel_final_v6.dta", clear
+use "$data/painel_final_v6.dta", clear
 
 foreach v in $SPEI id_municipio_6 uf_num uf_sigla time_m populacao ano mes ///
              dda_casos_sem_r dda_casos_r dda_menor5_r dda_planoc_r dda_casos dda_info4 ///
@@ -210,7 +220,7 @@ label var dda_por_unid_r "DDA cases per week per 100k, per informing unit"
 label var ln_exames "log(1 + testing effort per 100k), by month of notification"
 
 postfile PF str12 bloco str40 spec str40 term double(b se p lo hi n nclust ymean) ///
-    using "$out\resultados_chave_v5_4.dta", replace
+    using "$out/resultados_chave_v5_4.dta", replace
 
 *==============================================================================
 * BLOCO K1. DDA: ESCADA E CAUDA SECA
@@ -237,13 +247,13 @@ foreach y in dda_casos_sem_r dda_casos_r dda_menor5_r dda_planoc_r {
     di as text "  `y': seca_forte = " as result %8.3f _b[seca_forte] as text " (" as result %7.3f _se[seca_forte] ///
        as text ") N=" as result e(N)
 }
-esttab k1f_* using "$TEX\T_K1a_dda_escada.tex", replace tex ///
+esttab k1f_* using "$TEX/T_K1a_dda_escada.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(*.faixa) ///
     mtitles("Weekly mean" "Monthly sum" "Under-5" "Plan C") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
     title("SPEI-6 ladder, acute diarrheal disease (SIVEP-DDA), cases per 100,000") ///
     addnotes("Reference: neutral band. FE: municipality and state x month. SE clustered by municipality.")
-esttab k1t_* using "$TEX\T_K1b_dda_cauda.tex", replace tex ///
+esttab k1t_* using "$TEX/T_K1b_dda_cauda.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     mtitles("Weekly mean" "Monthly sum" "Under-5" "Plan C") ///
     scalars("N Observations" "n_mun Municipalities" "pct_media Effect (\% of mean)" "media_dep Mean of dep. var.") sfmt(0 0 2 3) ///
@@ -319,7 +329,7 @@ local ++i
 eststo k2_`i'
 keyres K2 "ppml" seca_forte
 di as text "  PPML: b = " as result %7.4f _b[seca_forte] as text " => " as result %6.1f 100*(exp(_b[seca_forte])-1) as text "%"
-esttab k2_* using "$TEX\T_K2a_dda_robustez.tex", replace tex ///
+esttab k2_* using "$TEX/T_K2a_dda_robustez.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     mtitles("Base" "4+ weeks" "Units ctrl" "Per unit" "No 2020-21" "No 2025" "To 2023" "Pop-wtd" "PPML") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -337,7 +347,7 @@ foreach r in dda_info4 dda_semanas_info dda_unid_inf_media {
     keyres K2 "reporte_`r'" seca_forte
     di as text "  reporte `r': b = " as result %8.4f _b[seca_forte] as text " (" as result %7.4f _se[seca_forte] as text ")"
 }
-esttab k2r_* using "$TEX\T_K2b_dda_reporte.tex", replace tex ///
+esttab k2r_* using "$TEX/T_K2b_dda_reporte.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     mtitles("4+ weeks reported" "Weeks reported" "Informing units") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -364,7 +374,7 @@ foreach m in $MODS {
     keyres K3 "`m'" x_`m'
     di as text "  `m': b(int)=" as result %7.3f _b[x_`m'] as text " (" as result %6.3f _se[x_`m'] as text ") N=" as result e(N)
 }
-esttab k3_* using "$TEX\T_K3_dda_heterogeneidade.tex", replace tex ///
+esttab k3_* using "$TEX/T_K3_dda_heterogeneidade.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte x_*) order(seca_forte x_*) ///
     mtitles("Surface water 2022" "Gross discharge" "Litter in river" "Riverine" "Network coverage 2010" "Shallow well 2022") ///
     scalars("N Observations" "n_mun Municipalities" "media_dep Mean of dep. var.") sfmt(0 0 3) ///
@@ -394,7 +404,7 @@ foreach y in mal_pos_inf mal_pos_vivax_inf mal_pos_falc_inf mal_pos_res mal_pos_
     di as text "  `y': b = " as result %7.4f _b[seca_forte] as text " (" as result %6.4f _se[seca_forte] ///
        as text ") => " as result %6.1f 100*(exp(_b[seca_forte])-1) as text "%  N=" as result e(N)
 }
-esttab k4_* using "$TEX\T_K4a_malaria_ppml.tex", replace tex ///
+esttab k4_* using "$TEX/T_K4a_malaria_ppml.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     mtitles("All, infection" "Vivax" "Falciparum" "All, residence" "Passive + active") ///
     scalars("N Observations" "pct_efeito Effect (\%)") sfmt(0 1) ///
@@ -412,7 +422,7 @@ foreach y in mal_pos_inf mal_pos_vivax_inf mal_pos_falc_inf {
         keyres K4 "`y'_faixa`f'" `f'.faixa
     }
 }
-esttab k4f_* using "$TEX\T_K4b_malaria_escada.tex", replace tex ///
+esttab k4f_* using "$TEX/T_K4b_malaria_escada.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(*.faixa) ///
     mtitles("All" "Vivax" "Falciparum") ///
     title("SPEI-6 ladder, malaria (PPML; reference: neutral band)")
@@ -429,7 +439,7 @@ foreach y in mal_pos_inf_r mal_pos_vivax_inf_r mal_pos_falc_inf_r mal_pos_res_r 
     eststo k4l_`i'
     keyres K4 "`y'_linear" seca_forte
 }
-esttab k4l_* using "$TEX\T_K4c_malaria_linear.tex", replace tex ///
+esttab k4l_* using "$TEX/T_K4c_malaria_linear.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     mtitles("All, infection" "Vivax" "Falciparum" "All, residence") ///
     scalars("N Observations" "n_mun Municipalities" "pct_media Effect (\% of mean)" "media_dep Mean of dep. var.") sfmt(0 0 2 3) ///
@@ -477,7 +487,7 @@ qui ppmlhdfe mal_pos_inf_dtex seca_forte if amostra, absorb($ABSORB) exposure(po
 local ++i
 eststo k5_`i'
 keyres K5 "data_do_exame" seca_forte
-esttab k5_* using "$TEX\T_K5_malaria_robustez.tex", replace tex ///
+esttab k5_* using "$TEX/T_K5_malaria_robustez.tex", replace tex ///
     b(3) se(3) $STAR label nonotes noobs keep(seca_forte) ///
     mtitles("Base" "No RR" "2009-16" "2017-25" "No 2025" "Testing ctrl" "Exam date") ///
     title("Dry-tail effect on malaria (PPML): robustness") ///
@@ -493,9 +503,9 @@ postclose PF
 if strpos("$RUN", " TK ") {
 capture noisily {
 di _n as text "{hline 78}" _n "TK. Consolidacao" _n "{hline 78}"
-use "$out\resultados_chave_v5_4.dta", clear
+use "$out/resultados_chave_v5_4.dta", clear
 list bloco spec term b se p n nclust, noobs sepby(bloco)
-export delimited using "$out\resultados_chave_v5_4.csv", replace
+export delimited using "$out/resultados_chave_v5_4.csv", replace
 }
 }
 
