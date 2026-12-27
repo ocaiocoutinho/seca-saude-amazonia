@@ -295,7 +295,12 @@ def abas(g):
 def lateral(atual):
     p0=next(p for p in PAG if p['slug']==atual); g0=aba(p0['grupo']); h=''
     if g0=='mono':
-        for a,num,tt,nv,_ in SEC: h+=f'<a class="{"n1" if nv==1 else "n3"}" href="#{a}">'+(f'<span class="nn">{num}</span> ' if num else '')+f'{html.escape(tt)}</a>'
+        for i,(a,num,tt,nv,_) in enumerate(SEC):
+            r=(f'<span class="nn">{num}</span> ' if num else '')+html.escape(tt)
+            if nv==2: h+=f'<a class="n2" href="#{a}">{r}</a>'
+            elif i+1<len(SEC) and SEC[i+1][3]==2: h+=f'<details class="g"><summary>{r}</summary><a class="n2" href="#{a}">Visão geral</a>'
+            else: h+=f'<a class="n1" href="#{a}">{r}</a>'
+            if nv==2 and (i+1==len(SEC) or SEC[i+1][3]==1): h+='</details>'
         return h
     if g0=='sup':
         h+=f'<a class="n1{" on" if atual=="suporte.html" else ""}" href="suporte.html">Visão geral</a>'
@@ -315,13 +320,14 @@ def lateral(atual):
             h+=f'<details class="g"{" open" if p0.get("sub")==sn else ""}><summary>{sn}</summary>'+''.join(f'<a class="n2{" on" if p["slug"]==atual else ""}" href="{p["slug"]}">{html.escape(p["titulo"])}</a>' for p in fs)+'</details>'
     return h
 MODO='<div class="modo"><div class="seg" role="group" aria-label="Forma de leitura"><button type="button" data-modo="site" aria-pressed="true">Ler no site</button><button type="button" data-modo="pdf" aria-pressed="false">Ver em PDF</button></div><a class="b" href="pdf/monografia.pdf" download="Monografia Caio Coutinho.pdf">Baixar o PDF</a></div><iframe id="visor" title="Monografia em PDF" hidden></iframe>'
-FAIXAS={'monografia.html':('agua','50% 50%','Pessoas atravessam o leito seco de um rio com galões e uma caixa de água, sob fumaça','The New York Times'),
- 'dados.html':('rio','50% 62%','Vista aérea de um rio com pouca água, em que quatro pessoas caminham sobre bancos de areia','The New York Times'),
- 'codigos.html':('rio','50% 22%','Vista aérea de um rio com pouca água entre bancos de areia','The New York Times'),
- 'obras.html':('galoes','50% 40%','Quatro homens carregam galões de água sobre um banco de areia','Associated Press / Mongabay')}
+FAIXAS={'monografia.html':('agua','Pessoas atravessam um banco de areia com galões e uma caixa de água, sob fumaça','The New York Times'),
+ 'dados.html':('rio','Vista aérea de um rio com pouca água, em que quatro pessoas caminham sobre bancos de areia','The New York Times'),
+ 'codigos.html':('galao','Homem carrega um galão de água sobre o leito seco e rachado de um rio, em direção a uma casa flutuante encalhada','WREG'),
+ 'obras.html':('galoes','Quatro homens carregam galões de água sobre um banco de areia','Associated Press / Mongabay')}
 def faixa(slug,dentro):
-    n,pos,alt,cr=FAIXAS[slug]; fs=sorted((OUT/'assets').glob(n+'-*.webp'),key=lambda p:int(p.stem.split('-')[1]))
-    return f'<div class="faixa"><img src="assets/{fs[-1].name}" srcset="'+', '.join(f'assets/{f.name} {f.stem.split("-")[1]}w' for f in fs)+f'" sizes="100vw" style="object-position:{pos}" alt="{alt}"><div>{dentro}</div><span class="hcr">Crédito: {cr}</span></div>'
+    from PIL import Image
+    n,alt,cr=FAIXAS[slug]; fs=sorted((OUT/'assets').glob(n+'-*.webp'),key=lambda p:int(p.stem.split('-')[1])); a,b=Image.open(fs[-1]).size
+    return f'<div class="faixa" style="--ar:{a/b:.4f};background-image:url(assets/fundo-{n}.webp)"><figure><img src="assets/{fs[-1].name}" srcset="'+', '.join(f'assets/{f.name} {f.stem.split("-")[1]}w' for f in fs)+f'" sizes="(max-width:1180px) 100vw, 62vw" alt="{alt}"></figure><div>{dentro}</div><span class="hcr">Crédito: {cr}</span></div>'
 def monta():
     mod=le(AQUI/'modelo.html')
     v=hashlib.sha1((le(OUT/'assets/app.js')+le(OUT/'assets/graficos.js')+le(OUT/'assets/style.css')).encode()).hexdigest()[:8]
