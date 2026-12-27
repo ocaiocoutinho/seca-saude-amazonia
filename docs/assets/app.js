@@ -65,12 +65,12 @@ const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 /* ---------- monografia: site ou PDF e sumário que acompanha a leitura ---------- */
 if(B.dataset.aba==='mono'){
  const v=$('#visor'),modo=m=>{const p=m==='pdf';B.classList.toggle('pdf',p);v.hidden=!p;if(p&&!v.src)v.src='pdf/monografia.pdf';document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===m));dispatchEvent(new Event('scroll'))};
- document.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{modo(b.dataset.modo);history.replaceState(null,'',b.dataset.modo==='pdf'?'#pdf':location.pathname)});
+ document.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{modo(b.dataset.modo);history.replaceState(null,'',b.dataset.modo==='pdf'?'#pdf':location.pathname);if(b.dataset.modo==='pdf')scrollTo(0,0);else document.getElementById('resumo').scrollIntoView()});
  const h=()=>{if(location.hash==='#pdf')modo('pdf');else if(location.hash)modo('site')};h();addEventListener('hashchange',h);
  const L=[...$('#lateral').querySelectorAll('a[href^="#"]')];L.forEach(l=>l.addEventListener('click',()=>{modo('site');menu(false)}));
  let q=0,cap=null;const segue=()=>{q=0;if(B.classList.contains('pdf')){L.forEach(l=>l.classList.remove('on'));return}let at=L[0];for(const l of L){const e=document.getElementById(l.hash.slice(1));if(e&&e.getBoundingClientRect().top<190)at=l}if(!at.classList.contains('on')){L.forEach(l=>l.classList.toggle('on',l===at));const g=at.closest('details');if(g!==cap){if(cap)cap.open=false;if(g)g.open=true;cap=g}const c=$('#lateral'),t=at.offsetTop;if(t<c.scrollTop+60||t>c.scrollTop+c.clientHeight-80)c.scrollTop=t-c.clientHeight/2}};
  addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(segue)},{passive:true});segue()}
-if(B.dataset.aba==='ini'){const r=()=>B.classList.toggle('rolou',scrollY>40);addEventListener('scroll',r,{passive:true});r()}
+if(B.dataset.aba==='ini'||B.dataset.aba==='mono'){const r=()=>B.classList.toggle('rolou',scrollY>40);addEventListener('scroll',r,{passive:true});r()}
 /* ---------- dados e códigos ---------- */
 document.querySelectorAll('[data-aba].b').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-aba].b').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-painel]').forEach(p=>p.hidden=p.dataset.painel!==b.dataset.aba)});
 const fv=$('#f-var');if(fv){const T=[...document.querySelectorAll('#t-var tbody tr')].map(t=>[t,nz(t.textContent)]);fv.oninput=()=>{const q=nz(fv.value.trim()).split(/\s+/);T.forEach(([t,x])=>t.hidden=!q.every(w=>x.includes(w)))}}

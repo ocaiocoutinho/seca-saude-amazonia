@@ -43,6 +43,7 @@ K2F={v[0]:f for f,v in OD.O.items() if v[0]}
 F2K={f:v[0] for f,v in OD.O.items()}
 CIT={}   # chave -> [(rotulo, link, frase)]
 def slugobra(f): return 'obra-'+f[1:]+'.html'
+def fonte(k): return slugobra(K2F[k]) if k in K2F else 'monografia.html#ref-'+k   # matérias de jornal não têm ficha
 
 class C(T.Ctx):
     def idde(s,l): return re.sub(r'[^A-Za-z0-9]+','-',l or 'x')
@@ -111,7 +112,7 @@ def cita_factory(num,slug,ctx):
         for k in [x.strip() for x in ks.split(',')]:
             CIT.setdefault(k,[])
             if (num,slug) not in CIT[k]: CIT[k].append((num,slug))
-            a=curto(k);y=B[k]['year']; r.append(f'<a class="ob" href="{slugobra(K2F[k])}">{a} ({y})</a>' if cmd=='citeonline' else f'<a class="ob" href="{slugobra(K2F[k])}">{a}, {y}</a>')
+            a=curto(k);y=B[k]['year']; r.append(f'<a class="ob" href="{fonte(k)}">{a} ({y})</a>' if cmd=='citeonline' else f'<a class="ob" href="{fonte(k)}">{a}, {y}</a>')
         return ', '.join(r) if cmd=='citeonline' else '('+'; '.join(r)+')'
     return cita
 SEC=[]   # (âncora, número, título, nível, html) da monografia
@@ -130,7 +131,7 @@ def conv_mono():
         h=T.blocos(s,c).replace('<h3>','<h4>').replace('</h3>','</h4>')
         SEC.append((sl.split('#')[1],num,tira(T.inline(tt,c)),1 if pai is None else 2,h))
     rs=sorted(((T.unicodedata_simples(ref_abnt(k)[0]),k) for k in CIT))
-    ref=''.join(f'<li>{ref_abnt(k)[0]} <a href="{slugobra(K2F[k])}">Ficha e trechos</a></li>' for _,k in rs)
+    ref=''.join(f'<li id="ref-{k}">{ref_abnt(k)[0]} '+(f'<a href="{slugobra(K2F[k])}">Ficha e trechos</a>' if k in K2F else f'<a href="{ref_abnt(k)[1]}" rel="noopener">Abrir a fonte</a>')+'</li>' for _,k in rs)
     SEC.append(('referencias','','Referências',1,f'<ul class="refs">{ref}</ul>'))
     h=''
     for a,num,tt,nv,x in SEC:
@@ -319,15 +320,15 @@ def lateral(atual):
             fs=[p for p in PAG if p.get('sub')==sn]
             h+=f'<details class="g"{" open" if p0.get("sub")==sn else ""}><summary>{sn}</summary>'+''.join(f'<a class="n2{" on" if p["slug"]==atual else ""}" href="{p["slug"]}">{html.escape(p["titulo"])}</a>' for p in fs)+'</details>'
     return h
-MODO='<div class="modo"><div class="seg" role="group" aria-label="Forma de leitura"><button type="button" data-modo="site" aria-pressed="true">Ler no site</button><button type="button" data-modo="pdf" aria-pressed="false">Ver em PDF</button></div><a class="b" href="pdf/monografia.pdf" download="Monografia Caio Coutinho.pdf">Baixar o PDF</a></div><iframe id="visor" title="Monografia em PDF" hidden></iframe>'
-FAIXAS={'monografia.html':('agua','Pessoas atravessam um banco de areia com galões e uma caixa de água, sob fumaça','The New York Times'),
- 'dados.html':('rio','Vista aérea de um rio com pouca água, em que quatro pessoas caminham sobre bancos de areia','The New York Times'),
- 'codigos.html':('galao','Homem carrega um galão de água sobre o leito seco e rachado de um rio, em direção a uma casa flutuante encalhada','WREG'),
- 'obras.html':('galoes','Quatro homens carregam galões de água sobre um banco de areia','Associated Press / Mongabay')}
-def faixa(slug,dentro):
-    from PIL import Image
-    n,alt,cr=FAIXAS[slug]; fs=sorted((OUT/'assets').glob(n+'-*.webp'),key=lambda p:int(p.stem.split('-')[1])); a,b=Image.open(fs[-1]).size
-    return f'<div class="faixa" style="--ar:{a/b:.4f};background-image:url(assets/fundo-{n}.webp)"><figure><img src="assets/{fs[-1].name}" srcset="'+', '.join(f'assets/{f.name} {f.stem.split("-")[1]}w' for f in fs)+f'" sizes="(max-width:1180px) 100vw, 62vw" alt="{alt}"></figure><div>{dentro}</div><span class="hcr">Crédito: {cr}</span></div>'
+MODO='<div class="modo"><div class="seg" role="group" aria-label="Forma de leitura"><button type="button" data-modo="site" aria-pressed="true">Ler no site</button><button type="button" data-modo="pdf" aria-pressed="false">Ver em PDF</button></div><a class="b" href="pdf/monografia.pdf" download="Monografia Caio Coutinho.pdf">Baixar o PDF</a></div>'
+VISOR='<iframe id="visor" title="Monografia em PDF" hidden></iframe>'
+FAIXAS={'monografia.html':('agua','100%','alto','Pessoas carregam galões e uma caixa de água por um banco de areia do Rio Madeira, sob fumaça','Bruno Kelly/Reuters'),
+ 'dados.html':('rio','55%','baixo','Vista aérea de um rio com pouca água, em que quatro pessoas caminham sobre bancos de areia','The New York Times'),
+ 'codigos.html':('galao','45%','baixo','Homem carrega um galão de água sobre o leito seco e rachado de um rio, em direção a uma casa flutuante encalhada','WREG'),
+ 'obras.html':('galoes','72%','baixo','Quatro homens carregam galões de água sobre um banco de areia','Associated Press / Mongabay')}
+def faixa(slug,dentro,pe=''):
+    n,pos,lado,alt,cr=FAIXAS[slug]; fs=sorted((OUT/'assets').glob(n+'-*.webp'),key=lambda p:int(p.stem.split('-')[1]))
+    return f'<div class="faixa {lado}"><img src="assets/{fs[-1].name}" srcset="'+', '.join(f'assets/{f.name} {f.stem.split("-")[1]}w' for f in fs)+f'" sizes="100vw" style="object-position:50% {pos}" alt="{alt}"><div class="fxt">{dentro}</div>{pe}<span class="hcr">Crédito: {cr}</span></div>'
 def monta():
     mod=le(AQUI/'modelo.html')
     v=hashlib.sha1((le(OUT/'assets/app.js')+le(OUT/'assets/graficos.js')+le(OUT/'assets/style.css')).encode()).hexdigest()[:8]
@@ -346,7 +347,7 @@ def monta():
         h1=f'<span class="hn">{p["num"]}</span> {html.escape(p["titulo"])}' if p['num'] else html.escape(p['titulo'])
         lat=lateral(p['slug'])
         cab=(f'<h1>{h1}</h1>' if g!='ini' else '')+('<p class="autor">Caio Gabriel Viana Coutinho. Monografia em Ciências Econômicas, Universidade Federal de Pernambuco, 2026</p>' if g=='mono' else '')
-        fx=faixa(p['slug'],cab) if p['slug'] in FAIXAS else ''; topo=('' if fx else cab)+(MODO if g=='mono' else '')
+        fx=faixa(p['slug'],cab,MODO if g=='mono' else '') if p['slug'] in FAIXAS else ''; topo=('' if fx else cab)+(VISOR if g=='mono' else '')
         d={'FAIXA':fx,'TITULO':html.escape('Início' if g=='ini' else 'Monografia' if g=='mono' else p['titulo']),'TOPO':topo,'MIG':mig,'ABAS':abas(g),'LATERAL':lat,'CONTEUDO':p['html'],'INDICE':extra,'NAV':nav,'SLUG':p['slug'][:-5],'V':v,'BASE':hashlib.sha1(p['html'].encode()).hexdigest()[:10],'TIPO':p['tipo'],'ABA':ab,'MARCA':'0' if ab in('ini','dados','cod','sobre') else '1','LAT':'com' if lat else 'sem'}
         s=re.sub(r'\{\{(\w+)\}\}',lambda m:d[m[1]],mod)
         (OUT/p['slug']).write_text(s,encoding='utf-8')
@@ -359,7 +360,7 @@ if __name__=='__main__':
     A=OUT/'assets'; A.mkdir(parents=True,exist_ok=True)
     for f in OUT.glob('*.html'): f.unlink()
     fixas_ini(); conv_mono(); conv_guia(); conv_obras(); fixas_fim(); monta()
-    falt=[k for k in CIT if k not in K2F]; semuso=[k for k in K2F if k not in CIT]
+    falt=[k for k in CIT if k not in K2F and k not in('Ionova2024','Magnani2024')]; semuso=[k for k in K2F if k not in CIT]
     print(len(PAG),'páginas;',len(CIT),'obras citadas; sem ficha:',falt,'; ficha sem citação:',semuso)
     ids={p['slug']:set(re.findall(r'id="([^"]+)"',p['html']))|({'pdf'} if p['grupo']=='mono' else set()) for p in PAG}
     for p in PAG:
