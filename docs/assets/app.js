@@ -77,5 +77,14 @@ const fv=$('#f-var');if(fv){const T=[...document.querySelectorAll('#t-var tbody 
 document.querySelectorAll('[data-codigo]').forEach(b=>b.onclick=async()=>{const u=b.dataset.codigo;try{const r=await fetch(u);if(!r.ok)throw 0;let t=await r.text();if(u.endsWith('.ipynb'))t=JSON.parse(t).cells.map(c=>{const s=[].concat(c.source).join('');return c.cell_type==='code'?s:s.split('\n').map(l=>'# '+l).join('\n')}).filter(s=>s.trim()).join('\n\n');
  dlg.classList.add('cod');dialogo(`<h2>${esc(u.split('/').pop())}</h2><pre tabindex="0"><code>${esc(t)}</code></pre><div class="acoes"><button class="b" id="c-cp">Copiar</button><a class="b" href="${u}" download>Baixar</a><button class="b pri" data-fecha>Fechar</button></div>`,d=>{const c=d.querySelector('#c-cp');c.onclick=async()=>{try{await navigator.clipboard.writeText(t);c.textContent='Copiado'}catch(e){c.textContent='Não foi possível copiar'}}})}catch(e){location.href=u}});
 dlg.addEventListener('close',()=>dlg.classList.remove('cod'));
+/* ---------- barra de rolagem abaixo do cabeçalho ---------- */
+{const D=document.documentElement,r=document.createElement('div'),t=document.createElement('i');r.className='rolo';r.setAttribute('aria-hidden','true');r.append(t);B.append(r);D.classList.add('rol-js');
+ let q=0,p=null;const med=()=>{const h=r.clientHeight||innerHeight-68,T=D.scrollHeight,V=innerHeight,a=Math.max(44,(h-8)*V/T);return{T,V,a,c:h-8-a}};
+ const pinta=()=>{q=0;const m=med();r.hidden=m.T<=m.V+1;t.style.height=m.a+'px';t.style.top=4+m.c*scrollY/Math.max(1,m.T-m.V)+'px'},pede=()=>{if(!q)q=requestAnimationFrame(pinta)};
+ addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);new ResizeObserver(pede).observe(B);
+ const vai=y=>{const m=med();scrollTo({top:(y-4)/Math.max(1,m.c)*(m.T-m.V),behavior:'instant'})};
+ r.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();const b=t.getBoundingClientRect(),o=r.getBoundingClientRect().top;p=e.target===t?e.clientY-b.top:b.height/2;r.setPointerCapture(e.pointerId);r.classList.add('pega');vai(e.clientY-o-p)});
+ r.addEventListener('pointermove',e=>{if(p!==null)vai(e.clientY-r.getBoundingClientRect().top-p)});
+ const solta=()=>{p=null;r.classList.remove('pega')};r.addEventListener('pointerup',solta);r.addEventListener('pointercancel',solta);pinta()}
 let lg=innerWidth;addEventListener('resize',()=>{if((lg<700)!==(innerWidth<700)){lg=innerWidth;desenha(art)}});
 })();

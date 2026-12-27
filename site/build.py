@@ -72,7 +72,7 @@ class C(T.Ctx):
         src=s.fig(f); n=re.search(r'Figura (\d+)',tira(l)); it=INTERG.get(Path(f).stem,'')
         img=f'<a class="zoom" href="{src}"><img loading="lazy" src="{src}" alt="{html.escape(tira(l))}"></a>'
         return f'<figure class="fig">{f"<div class=chart data-chart={it}></div>" if it else img}<figcaption><span>{l}</span></figcaption></figure>'
-INTER={'fig:escada_diarreia':'escada','fig:robustez':'robustez','fig:tercis':'tercis'}
+INTER={}   # a monografia traz somente as próprias figuras
 INTERG={'F5_1_escada_diarreia':'escada','F5_8_tercis':'tercis'}
 
 PAG=[]   # dict(slug,titulo,grupo,pai,html,desc)
@@ -315,6 +315,13 @@ def lateral(atual):
             h+=f'<details class="g"{" open" if p0.get("sub")==sn else ""}><summary>{sn}</summary>'+''.join(f'<a class="n2{" on" if p["slug"]==atual else ""}" href="{p["slug"]}">{html.escape(p["titulo"])}</a>' for p in fs)+'</details>'
     return h
 MODO='<div class="modo"><div class="seg" role="group" aria-label="Forma de leitura"><button type="button" data-modo="site" aria-pressed="true">Ler no site</button><button type="button" data-modo="pdf" aria-pressed="false">Ver em PDF</button></div><a class="b" href="pdf/monografia.pdf" download="Monografia Caio Coutinho.pdf">Baixar o PDF</a></div><iframe id="visor" title="Monografia em PDF" hidden></iframe>'
+FAIXAS={'monografia.html':('agua','50% 50%','Pessoas atravessam o leito seco de um rio com galões e uma caixa de água, sob fumaça','The New York Times'),
+ 'dados.html':('rio','50% 62%','Vista aérea de um rio com pouca água, em que quatro pessoas caminham sobre bancos de areia','The New York Times'),
+ 'codigos.html':('rio','50% 22%','Vista aérea de um rio com pouca água entre bancos de areia','The New York Times'),
+ 'obras.html':('galoes','50% 40%','Quatro homens carregam galões de água sobre um banco de areia','Associated Press / Mongabay')}
+def faixa(slug,dentro):
+    n,pos,alt,cr=FAIXAS[slug]; fs=sorted((OUT/'assets').glob(n+'-*.webp'),key=lambda p:int(p.stem.split('-')[1]))
+    return f'<div class="faixa"><img src="assets/{fs[-1].name}" srcset="'+', '.join(f'assets/{f.name} {f.stem.split("-")[1]}w' for f in fs)+f'" sizes="100vw" style="object-position:{pos}" alt="{alt}"><div>{dentro}</div><span class="hcr">Crédito: {cr}</span></div>'
 def monta():
     mod=le(AQUI/'modelo.html')
     v=hashlib.sha1((le(OUT/'assets/app.js')+le(OUT/'assets/graficos.js')+le(OUT/'assets/style.css')).encode()).hexdigest()[:8]
@@ -332,8 +339,9 @@ def monta():
             mig=f'<p class="migalha">{mig}</p>'
         h1=f'<span class="hn">{p["num"]}</span> {html.escape(p["titulo"])}' if p['num'] else html.escape(p['titulo'])
         lat=lateral(p['slug'])
-        topo=(f'<h1>{h1}</h1>' if g!='ini' else '')+('<p class="autor">Caio Gabriel Viana Coutinho. Monografia em Ciências Econômicas, Universidade Federal de Pernambuco, 2026</p>'+MODO if g=='mono' else '')
-        d={'TITULO':html.escape('Início' if g=='ini' else 'Monografia' if g=='mono' else p['titulo']),'TOPO':topo,'MIG':mig,'ABAS':abas(g),'LATERAL':lat,'CONTEUDO':p['html'],'INDICE':extra,'NAV':nav,'SLUG':p['slug'][:-5],'V':v,'BASE':hashlib.sha1(p['html'].encode()).hexdigest()[:10],'TIPO':p['tipo'],'ABA':ab,'MARCA':'0' if ab in('ini','dados','cod','sobre') else '1','LAT':'com' if lat else 'sem'}
+        cab=(f'<h1>{h1}</h1>' if g!='ini' else '')+('<p class="autor">Caio Gabriel Viana Coutinho. Monografia em Ciências Econômicas, Universidade Federal de Pernambuco, 2026</p>' if g=='mono' else '')
+        fx=faixa(p['slug'],cab) if p['slug'] in FAIXAS else ''; topo=('' if fx else cab)+(MODO if g=='mono' else '')
+        d={'FAIXA':fx,'TITULO':html.escape('Início' if g=='ini' else 'Monografia' if g=='mono' else p['titulo']),'TOPO':topo,'MIG':mig,'ABAS':abas(g),'LATERAL':lat,'CONTEUDO':p['html'],'INDICE':extra,'NAV':nav,'SLUG':p['slug'][:-5],'V':v,'BASE':hashlib.sha1(p['html'].encode()).hexdigest()[:10],'TIPO':p['tipo'],'ABA':ab,'MARCA':'0' if ab in('ini','dados','cod','sobre') else '1','LAT':'com' if lat else 'sem'}
         s=re.sub(r'\{\{(\w+)\}\}',lambda m:d[m[1]],mod)
         (OUT/p['slug']).write_text(s,encoding='utf-8')
     # endereços da versão anterior do site
