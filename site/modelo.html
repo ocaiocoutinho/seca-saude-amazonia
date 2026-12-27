@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'self'; base-uri 'none'; form-action 'none'">
 <title>{{TITULO}} | Seca e internações na Amazônia Legal</title>
 <meta name="description" content="Monografia, dados, códigos e material de apoio sobre seca, abastecimento de água e internações por doenças infecciosas intestinais na Amazônia Legal.">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
@@ -11,11 +11,11 @@
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="assets/style.css?v={{V}}">
 </head>
-<body data-slug="{{SLUG}}" data-base="{{BASE}}" data-tipo="{{TIPO}}" data-aba="{{ABA}}" data-edita="{{EDITA}}" data-lat="{{LAT}}">
+<body data-slug="{{SLUG}}" data-base="{{BASE}}" data-tipo="{{TIPO}}" data-aba="{{ABA}}" data-marca="{{MARCA}}" data-lat="{{LAT}}">
 <a class="pular" href="#texto">Ir para o texto</a>
 <header class="topo">
 <button type="button" class="ic" id="b-menu" aria-label="Abrir o menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="marca" href="index.html"><strong>Seca e internações</strong><span>Amazônia Legal, 2009-2025</span></a>
+<a class="marca" href="index.html" aria-label="Seca e Saúde, página inicial"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5C27.5 11.6 33.5 18 33.5 25a13.5 13.5 0 0 1-27 0C6.5 18 12.5 11.6 20 2.5Z" fill="#7cc4f0"/><path d="M6.55 23.8c4-2.3 7.2-2 10.6-.3 4.2 2.1 9.8 2.3 16.3-.3q.05.9.05 1.8a13.5 13.5 0 0 1-27 0q0-.6.05-1.2Z" fill="#f7a600"/><path d="M15 23l1.8 4.6-3.6 3.2 1.4 5.6M16.8 27.6l6.4 1.3 1.5-4.5M23.2 28.9l1 4.4-3.4 4.5M24.2 33.3l6.8-1.6M13.2 30.8l-5.5-1" fill="none" stroke="#0a2b42" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Seca e <em>Saúde</em></strong></a>
 <nav class="abas" aria-label="Páginas do site">{{ABAS}}</nav>
 <div class="busca"><input id="busca" type="search" placeholder="Buscar" aria-label="Buscar no site" autocomplete="off"><div id="achados" role="listbox" hidden></div></div>
 <button type="button" class="ic" id="b-tema" aria-label="Alternar entre modo claro e escuro"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
@@ -26,8 +26,6 @@
 <main>
 {{MIG}}
 {{TOPO}}
-<div class="barra" id="barra" role="toolbar" aria-label="Leitura e edição"></div>
-<div id="aviso" class="aviso" hidden></div>
 <article id="texto">{{CONTEUDO}}</article>
 {{INDICE}}
 {{NAV}}

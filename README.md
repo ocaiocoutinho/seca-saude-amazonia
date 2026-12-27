@@ -15,11 +15,9 @@ Este repositório reúne a monografia *Seca, abastecimento de água e internaç�
 
 O painel final, em Stata e em CSV, está em https://ocaiocoutinho.github.io/seca-saude-amazonia/dados.html. Os programas em `codigos/6_modelos` o baixam automaticamente quando ele não está no computador, de modo que as estimações podem ser reproduzidas a partir de um único arquivo.
 
-## Edição do site
+## Marcação de trechos
 
-Qualquer visitante pode marcar trechos, anotar, alterar o texto e exportar o resultado. Essas alterações ficam somente na aba do navegador. Para gravá-las no site, o botão Salvar solicita um token de acesso do GitHub com permissão de escrita neste repositório, e a página alterada é registrada em `docs/edicoes`, sem modificar as fontes em LaTeX.
-
-O token é criado em [Settings, Developer settings, Fine-grained tokens](https://github.com/settings/personal-access-tokens/new), com acesso somente a este repositório e a permissão *Contents* em *Read and write*. Ele não deve ser incluído em nenhum arquivo.
+Nas páginas da monografia e do material de apoio, qualquer visitante pode marcar trechos em quatro cores e anotar. As marcações ficam guardadas no navegador e não alteram o site. O conteúdo é modificado somente pelas fontes, como descrito a seguir.
 
 ## Atualização a partir das fontes
 
@@ -34,4 +32,4 @@ O primeiro programa atualiza o capítulo de obras do guia em PDF e o segundo ger
 
 ## Componentes de terceiros
 
-As fórmulas utilizam o KaTeX (licença MIT) e a limpeza do conteúdo editado, o DOMPurify (Apache 2.0 e MPL 2.0). A fonte Inter possui licença SIL Open Font.
+As fórmulas utilizam o KaTeX (licença MIT) e a limpeza do conteúdo marcado, o DOMPurify (Apache 2.0 e MPL 2.0). A fonte Inter possui licença SIL Open Font.
